@@ -47,8 +47,8 @@
             pnl_.AutoSize = True
             pnl_.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
             pnl_.BackColor = Drawing.Color.Black
-            pnl_.Controls.Add(XOSubtitle)
             pnl_.Controls.Add(XOFormTitle)
+            pnl_.Controls.Add(XOSubtitle)
             pnl_.Controls.Add(BtnHelp)
             pnl_.Controls.Add(XOLogo)
             pnl_.Controls.Add(SLFLogo)

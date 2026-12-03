@@ -1,20 +1,12 @@
-﻿'Imports System.Data
-Imports System.Drawing
-Imports System.IO
-Imports System.Runtime.Versioning
-Imports System.Windows.Forms
-
-Namespace CMDdar
+﻿Namespace CMDdar
     Public Class View
-        'ReDim varDatabaseRequestMssql2008(3)
         Private Shared varIsEmpFilter As Boolean
         Private Shared varEmployeeID As String
         Private Shared varContentID As String
-        Private Shared ReadOnly varContentYear As String
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function CheckSettings(dataproperties As LibApp.Ingrid.Global.Properties, attribute As String) As Boolean
-            Dim varIsExist As Integer = 0
+            Dim varIsExist As Integer
             Dim varAttribute(1) As String
 
             varAttribute(0) = "ViewPhotoTab"
@@ -67,7 +59,7 @@ Namespace CMDdar
             Return varValue
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function SaveSettings(dataproperties As LibApp.Ingrid.Global.Properties, attribute As String, values As String) As Boolean
             Dim varIsSuccess As Boolean
 
@@ -90,7 +82,7 @@ Namespace CMDdar
             Return varIsSuccess
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Sub FillEmployee(dataproperties As LibApp.Ingrid.Global.Properties, employee As CMCv.UI.Control.Cbo)
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(1).Query = String.Format("select em.employee_id, em.employee_fullname from dbo.man_employee em where em.employee_id in " &
@@ -99,21 +91,27 @@ Namespace CMDdar
                 varDatabaseRequestMssql2008(1).Dropdown = employee
                 varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1), "TEmployee")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(1).Query = String.Format("select em.employee_id, em.employee_fullname from man_employee em where em.employee_id in " &
-                                                    "(select ea.employeeactivity_employee from dbo.doc_employeeactivity ea group by " &
-                                                    "ea.employeeactivity_employee) order by em.employee_fullname;")
+                varDatabaseRequestMysql(1).Query = $"select {tEmployee.S}.{tEmployee.C_EmployeeId}, " &
+                                                   $"{tEmployee.S}.{tEmployee.C_EmployeeFullName} " &
+                                                   $"from {tEmployee.TableName} {tEmployee.S} " &
+                                                   $"where {tEmployee.S}.{tEmployee.C_EmployeeId} in " &
+                                                   $"(select {tEmployee.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} " &
+                                                   $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
+                                                   $"group by {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee}) " &
+                                                   $"order by {tEmployee.S}.{tEmployee.C_EmployeeFullName};"
                 varDatabaseRequestMysql(1).Dropdown = employee
                 varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1), "TEmployee")
             End If
 
-            employee.DisplayMember = "employee_fullname"
-            employee.ValueMember = "employee_id"
+            employee.DisplayMember = $"{tEmployee.C_EmployeeFullName}"
+            employee.ValueMember = $"{tEmployee.C_EmployeeId}"
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub DisplayMainGrid(dataproperties As LibApp.Ingrid.Global.Properties, find As CMCv.UI.Control.txt, dategrid As CMCv.UI.Control.dgn, datestatusbar As CMCv.UI.Control.stt, contentstatusbar As CMCv.UI.Control.stt, chkdatefilter As CMCv.UI.Control.Chk, dtpdatefilter As CMCv.UI.Control.dtp, chkbyfilter As CMCv.UI.Control.Chk, cbobyfilter As CMCv.UI.Control.Cbo, Optional forcerefresh As Boolean = False)
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub DisplayMainGrid(dataproperties As LibApp.Ingrid.Global.Properties, find As CMCv.UI.Control.Txt, dategrid As CMCv.UI.Control.Dgn, datestatusbar As CMCv.UI.Control.Stt, contentstatusbar As CMCv.UI.Control.Stt, chkdatefilter As CMCv.UI.Control.Chk, dtpdatefilter As CMCv.UI.Control.Dtp, chkbyfilter As CMCv.UI.Control.Chk, cbobyfilter As CMCv.UI.Control.Cbo, Optional forcerefresh As Boolean = False)
             Try
-                Dim varWhere As String = String.Format("where ")
+                Dim varWhere As New System.Text.StringBuilder()
+                varWhere.Append("where ")
 
                 If cbobyfilter.Items.Count = 0 Then
                     varEmployeeID = "-1"
@@ -124,52 +122,52 @@ Namespace CMDdar
                 If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                     If (find.XOSqlText = String.Empty) AndAlso (forcerefresh) Then
                         If Not (chkdatefilter.Checked) Then
-                            varWhere += String.Format("(year(ea.employeeactivity_datetime) = year(getdate())) And (month(ea.employeeactivity_datetime) = " &
-                                                "month(getdate()))")
+                            varWhere.Append(String.Format("(year(ea.employeeactivity_datetime) = year(getdate())) And (month(ea.employeeactivity_datetime) = " &
+                                                "month(getdate()))"))
                         Else
-                            varWhere += String.Format("(year(ea.employeeactivity_datetime) = {0} And month(ea.employeeactivity_datetime) = {1})", dtpdatefilter.Value.Year, dtpdatefilter.Value.Month)
+                            varWhere.Append(String.Format("(year(ea.employeeactivity_datetime) = {0} And month(ea.employeeactivity_datetime) = {1})", dtpdatefilter.Value.Year, dtpdatefilter.Value.Month))
                         End If
 
                         If (chkbyfilter.Checked) Then
-                            varWhere += String.Format(" And (ea.employeeactivity_employee = '{0}')", varEmployeeID)
+                            varWhere.Append(String.Format(" And (ea.employeeactivity_employee = '{0}')", varEmployeeID))
                         End If
                     Else
                         If Not (find.XOSqlText.Trim.Contains("||")) Then
-                            varWhere += String.Format("(ea.employeeactivity_description like '%{0}%')", find.XOSqlText)
+                            varWhere.Append($"(ea.employeeactivity_description like '%{find.XOSqlText}%')")
                         Else
                             Dim varContainText As String() = find.XOSqlText.Split("||")
                             Dim varRepeater As Integer = 0
 
-                            varWhere += String.Format("(")
+                            varWhere.Append($"(")
 
                             For Each varText As String In varContainText
                                 If (varText <> "") Then
                                     If varRepeater = 0 Then
-                                        varWhere.Append(CChar($"ea.employeeactivity_description like '%{varText}%'"))
+                                        varWhere.Append($"ea.employeeactivity_description like '%{varText}%'")
                                     Else
-                                        varWhere.Append(CChar($" and ea.employeeactivity_description like '%{varText}%'"))
+                                        varWhere.Append($" and ea.employeeactivity_description like '%{varText}%'")
                                     End If
                                 End If
 
                                 varRepeater += 1
                             Next
 
-                            varWhere += String.Format(")")
+                            varWhere.Append($")")
                         End If
 
                         If (chkdatefilter.Checked) Then
-                            varWhere += String.Format(" and (year(ea.employeeactivity_datetime) = {0} and month(ea.employeeactivity_datetime) = {1})", dtpdatefilter.Value.Year, dtpdatefilter.Value.Month)
+                            varWhere.Append($" and (year(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Year} and month(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Month})")
                         End If
 
                         If (chkbyfilter.Checked) Then
-                            varWhere += String.Format(" and (ea.employeeactivity_employee = '{0}')", varEmployeeID)
+                            varWhere.Append($" and (ea.employeeactivity_employee = '{varEmployeeID}')")
                         End If
                     End If
 
-                    varDatabaseRequestMssql2008(0).Query = String.Format("select ea.employeeactivity_datetime, (convert(varchar,ea.employeeactivity_datetime,106) + '' + " &
-                                                        "char(13) + char(10) + '' + left(datename(dw,ea.employeeactivity_datetime),3)) as [employeeactivity_longdate] " &
-                                                        "from dbo.doc_employeeactivity ea {0} group by ea.employeeactivity_datetime " &
-                                                        "order by ea.employeeactivity_datetime desc", varWhere)
+                    varDatabaseRequestMssql2008(0).Query = $"select ea.employeeactivity_datetime, (convert(varchar,ea.employeeactivity_datetime,106) + '' + " &
+                                                           $"char(13) + char(10) + '' + left(datename(dw,ea.employeeactivity_datetime),3)) as [employeeactivity_longdate] " &
+                                                           $"from dbo.doc_employeeactivity ea {varWhere} group by ea.employeeactivity_datetime " &
+                                                           $"order by ea.employeeactivity_datetime desc"
 
                     varDatabaseRequestMssql2008(0).DataGrid = dategrid
                     varDatabaseRequestMssql2008(0).StatusBar = datestatusbar
@@ -179,51 +177,54 @@ Namespace CMDdar
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     If (find.XOSqlText = String.Empty) AndAlso (forcerefresh) Then
                         If Not (chkdatefilter.Checked) Then
-                            varWhere += $"(year(ea.employeeactivity_datetime) = year(now())) And (month(ea.employeeactivity_datetime) = " &
-                                        $"month(now()))"
+                            varWhere.Append($"(year({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = year(now())) And " &
+                                            $"(month({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = month(now()))")
                         Else
-                            varWhere += $"(year(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Year} And month(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Month})"
+                            varWhere.Append($"(year({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = {dtpdatefilter.Value.Year} And month({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = {dtpdatefilter.Value.Month})")
                         End If
 
                         If (chkbyfilter.Checked) Then
-                            varWhere += $" And (ea.employeeactivity_employee = '{varEmployeeID}')"
+                            varWhere.Append($" and ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} = '{varEmployeeID}')")
                         End If
                     Else
                         If Not (find.XOSqlText.Trim.Contains("||")) Then
-                            varWhere += $"(ea.employeeactivity_description like '%{find.XOSqlText}%')"
+                            varWhere.Append($"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{find.XOSqlText}%')")
                         Else
                             Dim varContainText As String() = find.XOSqlText.Split("||")
                             Dim varRepeater As Integer = 0
 
-                            varWhere += $"("
+                            varWhere.Append($"(")
 
                             For Each varText As String In varContainText
                                 If (varText <> "") Then
                                     If varRepeater = 0 Then
-                                        varWhere.Append(CChar($"ea.employeeactivity_description like '%{varText}%'"))
+                                        varWhere.Append(CChar($"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'"))
                                     Else
-                                        varWhere.Append(CChar($" and ea.employeeactivity_description like '%{varText}%'"))
+                                        varWhere.Append(CChar($" and {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'"))
                                     End If
                                 End If
 
                                 varRepeater += 1
                             Next
-                            varWhere += String.Format(")")
+                            varWhere.Append(String.Format(")"))
                         End If
 
                         If (chkdatefilter.Checked) Then
-                            varWhere += $" and (year(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Year} and month(ea.employeeactivity_datetime) = {dtpdatefilter.Value.Month})"
+                            varWhere.Append($" and (year({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = {dtpdatefilter.Value.Year} and month({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) = {dtpdatefilter.Value.Month})")
                         End If
 
                         If (chkbyfilter.Checked) Then
-                            varWhere += $" and (ea.employeeactivity_employee = '{varEmployeeID}')"
+                            varWhere.Append($" and ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} = '{varEmployeeID}')")
                         End If
                     End If
 
-                    varDatabaseRequestMysql(0).Query = $"select ea.employeeactivity_datetime, (convert(varchar,ea.employeeactivity_datetime,106) + '' + " &
-                                                       $"char(13) + char(10) + '' + left(datename(dw,ea.employeeactivity_datetime),3)) as `employeeactivity_longdate` " &
-                                                       $"from doc_employeeactivity ea {varWhere} group by ea.employeeactivity_datetime " &
-                                                       $"order by ea.employeeactivity_datetime desc"
+                    varDatabaseRequestMysql(0).Query = $"select {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
+                                                       $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%d %b %Y'), " &
+                                                       $"'\r\n',date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%a')) as `employeeactivity_longdate` " &
+                                                       $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
+                                                       $"{varWhere} " &
+                                                       $"group by {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart} " &
+                                                       $"order by {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart} desc"
 
                     varDatabaseRequestMysql(0).DataGrid = dategrid
                     varDatabaseRequestMysql(0).StatusBar = datestatusbar
@@ -236,41 +237,36 @@ Namespace CMDdar
             End Try
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub DisplaySecondGrid(dataproperties As LibApp.Ingrid.Global.Properties, dategrid As String, contentgrid As CMCv.UI.Control.dgn, contentstatusbar As CMCv.UI.Control.stt, find As CMCv.UI.Control.txt, Optional showattachment As Boolean = False, Optional photogrid As CMCv.UI.Control.dgn = Nothing, Optional filegrid As CMCv.UI.Control.dgn = Nothing)
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub DisplaySecondGrid(dataproperties As LibApp.Ingrid.Global.Properties, dategrid As String, contentgrid As CMCv.UI.Control.Dgn, contentstatusbar As CMCv.UI.Control.Stt, find As CMCv.UI.Control.Txt, Optional showattachment As Boolean = False, Optional photogrid As CMCv.UI.Control.Dgn = Nothing, Optional filegrid As CMCv.UI.Control.Dgn = Nothing)
             Try
                 'Dim _CONTENTDATE As Date
                 Dim varContentDateAsString As String = String.Empty
-                Dim varWhere As String = "where "
+                Dim varWhere As New System.Text.StringBuilder()
+
+                varWhere.Append($"where ")
 
                 varContentDateAsString = dategrid
 
-                'If DateGrid.Rows.Count = 0 Then
-                '    'contentdate = Now.AddYears(2)
-                '    _CONTENTDATE_S = "9999-12-31"
-                'Else
-                '    _CONTENTDATE = DateGrid.CurrentRow.Cells("employeeactivity_datetime").Value
-                '    _CONTENTDATE_S = _CONTENTDATE.Year & "-" & _CONTENTDATE.Month & "-" & _CONTENTDATE.Day
-                'End If
-
                 'add date query-cut
-                varWhere += String.Format(" (ea.employeeactivity_datetime = '{0}')", varContentDateAsString)
+                'varWhere.Append($" (ea.employeeactivity_datetime = '{varContentDateAsString}')")
+                varWhere.Append($" ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart} = '{varContentDateAsString}')")
 
                 If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                     ReDim varDatabaseRequestMssql2008(3)
 
                     'add text query-cut
                     If (find.XOSqlText <> String.Empty) Then
-                        varWhere += String.Format(" and ")
+                        varWhere.Append(" and ")
 
                         'multiple keywords execution
                         If Not (find.XOSqlText.Trim.Contains("||")) Then
-                            varWhere += String.Format("(ea.employeeactivity_description like '%{0}%') ", find.XOSqlText)
+                            varWhere.Append($"(ea.employeeactivity_description like '%{find.XOSqlText}%') ")
                         Else
                             Dim varContainText As String() = find.XOSqlText.Split("||")
                             Dim varRepeater As Integer = 0
 
-                            varWhere += String.Format("(")
+                            varWhere.Append($"(")
 
                             For Each varText As String In varContainText
                                 If varText <> "" Then
@@ -278,22 +274,22 @@ Namespace CMDdar
                                     varText.Trim()
 
                                     If varRepeater = 0 Then
-                                        varWhere += String.Format("ea.employeeactivity_description like '%{0}%'", varText)
+                                        varWhere.Append($"ea.employeeactivity_description like '%{varText}%'")
                                     Else
-                                        varWhere += String.Format(" and ea.employeeactivity_description like '%{0}%'", varText)
+                                        varWhere.Append($" and ea.employeeactivity_description like '%{varText}%'")
                                     End If
                                 End If
 
                                 varRepeater += 1
                             Next
 
-                            varWhere += String.Format(")")
+                            varWhere.Append($")")
                         End If
                     End If
 
                     'add employee filter query-cut
                     If (varIsEmpFilter) Then
-                        varWhere += String.Format(" and (ea.employeeactivity_employee = '{0}') ", varEmployeeID)
+                        varWhere.Append($" and (ea.employeeactivity_employee = '{varEmployeeID}') ")
                     End If
 
                     Dim varTimeFormat(2) As String
@@ -356,46 +352,64 @@ Namespace CMDdar
 
                     'add text query-cut
                     If (find.XOSqlText <> String.Empty) Then
-                        varWhere += String.Format(" and ")
+                        varWhere.Append(" and ")
 
                         'multiple keywords execution
                         If Not (find.XOSqlText.Trim.Contains("||")) Then
-                            varWhere += $"(ea.employeeactivity_description like '%{find.XOSqlText}%') "
+                            'varWhere.Append($"(ea.employeeactivity_description like '%{find.XOSqlText}%') ")
+                            varWhere.Append($"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{find.XOSqlText}%') ")
                         Else
                             Dim varContainText As String() = find.XOSqlText.Split("||")
                             Dim varRepeater As Integer = 0
 
-                            varWhere += $"("
+                            varWhere.Append($"(")
 
                             For Each varText As String In varContainText
                                 If varText <> "" Then
 
-                                    varText.Trim()
+                                    varText = varText.Trim()
 
                                     If varRepeater = 0 Then
-                                        varWhere += $"ea.employeeactivity_description like '%{varText}%'"
+                                        'varWhere.Append($"ea.employeeactivity_description like '%{varText}%'")
+                                        varWhere.Append($"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'")
                                     Else
-                                        varWhere += $" and ea.employeeactivity_description like '%{varText}%'"
+                                        'varWhere.Append($" and ea.employeeactivity_description like '%{varText}%'")
+                                        varWhere.Append($" and {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'")
                                     End If
                                 End If
                                 varRepeater += 1
                             Next
-                            varWhere += $")"
+                            varWhere.Append($")")
                         End If
                     End If
 
                     'add employee filter query-cut
                     If (varIsEmpFilter) Then
-                        varWhere += $" and (ea.employeeactivity_employee = '{varEmployeeID}') "
+                        'varWhere.Append($" and (ea.employeeactivity_employee = '{varEmployeeID}') ")
+                        varWhere.Append($" and ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} = '{varEmployeeID}') ")
                     End If
 
                     Dim varTimeFormat(2) As String
 
                     'same day with different time
-                    varTimeFormat(1) = $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
-                                       $"as `employeeactivity_time`"
+                    'varTimeFormat(1) = $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
+                    '                   $"as `employeeactivity_time`"
+                    varTimeFormat(1) = $"concat(time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), ' - ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) " &
+                                       $"as `{tEmployeeActivity.C_EmployeeActivityTimeStart}` "
 
                     'same day with time range format & different day format
+                    'varTimeFormat(2) = $"(case when ((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
+                    '                   $"(ea.employeeactivity_time_end = ea.employeeactivity_time)) then (cast(ea.employeeactivity_datetime " &
+                    '                   $"as varchar(10))) + char(13) + char(10) + cast(ea.employeeactivity_time as varchar(8)) when " &
+                    '                   $"((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
+                    '                   $"(ea.employeeactivity_time_end > ea.employeeactivity_time)) then " &
+                    '                   $"(cast(ea.employeeactivity_datetime as varchar(10))) + char(13) + char(10) + " &
+                    '                   $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
+                    '                   $"when (ea.employeeactivity_datetime_end > ea.employeeactivity_datetime) then " &
+                    '                   $"(cast(ea.employeeactivity_datetime as varchar(10))) + ' ' + (cast(ea.employeeactivity_time as varchar(8))) " &
+                    '                   $"+ char(13) + char(10) + ' to ' + char(13) + char(10) + (cast(ea.employeeactivity_datetime_end as varchar(10))) " &
+                    '                   $"+ ' ' + cast(ea.employeeactivity_time_end as varchar(8)) end) as `employeeactivity_time`"
+
                     varTimeFormat(2) = $"(case when ((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
                                        $"(ea.employeeactivity_time_end = ea.employeeactivity_time)) then (cast(ea.employeeactivity_datetime " &
                                        $"as varchar(10))) + char(13) + char(10) + cast(ea.employeeactivity_time as varchar(8)) when " &
@@ -450,8 +464,8 @@ Namespace CMDdar
             End Try
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.dgn, Optional recordyear As String = "")
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
             ReDim varDatabaseRequestMssql2008(5)
             Dim varContentId As String = contentid
 
@@ -478,8 +492,8 @@ Namespace CMDdar
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.dgn, Optional recordyear As String = "")
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
             ReDim varDatabaseRequestMssql2008(6)
             Dim varContentId As String = contentid
 
@@ -508,7 +522,7 @@ Namespace CMDdar
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function GetPdfFile(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, Optional recordyear As String = "") As Object
             Dim varFile As Object = Nothing
 
@@ -522,7 +536,7 @@ Namespace CMDdar
             Return varFile
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function DeleteData(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String) As Boolean
             Dim varSuccess As Boolean
             Try
@@ -542,7 +556,7 @@ Namespace CMDdar
             Return varSuccess
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function IsLike(dataproperties As LibApp.Ingrid.Global.Properties, fileid As String, eid As Long) As Boolean
             Dim varResult As Integer = 0
             Try
@@ -566,7 +580,7 @@ Namespace CMDdar
             End If
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function LikePhoto(dataproperties As LibApp.Ingrid.Global.Properties, fileid As String, eid As Long, fileowner As String) As Boolean
             Dim varSuccess As Boolean
 
@@ -605,7 +619,7 @@ Namespace CMDdar
     Public Class Editor
         Private Shared varDataSet As System.Data.DataSet
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Sub GetAffectedArea(dataproperties As LibApp.Ingrid.Global.Properties, listofaffectedarea As CMCv.UI.Control.Cbo)
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(1).Query = "select aa.areaaffected_id, aa.areaaffected_name from dbo.doc_areaaffected aa order by aa.areaaffected_order"
@@ -620,7 +634,7 @@ Namespace CMDdar
             listofaffectedarea.ValueMember = "areaaffected_id"
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Sub GetTemplateTitle(dataproperties As LibApp.Ingrid.Global.Properties, listoftemplate As CMCv.UI.Control.Cbo)
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(1).Query = "select tp.template_id, tp.template_title from dbo.doc_template tp inner join dbo.sys_module mo on " &
@@ -637,7 +651,7 @@ Namespace CMDdar
             listoftemplate.ValueMember = "template_id"
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function GetTemplateContent(dataproperties As LibApp.Ingrid.Global.Properties, listoftemplate As CMCv.UI.Control.Cbo) As String
             Dim varTemplateContent As String = String.Empty
 
@@ -651,8 +665,8 @@ Namespace CMDdar
             Return varTemplateContent
         End Function
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub GetRowValue(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, datepart As CMCv.UI.Control.dtp, timepart As CMCv.UI.Control.meb, datepartend As CMCv.UI.Control.dtp, timepartend As CMCv.UI.Control.meb, listofaffectedarea As CMCv.UI.Control.Cbo, listoftemplate As CMCv.UI.Control.Cbo, templatecontent As CMCv.UI.Control.txt, feedBack As CMCv.UI.Control.txt)
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub GetRowValue(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, datepart As CMCv.UI.Control.Dtp, timepart As CMCv.UI.Control.Meb, datepartend As CMCv.UI.Control.Dtp, timepartend As CMCv.UI.Control.Meb, listofaffectedarea As CMCv.UI.Control.Cbo, listoftemplate As CMCv.UI.Control.Cbo, templatecontent As CMCv.UI.Control.Txt, feedBack As CMCv.UI.Control.Txt)
             Dim varDatePart(3) As String
             Dim varTimeParts(1) As TimeSpan
             Dim varTimePart(3) As String
@@ -756,8 +770,8 @@ Namespace CMDdar
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Function DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.dgn) As System.Data.DataSet
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.Dgn) As System.Data.DataSet
             varDataSet = New System.Data.DataSet
             'ReDim varDatabaseRequestMssql2008(3)
 
@@ -777,8 +791,8 @@ Namespace CMDdar
             Return varDataSet
         End Function
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Function DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.dgn) As System.Data.DataSet
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.Dgn) As System.Data.DataSet
             varDataSet = New System.Data.DataSet
             'ReDim varDatabaseRequestMssql2008(3)
 
@@ -796,7 +810,7 @@ Namespace CMDdar
             Return varDataSet
         End Function
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function PushData(dataproperties As LibApp.Ingrid.Global.Properties, Optional extendedquery As String = "") As Boolean
             Dim varSuccess As Boolean
 
@@ -864,14 +878,14 @@ Namespace CMDdar
             Return varSuccess
         End Function
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Function PushPhoto(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.dgn, rowid As String, isnew As Boolean, parentdate As Date) As Boolean
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function PushPhoto(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, rowid As String, isnew As Boolean, parentdate As Date) As Boolean
             Dim varSuccess As Boolean = False
 
             Try
                 If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                     Dim varCommand As Microsoft.Data.SqlClient.SqlCommand
-                    For Each eachRow As DataGridViewRow In filegrid.Rows
+                    For Each eachRow As System.Windows.Forms.DataGridViewRow In filegrid.Rows
                         If eachRow.Cells("photo_status").Value Is "Add" Then
 
                             Dim varQuery As String = String.Empty
@@ -893,11 +907,11 @@ Namespace CMDdar
                                 .Parameters.AddWithValue("@ParentDate", parentdate)
                             End With
 
-                            Dim varMemoryStream = New MemoryStream()
-                            Dim varImage As Image = CType(eachRow.Cells("photo_content").Value, Image)
+                            Dim varMemoryStream = New System.IO.MemoryStream()
+                            Dim varImage As System.Drawing.Image = CType(eachRow.Cells("photo_content").Value, System.Drawing.Image)
                             Dim varPhotoByte As Byte() = Nothing
 
-                            varImage.Save(varMemoryStream, Imaging.ImageFormat.Jpeg) ', Row.Cells("file_content").Value)
+                            varImage.Save(varMemoryStream, System.Drawing.Imaging.ImageFormat.Jpeg) ', Row.Cells("file_content").Value)
                             varPhotoByte = varMemoryStream.ToArray
 
                             Dim varImageParam As New Microsoft.Data.SqlClient.SqlParameter("@FileContent", System.Data.SqlDbType.Image)
@@ -911,7 +925,7 @@ Namespace CMDdar
                     Next
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     Dim varCommand As MySql.Data.MySqlClient.MySqlCommand
-                    For Each eachRow As DataGridViewRow In filegrid.Rows
+                    For Each eachRow As System.Windows.Forms.DataGridViewRow In filegrid.Rows
                         If eachRow.Cells("photo_status").Value Is "Add" Then
 
                             Dim varQuery As String = String.Empty
@@ -933,11 +947,11 @@ Namespace CMDdar
                                 .Parameters.AddWithValue("@ParentDate", parentdate)
                             End With
 
-                            Dim varMemoryStream = New MemoryStream()
-                            Dim varImage As Image = CType(eachRow.Cells("photo_content").Value, Image)
+                            Dim varMemoryStream = New System.IO.MemoryStream()
+                            Dim varImage As System.Drawing.Image = CType(eachRow.Cells("photo_content").Value, System.Drawing.Image)
                             Dim varPhotoByte As Byte() = Nothing
 
-                            varImage.Save(varMemoryStream, Imaging.ImageFormat.Jpeg) ', Row.Cells("file_content").Value)
+                            varImage.Save(varMemoryStream, System.Drawing.Imaging.ImageFormat.Jpeg) ', Row.Cells("file_content").Value)
                             varPhotoByte = varMemoryStream.ToArray
 
                             Dim varImageParam As New Microsoft.Data.SqlClient.SqlParameter("@FileContent", System.Data.SqlDbType.Image)
@@ -958,15 +972,15 @@ Namespace CMDdar
             Return varSuccess
         End Function
 
-        <SupportedOSPlatform("windows")>
-        Public Shared Function PushFile(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.dgn, rowid As String, isnew As Boolean, parentdate As Date) As Boolean
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function PushFile(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, rowid As String, isnew As Boolean, parentdate As Date) As Boolean
             Dim varSuccess As Boolean = False
 
             Try
                 If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                     Dim varCommand As Microsoft.Data.SqlClient.SqlCommand
 
-                    For Each eachRow As DataGridViewRow In filegrid.Rows
+                    For Each eachRow As System.Windows.Forms.DataGridViewRow In filegrid.Rows
                         If eachRow.Cells("file_status").Value Is "Add" Then
 
                             Dim varQuery As String = String.Empty
@@ -988,10 +1002,10 @@ Namespace CMDdar
                                 .Parameters.AddWithValue("@ParentDate", parentdate)
                             End With
 
-                            Dim varFileStream As FileStream = Nothing
-                            varFileStream = New FileStream(eachRow.Cells("file_content").Value.ToString, FileMode.Open, FileAccess.Read)
+                            Dim varFileStream As System.IO.FileStream = Nothing
+                            varFileStream = New System.IO.FileStream(eachRow.Cells("file_content").Value.ToString, System.IO.FileMode.Open, System.IO.FileAccess.Read)
 
-                            Dim varMemoryStream = New MemoryStream()
+                            Dim varMemoryStream = New System.IO.MemoryStream()
                             varFileStream.CopyTo(varMemoryStream)
 
                             Dim varFileByte As Byte() = Nothing
@@ -1009,7 +1023,7 @@ Namespace CMDdar
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     Dim varCommand As MySql.Data.MySqlClient.MySqlCommand
 
-                    For Each eachRow As DataGridViewRow In filegrid.Rows
+                    For Each eachRow As System.Windows.Forms.DataGridViewRow In filegrid.Rows
                         If eachRow.Cells("file_status").Value Is "Add" Then
 
                             Dim varQuery As String = String.Empty
@@ -1031,10 +1045,10 @@ Namespace CMDdar
                                 .Parameters.AddWithValue("@ParentDate", parentdate)
                             End With
 
-                            Dim varFileStream As FileStream = Nothing
-                            varFileStream = New FileStream(eachRow.Cells("file_content").Value.ToString, FileMode.Open, FileAccess.Read)
+                            Dim varFileStream As System.IO.FileStream = Nothing
+                            varFileStream = New System.IO.FileStream(eachRow.Cells("file_content").Value.ToString, System.IO.FileMode.Open, System.IO.FileAccess.Read)
 
-                            Dim varMemoryStream = New MemoryStream()
+                            Dim varMemoryStream = New System.IO.MemoryStream()
                             varFileStream.CopyTo(varMemoryStream)
 
                             Dim varFileByte As Byte() = Nothing
@@ -1059,8 +1073,8 @@ Namespace CMDdar
     End Class
 
     Public Class Reports
-        <SupportedOSPlatform("windows")>
-        Public Shared Sub Display(dataproperties As LibApp.Ingrid.Global.Properties, chkfrom As CMCv.UI.Control.Chk, chkto As CMCv.UI.Control.Chk, chkarea As CMCv.UI.Control.Chk, chkactivity As CMCv.UI.Control.Chk, chkby As CMCv.UI.Control.Chk, dtpfrom As CMCv.UI.Control.dtp, dtpto As CMCv.UI.Control.dtp, cboarea As CMCv.UI.Control.Cbo, cboactivity As CMCv.UI.Control.Cbo, cboby As CMCv.UI.Control.Cbo, txtdescription As CMCv.UI.Control.txt, datasetname As System.Data.DataSet)
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub Display(dataproperties As LibApp.Ingrid.Global.Properties, chkfrom As CMCv.UI.Control.Chk, chkto As CMCv.UI.Control.Chk, chkarea As CMCv.UI.Control.Chk, chkactivity As CMCv.UI.Control.Chk, chkby As CMCv.UI.Control.Chk, dtpfrom As CMCv.UI.Control.Dtp, dtpto As CMCv.UI.Control.Dtp, cboarea As CMCv.UI.Control.Cbo, cboactivity As CMCv.UI.Control.Cbo, cboby As CMCv.UI.Control.Cbo, txtdescription As CMCv.UI.Control.Txt, datasetname As System.Data.DataSet)
 
             Dim varWhere As String
             Dim varDTPfrom As String = dtpfrom.Value.Year & "-" & dtpfrom.Value.Month & "-" & dtpfrom.Value.Day

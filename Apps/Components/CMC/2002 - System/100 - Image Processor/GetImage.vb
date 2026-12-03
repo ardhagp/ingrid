@@ -1,8 +1,4 @@
-﻿Imports System.IO
-Imports System.Net.Http
-Imports System.Windows.Forms
-
-Namespace ImageEditor.File
+﻿Namespace ImageEditor.File
     Public Class GetImage
         Private Shared ReadOnly cacheFolderFolderName As String = "Cache"
         Private Shared ReadOnly client As New Net.Http.HttpClient()
@@ -82,10 +78,11 @@ Namespace ImageEditor.File
                 )
 
                     If Not IO.File.Exists(localFile) Then
+                        picturebox.ImageLocation = url
                         Await DownloadFileAsync(url, cacheFolder)
+                    Else
+                        picturebox.Image = System.Drawing.Image.FromFile(localFile)
                     End If
-
-                    picturebox.Image = System.Drawing.Image.FromFile(localFile)
                 Else
                     Dim data As Byte() = Await client.GetByteArrayAsync(url)
 
@@ -631,17 +628,17 @@ Namespace ImageEditor.File
 
         Public Shared Async Function DownloadFileAsync(url As String, saveFolder As String) As Task(Of Boolean)
             Try
-                Dim fileName As String = Path.GetFileName(New Uri(url).LocalPath)
-                Dim localFile As String = Path.Combine(saveFolder, fileName)
+                Dim fileName As String = System.IO.Path.GetFileName(New Uri(url).LocalPath)
+                Dim localFile As String = System.IO.Path.Combine(saveFolder, fileName)
 
-                Directory.CreateDirectory(saveFolder)
+                System.IO.Directory.CreateDirectory(saveFolder)
 
-                Using client As New HttpClient()
+                Using client As New System.Net.Http.HttpClient()
 
                     Dim response = Await client.GetAsync(url)
                     response.EnsureSuccessStatusCode()
 
-                    Using fs As New FileStream(localFile, FileMode.Create, FileAccess.Write)
+                    Using fs As New System.IO.FileStream(localFile, System.IO.FileMode.Create, System.IO.FileAccess.Write)
                         Await response.Content.CopyToAsync(fs)
                     End Using
 

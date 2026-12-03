@@ -35,6 +35,6 @@
         ReadOnly Property P_EmployeeCompanyEmail As String = "@EmployeeCompanyEmail"
         ReadOnly Property P_EmployeeToken As String = "@EmployeeToken"
         ReadOnly Property P_EmployeeDateCreated As String = "@EmployeeDateCreated"
-        ReadOnly Property P_EmployeeDateLastUpdate As String = "@EmployeeDateLastUpdate"
+        ReadOnly Property P_EmployeeLastModified As String = "@EmployeeLastModified"
     End Class
 End Namespace
