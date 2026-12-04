@@ -9,14 +9,21 @@
         Private WithEvents Frm_ccin_Editor As New FRMccinEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
 
-        ' This Module Identifier
-        Private varThisModuleId As Long = 0
-        Private Const varThisModuleCode As String = "CCIN"
-
 
         ' ----------------------------------------------------------
         ' Form Events Handlers
         ' ----------------------------------------------------------
+        ''' <summary>
+        ''' This event handler is triggered when the form is activated. It sets the active module identifier to the current module code and ID, ensuring that the application recognizes the current context as the company management module.
+        ''' </summary>
+        ''' <param name="sender"></param>
+        ''' <param name="e"></param>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub FRMccin_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+            ' Set active module to UserParameters
+            SetModuleIdentifier(varDataProperties.AllParameters, XOModuleCode, XOModuleId)
+        End Sub
+
         ''' <summary>
         ''' This event handler is triggered when the FRMcompany form is loaded. It performs several initialization tasks, including loading the logo image from a specified URL, setting the active module to UserParameters, loading the menu strip, displaying menu data, applying color settings to the DataGridView, and retrieving initial data to populate the DataGridView. It also clears any existing search text in the TxtFind control and adjusts the row height of the DataGridView for better display.
         ''' </summary>
@@ -28,9 +35,9 @@
 
             ' Set active module to UserParameters
             With varDataProperties
-                SetValue(.AllParameters, tIngrid.P_ModuleCode, varThisModuleCode)
-                varThisModuleId = CMDmods.View.GetModuleIdByCode(varDataProperties, varDataProperties.AllParameters)
-                SetModuleIdentifier(varDataProperties.AllParameters, varThisModuleCode, varThisModuleId)
+                SetValue(.AllParameters, tIngrid.P_ModuleCode, XOModuleCode)
+                XOModuleId = CMDmods.View.GetModuleIdByCode(varDataProperties, varDataProperties.AllParameters)
+                SetModuleIdentifier(varDataProperties.AllParameters, XOModuleCode, XOModuleId)
             End With
 
             ' Continue to Load anything for this module
@@ -39,17 +46,6 @@
             DgnCCIN.XOGetNewColor()
             Call GetData(True)
             CMCv.UI.Components.Behavior.Datagrid.AdaptiveRowHeight(Me, DgnCCIN)
-        End Sub
-
-        ''' <summary>
-        ''' This event handler is triggered when the form is activated. It sets the active module identifier to the current module code and ID, ensuring that the application recognizes the current context as the company management module.
-        ''' </summary>
-        ''' <param name="sender"></param>
-        ''' <param name="e"></param>
-        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Private Sub FRMccin_Activated(sender As Object, e As EventArgs) Handles Me.Activated
-            ' Set active module to UserParameters
-            SetModuleIdentifier(varDataProperties.AllParameters, varThisModuleCode, varThisModuleId)
         End Sub
 
         ''' <summary>

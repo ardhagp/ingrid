@@ -4,9 +4,6 @@
         Public Event EventRecordSaved()
         Private WithEvents ComponentMainframeMenu As New CMCv.UI.View.MenuStrip
 
-        ' This Module Identifier
-        Private varThisModuleId As Long = 0
-        Private Const varThisModuleCode As String = "CCIN"
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Function CheckInvalidInput() As Boolean
@@ -198,8 +195,8 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMccinEditor_Activated(sender As Object, e As EventArgs) Handles Me.Activated
             ' Set active module to UserParameters
-            SetValue(varDataProperties.AllParameters, tIngrid.P_ModuleId, varThisModuleId)
-            SetValue(varDataProperties.AllParameters, tIngrid.P_ModuleCode, varThisModuleCode)
+            SetValue(varDataProperties.AllParameters, tIngrid.P_ModuleId, XOModuleId)
+            SetValue(varDataProperties.AllParameters, tIngrid.P_ModuleCode, XOModuleCode)
         End Sub
 
     End Class

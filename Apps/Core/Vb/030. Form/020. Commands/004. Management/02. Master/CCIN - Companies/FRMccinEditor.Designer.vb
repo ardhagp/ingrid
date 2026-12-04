@@ -66,6 +66,14 @@
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             PnlBottomButton.Controls.SetChildIndex(ChkAddNew, 0)
             ' 
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Size = New Size(1050, 25)
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Size = New Size(1079, 48)
+            ' 
             ' pnl_
             ' 
             pnl_.Margin = New Padding(7, 5, 7, 5)
@@ -107,6 +115,7 @@
             TxtCode.XOIsMandatory = True
             TxtCode.XOIsPlaceholder = False
             TxtCode.XOIsReplaceEmptyString = False
+            TxtCode.XOIsSearch = False
             TxtCode.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
             TxtCode.XOLinkedLabel = ULblCompanyCode
             TxtCode.XOMandatoryBgColor = Color.LightPink
@@ -151,6 +160,7 @@
             TxtSearchTerm1.XOIsMandatory = True
             TxtSearchTerm1.XOIsPlaceholder = False
             TxtSearchTerm1.XOIsReplaceEmptyString = False
+            TxtSearchTerm1.XOIsSearch = False
             TxtSearchTerm1.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
             TxtSearchTerm1.XOLinkedLabel = ULblSearchTerm1
             TxtSearchTerm1.XOMandatoryBgColor = Color.LightPink
@@ -195,6 +205,7 @@
             TxtSearchTerm2.XOIsMandatory = True
             TxtSearchTerm2.XOIsPlaceholder = False
             TxtSearchTerm2.XOIsReplaceEmptyString = False
+            TxtSearchTerm2.XOIsSearch = False
             TxtSearchTerm2.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
             TxtSearchTerm2.XOLinkedLabel = ULblSearchTerm2
             TxtSearchTerm2.XOMandatoryBgColor = Color.LightPink
@@ -240,6 +251,7 @@
             TxtDescription.XOIsMandatory = False
             TxtDescription.XOIsPlaceholder = False
             TxtDescription.XOIsReplaceEmptyString = False
+            TxtDescription.XOIsSearch = False
             TxtDescription.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
             TxtDescription.XOLinkedLabel = ULblDescription
             TxtDescription.XOMandatoryBgColor = Color.LightPink
@@ -330,6 +342,7 @@
             TxtName.XOIsMandatory = True
             TxtName.XOIsPlaceholder = False
             TxtName.XOIsReplaceEmptyString = False
+            TxtName.XOIsSearch = False
             TxtName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
             TxtName.XOLinkedLabel = ULblCompanyName
             TxtName.XOMandatoryBgColor = Color.LightPink
@@ -508,11 +521,11 @@
             Margin = New Padding(10, 5, 10, 5)
             Name = "FRMccinEditor"
             ShowIcon = False
+            XOModuleCode = "CCIN"
             PnlBottomButton.ResumeLayout(False)
             PnlBottomButton.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()

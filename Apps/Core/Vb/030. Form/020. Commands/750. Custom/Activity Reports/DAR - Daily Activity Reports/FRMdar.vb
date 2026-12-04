@@ -1,10 +1,10 @@
-﻿Imports System.Runtime.Versioning
-Imports Serilog.Sinks.Http
-
-Namespace UI.Canvas
+﻿Namespace UI.Canvas
     Public Class FRMdar
+        ' ----------------------------------------------------------
+        '  Variables
+        ' ----------------------------------------------------------
         Private WithEvents Frm_dar_SinglePhotoViewer As UI.Canvas.FRMaddinsDARsinglePhotoViewer
-        Private WithEvents Frm_dar_SinglePDFViewer As UI.Canvas.FRMaddinsDARsinglePDFViewer
+        Private WithEvents Frm_dar_SinglePDFViewer As UI.Canvas.FRMaddinsDARsinglePdfViewer
         Private WithEvents Frm_dar_Editor As New UI.Canvas.FRMdarEditor
         Private WithEvents Frm_dar_Reports As UI.Canvas.FRMreportsDARfilter
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
@@ -14,8 +14,8 @@ Namespace UI.Canvas
         Private varContentID As String
         Private varLoadDgDateFinished As Boolean
         Private varLoadDgContentFinished As Boolean
-        Private varPhotoByte As Byte() 'Variabel untuk konversi foto
-        Private varPhotoRow As Integer = 0 'Variabel baris foto
+        Private varPhotoByte As Byte()
+        Private varPhotoRow As Integer = 0
         Private varCurrentDate As Date
         Private varCurrentDateString As String
 
@@ -24,10 +24,41 @@ Namespace UI.Canvas
         Private Const pCommand As String = "@Command"
         Private Const pCustomActivityId As String = "@pCustomActivityId"
 
+        ' ----------------------------------------------------------
+        ' Form Events Handlers
+        ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub FRMdar_Activated(sender As Object, e As EventArgs) Handles Me.Activated
+            ' Set active module to UserParameters
+            SetModuleIdentifier(varDataProperties.AllParameters, XOModuleCode, XOModuleId)
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub FRMdarEditor_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+            ' Set active module to UserParameters
+            With varDataProperties
+                SetValue(.AllParameters, tIngrid.P_ModuleCode, XOModuleCode)
+                XOModuleId = CMDmods.View.GetModuleIdByCode(varDataProperties, varDataProperties.AllParameters)
+                SetModuleIdentifier(varDataProperties.AllParameters, XOModuleCode, XOModuleId)
+            End With
+
+            ' Load menu
+            Call LoadMenu()
+
+            ' Load datagrid for date, activity, photo and file
+            Call LoadDgn()
+
+            ' Clear all filters and load default data
+            Call ClearFind()
+        End Sub
+
+
+
         ''' <summary>
         ''' Mengisi CBOBy dengan data karyawan
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FillEmployee()
             CMDdar.View.FillEmployee(varDataProperties, CboBy)
         End Sub
@@ -36,47 +67,42 @@ Namespace UI.Canvas
         ''' Menampilkan data awal
         ''' </summary>
         ''' <param name="ForceRefresh">Boolean</param>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetData(Optional forcerefresh As Boolean = False)
-            'Menyatakan bahwa datagrid belum selesai memuat data
             varLoadDgDateFinished = False
             varLoadDgContentFinished = False
 
-            'Buffer Datagrid
             DblBuffer(DgnDARDate)
             DblBuffer(DgnDARActivity)
 
-            'Mengisi nilai variabel ShowAttachment
-            varShowAttachment = Com_mms_Menu.Checked(varMessageViewAttachment)
+            'varShowAttachment = Com_mms_Menu.Checked(varMessageViewAttachment)
 
-            'Mengisi Datagrid dengan data dari database    
             CMDdar.View.DisplayMainGrid(varDataProperties, TxtFind, DgnDARDate, XOStatus, SttActivity, ChkEnableDateFilter, DtpMonth, ChkEnableByFilter, CboBy, forcerefresh)
 
-            'Mengisi Datagrid Activity dengan data dari database
             Call OnDgnDateChange()
         End Sub
 
         ''' <summary>
         ''' Menyisipkan menu pada form saat pertama kali dimuat.
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LoadMenu()
-            'Sisipkan ke dalam form
+            ' Insert menu to form
             Com_mms_Menu.LoadIn(Me)
 
-            'Menampilkan Menu DATA
+            ' Show menu DATA
             Com_mms_Menu.ShowMenuData(CMCv.UI.View.MenuStrip.ShowItem.Yes)
 
-            'Menampilkan Menu TOOLS
+            ' Show menu TOOLS
             Com_mms_Menu.ShowMenuTools(CMCv.UI.View.MenuStrip.ShowItem.Yes)
 
-            'Menampilkan Menu REPORTS
+            ' Show menu REPORTS
             Com_mms_Menu.ShowMenuReports(CMCv.UI.View.MenuStrip.ShowItem.Yes)
 
-            'Menampilkan Menu TOOLS > View Attachment
+            ' Show menu TOOLS > View Attachment
             Com_mms_Menu.Visible(varMessageViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
 
-            'Mengambil nilai dari database usersettings, jika ya maka tampilkan Menu Show Attachment
+            ' Retrieve the value from the database usersettings, if yes then show Menu Show Attachment
             If (CMDdar.View.CheckSettings(varDataProperties, "viewphototab")) Then
                 Com_mms_Menu.Checked(varMessageViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
                 SpcContent.Panel2Collapsed = False
@@ -87,24 +113,24 @@ Namespace UI.Canvas
         End Sub
 
         ''' <summary>
-        ''' Memuat setting datagrid
+        ''' Load datagrid settings
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LoadDgn()
-            'Memuat warna acak
+            ' Load random colors
             DgnDARDate.XOGetNewColor()
             DgnDARActivity.XOGetNewColor()
             DgnPhoto.XOGetNewColor()
             DgnFile.XOGetNewColor()
 
-            'Memuat menu klik kanan
+            ' Load right-click menu
             Com_cs_Menu.LoadInGrid(DgnDARActivity)
         End Sub
 
         ''' <summary>
-        ''' 
+        ''' Handle changes in the DARDate datagrid
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub OnDgnDateChange()
             If DgnDARDate.RowCount <> 0 Then
                 varCurrentDate = CType(DgnDARDate.CurrentRow.Cells("employeeactivity_datetime").Value, Date)
@@ -113,7 +139,7 @@ Namespace UI.Canvas
                 varCurrentDate = Now.AddYears(2)
                 varCurrentDateString = "9999-12-31"
             End If
-            CMDdar.View.DisplaySecondGrid(varDataProperties, varCurrentDateString, DgnDARActivity, SttActivity, TxtFind, varShowAttachment, DgnPhoto, DgnFile)
+            'CMDdar.View.DisplaySecondGrid(varDataProperties, varCurrentDateString, DgnDARActivity, SttActivity, TxtFind, varShowAttachment, DgnPhoto, DgnFile)
 
             Call PhotoPlugin(varShowAttachment)
         End Sub
@@ -123,7 +149,7 @@ Namespace UI.Canvas
         ''' </summary>
         ''' <param name="sender"></param>
         ''' <param name="e"></param>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnDarActivity_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnDARActivity.CellClick
             Call OnDgnActivityChange()
         End Sub
@@ -131,7 +157,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Menampilkan foto pada picture box
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub PhotoPlugin(ByVal istabattachmentvisible As Boolean)
             If (istabattachmentvisible) Then
                 If DgnPhoto.RowCount = 0 Then
@@ -155,7 +181,7 @@ Namespace UI.Canvas
         ''' Get photo by option
         ''' </summary>
         ''' <param name="IsTabOpen"></param>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub GetPhotos(Optional istabopen As Boolean = False)
             If (istabopen) AndAlso (DgnDARActivity.RowCount <> 0) Then
                 'waiting some code
@@ -165,7 +191,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Get row ID on record clicked
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetRowID()
             If DgnDARActivity.RowCount = 0 Then
                 varDataProperties.CustomDailyActivityIsNew = True
@@ -179,23 +205,30 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Clearing filters and load default data
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ClearFind()
-            TxtFind.Clear()
-            TxtFind.ClearSearch()
-            ChkEnableDateFilter.Checked = False
-            ChkEnableByFilter.Checked = False
-            DtpMonth.Enabled = False
-            DtpMonth.Value = CType(Now.Year & "-" & Now.Month & "-1", Date)
-            CboBy.Enabled = False
-            Call GetData(True)
-            Call FillEmployee()
+            Try
+                TxtFind.Clear()
+                TxtFind.ClearSearch()
+                ChkEnableDateFilter.Checked = False
+                ChkEnableByFilter.Checked = False
+                DtpMonth.Enabled = False
+                DtpMonth.MaxDate = Now
+                DtpMonth.MinDate = CType(2015 & "-" & Now.Month & "-1", Date)
+                DtpMonth.Value = CType(Now.Year & "-" & Now.Month & "-1", Date)
+                CboBy.Enabled = False
+                Call GetData(True)
+                Call FillEmployee()
+            Catch ex As Exception
+                Decision(My.Application.Info.AssemblyName.ToUpper, "Error : " & ex.Message, LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Return
+            End Try
         End Sub
 
         ''' <summary>
         ''' Load attachment
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LoadAttachment(ByVal istabattachmentvisible As Boolean)
             If (istabattachmentvisible) Then
                 DblBuffer(DgnPhoto)
@@ -211,14 +244,14 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Add new data
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataAddNew() Handles Com_mms_Menu.EventDataAddNew
             With varDataProperties
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Add
                 .AllParameters.Remove(pCommand)
                 .AllParameters.Add(pCommand, "DAR")
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Add new record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Add new record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -237,14 +270,14 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Edit existing data
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub EventDataEdit() Handles Com_mms_Menu.EventDataEdit
             With varDataProperties
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
                 .AllParameters.Remove(pCommand)
                 .AllParameters.Add(pCommand, "DAR")
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Modify existing record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Modify existing record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -270,14 +303,14 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Delete selected data
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataDelete() Handles Com_mms_Menu.EventDataDelete
             With varDataProperties
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
                 .AllParameters.Remove(pCommand)
                 .AllParameters.Add(pCommand, "DAR")
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Delete record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Delete record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -287,7 +320,7 @@ Namespace UI.Canvas
                     Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     .CustomDailyActivityIsNew = False
-                    If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to delete this record?" & vbCrLf & vbCrLf & "=======================================================" & vbCrLf & DgnDARActivity.CurrentRow.Cells("employeeactivity_description").Value.ToString & vbCrLf & "=======================================================", LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                    If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to delete this record?" & vbCrLf & vbCrLf & "=======================================================" & vbCrLf & DgnDARActivity.CurrentRow.Cells("employeeactivity_description").Value.ToString & vbCrLf & "=======================================================", LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
                         If (CMDdar.View.DeleteData(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString)) Then
                             Call GetData(True)
                             Call FillEmployee()
@@ -303,7 +336,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Load data with filter applied
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataRefresh() Handles Com_mms_Menu.EventDataRefresh
             TxtFind.Clear()
             ChkEnableDateFilter.Checked = False
@@ -313,7 +346,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Close form
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataClose() Handles Com_mms_Menu.EventDataClose
             Me.Close()
         End Sub
@@ -321,7 +354,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Search mode
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventToolsFind() Handles Com_mms_Menu.EventToolsFind
             TxtFind.Focus()
         End Sub
@@ -329,7 +362,7 @@ Namespace UI.Canvas
         ''' <summary>
         ''' Toogle view photo menu
         ''' </summary>
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventToolsViewAttachment() Handles Com_mms_Menu.EventToolsViewAttachment
             If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
                 Com_mms_Menu.Checked(varMessageViewAttachment, CType(False, CMCv.UI.View.MenuStrip.ShowItem))
@@ -345,7 +378,7 @@ Namespace UI.Canvas
             Call LoadAttachment(varShowAttachment)
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ContextCopy() Handles Com_cs_Menu.ContextCopy
             If DgnDARActivity.RowCount = 0 Then
                 Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
@@ -354,43 +387,43 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub TxtFind_KeyDown(sender As Object, e As KeyEventArgs) Handles TxtFind.KeyDown
             If e.KeyCode = Keys.Enter Then
                 Call GetData(False)
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DtpMonth_KeyDown(sender As Object, e As KeyEventArgs) Handles DtpMonth.KeyDown
             If e.KeyCode = Keys.Enter Then
                 Call GetData(False)
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnClear_Click(sender As Object, e As EventArgs) Handles BtnClear.Click
             Call ClearFind()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ChkEnableDateFilter_CheckedChanged(sender As Object, e As EventArgs) Handles ChkEnableDateFilter.CheckedChanged
             DtpMonth.Enabled = ChkEnableDateFilter.Checked
         End Sub
 
-        <SupportedOSPlatform("windows")>
-        Private Sub FRMdar_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-            'Memuat Menu
-            Call LoadMenu()
+        '<System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        'Private Sub FRMdar_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        '    'Memuat Menu
+        '    Call LoadMenu()
 
-            'Memuat Datagrid
-            Call LoadDgn()
+        '    'Memuat Datagrid
+        '    Call LoadDgn()
 
-            'Memuat Data
-            Call ClearFind()
-        End Sub
+        '    'Memuat Data
+        '    Call ClearFind()
+        'End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdar_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
             If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
                 CMDdar.View.SaveSettings(varDataProperties, "ViewPhotoTab", "True")
@@ -399,7 +432,7 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdar_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
             SpcDate.SplitterDistance = 190
             If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
@@ -408,14 +441,14 @@ Namespace UI.Canvas
             SpcPhoto.SplitterDistance = (TPPhotos.Width - (300 + SpcPhoto.SplitterWidth))
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CboBy_SelectedIndexChanged(sender As Object, e As EventArgs) Handles CboBy.SelectedIndexChanged
             If (ChkEnableByFilter.Checked) Then
                 Call GetData(False)
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ByFilterChkEnableBy_CheckedChanged(sender As Object, e As EventArgs) Handles ChkEnableByFilter.CheckedChanged
             CboBy.Enabled = ChkEnableByFilter.Checked
             If (ChkEnableByFilter.Checked) Then
@@ -423,21 +456,21 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgndarDate_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnDARDate.CellClick
             If DgnDARDate.RowCount <> 0 Then
                 Call OnDgnDateChange()
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgndarDate_KeyUp(sender As Object, e As KeyEventArgs) Handles DgnDARDate.KeyUp
             If ((e.KeyCode = Keys.Up) OrElse (e.KeyCode = Keys.Down)) AndAlso (DgnDARDate.RowCount > 1) Then
                 Call OnDgnDateChange()
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub OnDgnActivityChange()
             If DgnDARActivity.RowCount <> 0 Then
                 varContentID = DgnDARActivity.CurrentRow.Cells("employeeactivity_id").Value.ToString
@@ -448,14 +481,14 @@ Namespace UI.Canvas
             Call LoadAttachment(varShowAttachment)
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgndarActivity_KeyUp(sender As Object, e As KeyEventArgs) Handles DgnDARActivity.KeyUp
             If ((e.KeyCode = Keys.Up) OrElse (e.KeyCode = Keys.Down)) AndAlso (DgnDARActivity.RowCount > 1) Then
                 Call OnDgnActivityChange()
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnPhoto_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnPhoto.CellContentClick
             With varDataProperties
                 Dim sendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
@@ -473,19 +506,19 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnPhoto_CellClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnPhoto.CellClick
             Call PhotoPlugin(varShowAttachment)
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnPhoto_KeyUp(sender As Object, e As KeyEventArgs) Handles DgnPhoto.KeyUp
             If ((e.KeyCode = Keys.Up) OrElse (e.KeyCode = Keys.Down)) AndAlso (DgnPhoto.RowCount > 1) Then
                 Call PhotoPlugin(varShowAttachment)
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnFile_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnFile.CellContentClick
             With varDataProperties
                 Dim sendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
@@ -524,7 +557,7 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnCopyPhoto_Click(sender As Object, e As EventArgs) Handles BtnCopyPhoto.Click
             Dim varCopyPicture As Image = Nothing
 
@@ -542,12 +575,12 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnSave_Click(sender As Object, e As EventArgs) Handles BtnSave.Click
             Dim varSavePicture As Image = Nothing
 
             If PctbxActivityPhoto.Image Is Nothing Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No photo selected.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(My.Application.Info.AssemblyName.ToUpper, "No photo selected.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 SfdPhoto.Title = "Ingrid Photo - Save As..."
                 SfdPhoto.FileName = DgnPhoto.CurrentRow.Cells("photo_id").Value.ToString & ".jpg"
@@ -567,10 +600,10 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnLike_Click(sender As Object, e As EventArgs) Handles BtnLike.Click
             If PctbxActivityPhoto.Image Is Nothing Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No photo selected.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(My.Application.Info.AssemblyName.ToUpper, "No photo selected.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 If Not (CMDdar.View.IsLike(varDataProperties, DgnPhoto.CurrentRow.Cells("photo_id").Value.ToString, varDataProperties.EmployeeId)) Then
                     If (CMDdar.View.LikePhoto(varDataProperties, DgnPhoto.CurrentRow.Cells("photo_id").Value.ToString, varDataProperties.EmployeeId, DgnDARActivity.CurrentRow.Cells("employee_id").Value.ToString)) Then
@@ -582,18 +615,18 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdarEditor_RecordSaved() Handles Frm_dar_Editor.EventRecordSaved
             Call GetData(True)
             Call FillEmployee()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdarEditor_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Frm_dar_Editor.FormClosed
             Me.Focus()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CommmsMenu_EventReportShow() Handles Com_mms_Menu.EventReportShow
             With varDataProperties
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
@@ -601,7 +634,7 @@ Namespace UI.Canvas
                 .AllParameters.Add(pCommand, "DAR")
 
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Generate Report", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Generate Report", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
