@@ -1080,7 +1080,8 @@ DemoSolution1();
 
 // Demo the second solution.
 //DemoSolution2();
-
+```
+```vb
 ' VB.NET sample:
 ' Demo the first solution.
 DemoSolution1();
@@ -1098,28 +1099,31 @@ DemoSolution1();
 🗹 **Do** use region declarations where there is a large amount of code that would benefit from this organization. Grouping the large amount of code by scope or functionality improves readability and structure of the code.
 
 C++ regions:
+```cpp
+ #pragma region \"Helper Functions for XX\"
 
-> #pragma region \"Helper Functions for XX\"
->
-> \...
->
-> #pragma endregion
+ \...
+
+ #pragma endregion
+```
 
 C# regions:
+```cs
+ #region Helper Functions for XX
 
-> #region Helper Functions for XX
->
-> \...
->
-> #endregion
+ \...
+
+ #endregion
+```
 
 VB.NET regions:
+```vb
+ #Region \"Helper Functions for XX\"
 
-> #Region \"Helper Functions for XX\"
->
-> \...
->
-> #End Region
+ \...
+
+ #End Region
+```
 
 # C++ Coding Standards
 
@@ -1180,37 +1184,39 @@ guards) to prevent unintended multiple inclusions of the header file.
 The #ifndef and #endif from the example, below, should be the first and
 last lines of the header file. The following example shows how to use
 "#ifndef/#endif" as an include guard in "CodeExample.h";
+```cpp
+ // File header comment goes first \...
 
-> // File header comment goes first \...
->
-> #ifndef CODE_EXAMPLE_H\_
->
-> #define CODE_EXAMPLE_H\_
->
-> class CodeExample
->
-> {
->
-> \...
->
-> };
->
-> #endif
+ #ifndef CODE_EXAMPLE_H\_
+
+ #define CODE_EXAMPLE_H\_
+
+ class CodeExample
+
+ {
+
+ \...
+
+ };
+
+ #endif
+```
 
 You can also use "#pragma once" (a Microsoft Compiler specific
 extension) as an alternative to "#ifndef/#endif" include guard:
+```cpp
+ // File header comment goes first \...
 
-> // File header comment goes first \...
->
-> #pragma once
->
-> class CodeExample
->
-> {
->
-> \...
->
-> };
+ #pragma once
+
+ class CodeExample
+
+ {
+
+ \...
+
+ };
+```
 
 🗷 **You should not** implement functions in header files. Header files
 should only contain the declarations of functions and data structures.
@@ -1370,10 +1376,11 @@ should you choose to use Hungarian notation.
 +--------------+------+-----------------------------------------------------------------------------------------------------------------+
 
 For example,
+```cs
+ HANDLE hMapFile = NULL;
 
-> HANDLE hMapFile = NULL;
->
-> DWORD dwError = NO_ERROR;
+ DWORD dwError = NO_ERROR;
+```
 
 Hungarian Prefixes can be used to augment the type information -- the
 prefix is used with the Hungarian tag.
@@ -1400,12 +1407,13 @@ prefix is used with the Hungarian tag.
   -----------------------------------------------------------------------
 
 For example,
+```cpp
+ UINT cch; // Count of characters
 
-> UINT cch; // Count of characters
->
-> PWSTR psz; // String pointer, null terminated
->
-> wchar_t szString\[\] = L\"foo\";
+ PWSTR psz; // String pointer, null terminated
+
+ wchar_t szString\[\] = L\"foo\";
+```
 
 ### UI Control Naming Conventions
 
@@ -1482,76 +1490,80 @@ and you should reinitialize them to NULL or other invalid value after
 freeing them. This prevents the rest of the code from using an
 uninitialized pointer to corrupt the process's address space by
 accidentally reading/writing to an unknown location. For example:
+```cpp
+ Good:
 
-> Good:
->
-> BINARY_TREE \*directoryTree = NULL;
->
-> DWORD \*pdw = (DWORD \*)LocalAlloc(LPTR, 512);
->
-> \...
->
-> if (pdw != NULL)
->
-> {
->
-> LocalFree(pdw);
->
-> pdw = NULL;
->
-> }
->
-> \...
->
-> if (directoryTree != NULL)
->
-> {
->
-> // Free directoryTree with match to way it was allocated
->
-> FreeBinaryTree(directoryTree);
->
-> directoryTree = NULL;
->
-> }
+ BINARY_TREE \*directoryTree = NULL;
+
+ DWORD \*pdw = (DWORD \*)LocalAlloc(LPTR, 512);
+
+ \...
+
+ if (pdw != NULL)
+
+ {
+
+ LocalFree(pdw);
+
+ pdw = NULL;
+
+ }
+
+ \...
+
+ if (directoryTree != NULL)
+
+ {
+
+ // Free directoryTree with match to way it was allocated
+
+ FreeBinaryTree(directoryTree);
+
+ directoryTree = NULL;
+
+ }
+```
 
 🗹 **You** **should** put a space between the \'\*\' character(s) and the
 type when specifying a pointer type/variable, but there should be no
 space between the \'\*\' character(s) and the variable. Setting this
 rule is to be consistent and uniform in code. Here are some examples:
 
-> Good:
->
-> HRESULT GetInterface(IStdInterface \*\*ppSI);
->
-> INFO \*GetInfo(DWORD \*pdwCount);
->
-> DWORD \*pdw = (DWORD \*)pv;
->
-> IUnknown \*pUknwn = static_cast\<IUnknown \*\>(\*ppv);
->
-> Bad:
->
-> HRESULT GetInterface(IStdInterface\*\* ppSI);
->
-> INFO\* GetInfo(DWORD \* pdwCount);
->
-> DWORD\* pdw = (DWORD\*)pv;
->
-> IUnknown\* pUknwn = static_cast\<IUnknown\*\>(\*ppv);
+Good:
+```cpp
+ HRESULT GetInterface(IStdInterface \*\*ppSI);
+
+ INFO \*GetInfo(DWORD \*pdwCount);
+
+ DWORD \*pdw = (DWORD \*)pv;
+
+ IUnknown \*pUknwn = static_cast\<IUnknown \*\>(\*ppv);
+
+ Bad:
+
+ HRESULT GetInterface(IStdInterface\*\* ppSI);
+
+ INFO\* GetInfo(DWORD \* pdwCount);
+
+ DWORD\* pdw = (DWORD\*)pv;
+
+ IUnknown\* pUknwn = static_cast\<IUnknown\*\>(\*ppv);
+```
 
 ## Constants
 
 🗹 **Do** define named constants as 'const' values, instead of "#define"
 values. For example:
 
-> Good:
-
+Good:
+```cpp
 const int BLACK = 3;
+```
 
-> Bad:
-
+Bad:
+```cpp
 #define BLACK 3
+```
 
 When you use const values, the compiler will enforce type checking and
 add the constants to the symbol table, which makes debugging easier. In
