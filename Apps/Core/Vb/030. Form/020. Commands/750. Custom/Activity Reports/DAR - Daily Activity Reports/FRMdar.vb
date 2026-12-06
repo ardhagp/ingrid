@@ -53,8 +53,6 @@
             Call ClearFind()
         End Sub
 
-
-
         ''' <summary>
         ''' Mengisi CBOBy dengan data karyawan
         ''' </summary>
