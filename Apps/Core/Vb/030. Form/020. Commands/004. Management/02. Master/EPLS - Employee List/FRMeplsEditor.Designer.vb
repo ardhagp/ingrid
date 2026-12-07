@@ -22,9 +22,9 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMeplsEditor))
-            Dim DataGridViewCellStyle4 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle5 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle6 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
             ChkAddNew = New CMCv.UI.Control.Chk(components)
             BtnSave = New CMCv.UI.Control.Btn(components)
             BtnCancel = New CMCv.UI.Control.Btn(components)
@@ -34,7 +34,7 @@
             pcbxFrame = New CMCv.UI.Control.Pbx(components)
             tpPermissions = New TabPage()
             GbxCredetials = New CMCv.UI.Control.Gbx(components)
-            ULbl7 = New CMCv.UI.Control.ULbl()
+            ULblUsername = New CMCv.UI.Control.ULbl()
             TxtUsername = New CMCv.UI.Control.Txt(components)
             GbxModulesRoles = New CMCv.UI.Control.Gbx(components)
             DgnModulesRoles = New CMCv.UI.Control.Dgn(components)
@@ -49,15 +49,15 @@
             useraccess_id = New DataGridViewTextBoxColumn()
             module_id = New DataGridViewTextBoxColumn()
             tpEmployment = New TabPage()
-            ULbl13 = New CMCv.UI.Control.ULbl()
+            ULblCompanyEmail = New CMCv.UI.Control.ULbl()
             TxtCompanyEmail = New CMCv.UI.Control.Txt(components)
             BtnBrowseEmploymentType = New CMCv.UI.Control.Btn(components)
-            ULbl14 = New CMCv.UI.Control.ULbl()
-            ULbl12 = New CMCv.UI.Control.ULbl()
-            ULbl11 = New CMCv.UI.Control.ULbl()
-            ULbl10 = New CMCv.UI.Control.ULbl()
-            ULbl9 = New CMCv.UI.Control.ULbl()
-            ULbl6 = New CMCv.UI.Control.ULbl()
+            ULblEmployeeInitial = New CMCv.UI.Control.ULbl()
+            ULblEmployeeCode = New CMCv.UI.Control.ULbl()
+            ULblEmployeeType = New CMCv.UI.Control.ULbl()
+            ULblEmployeePosition = New CMCv.UI.Control.ULbl()
+            ULblDepartment = New CMCv.UI.Control.ULbl()
+            ULblCompany = New CMCv.UI.Control.ULbl()
             ChkActiveEmployee = New CMCv.UI.Control.Chk(components)
             TxtEmployeeNickname = New CMCv.UI.Control.Txt(components)
             TxtEmployeeNumber = New CMCv.UI.Control.Txt(components)
@@ -67,12 +67,12 @@
             TxTDepartment = New CMCv.UI.Control.Txt(components)
             TxtCompany = New CMCv.UI.Control.Txt(components)
             tpGeneral = New TabPage()
-            ULbl_NationalID = New CMCv.UI.Control.ULbl()
-            ULbl5 = New CMCv.UI.Control.ULbl()
-            ULbl4 = New CMCv.UI.Control.ULbl()
-            ULbl3 = New CMCv.UI.Control.ULbl()
-            ULbl16 = New CMCv.UI.Control.ULbl()
-            ULbl2 = New CMCv.UI.Control.ULbl()
+            ULblNationalID = New CMCv.UI.Control.ULbl()
+            ULblEmployeeAddress = New CMCv.UI.Control.ULbl()
+            ULblEmployeeGender = New CMCv.UI.Control.ULbl()
+            ULblEmployeeBirthPlace = New CMCv.UI.Control.ULbl()
+            ULblEmployeeDateOfBirth = New CMCv.UI.Control.ULbl()
+            ULblEmployeeFullName = New CMCv.UI.Control.ULbl()
             TxtAddress = New CMCv.UI.Control.Txt(components)
             TxtBirthPlace = New CMCv.UI.Control.Txt(components)
             DtpBirthDate = New CMCv.UI.Control.Dtp(components)
@@ -113,10 +113,12 @@
             ' 
             ' XOSubtitle
             ' 
+            XOSubtitle.Location = New Point(117, 60)
             XOSubtitle.Size = New Size(1050, 25)
             ' 
             ' XOFormTitle
             ' 
+            XOFormTitle.Location = New Point(88, 12)
             XOFormTitle.Size = New Size(1079, 48)
             ' 
             ' pnl_
@@ -283,7 +285,7 @@
             ' GbxCredetials
             ' 
             GbxCredetials.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-            GbxCredetials.Controls.Add(ULbl7)
+            GbxCredetials.Controls.Add(ULblUsername)
             GbxCredetials.Controls.Add(TxtUsername)
             GbxCredetials.Font = New Font("Segoe UI", 12F)
             GbxCredetials.ForeColor = Color.White
@@ -296,18 +298,18 @@
             GbxCredetials.TabStop = False
             GbxCredetials.Text = "Credentials"
             ' 
-            ' ULbl7
+            ' ULblUsername
             ' 
-            ULbl7.BackColor = Color.Moccasin
-            ULbl7.Location = New Point(11, 54)
-            ULbl7.Margin = New Padding(7, 10, 7, 10)
-            ULbl7.Name = "ULbl7"
-            ULbl7.Size = New Size(250, 39)
-            ULbl7.TabIndex = 301
-            ULbl7.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl7.XOText = "Username"
-            ULbl7.XOTextAdjuster = True
-            ULbl7.XOTextBorder = False
+            ULblUsername.BackColor = Color.Moccasin
+            ULblUsername.Location = New Point(11, 54)
+            ULblUsername.Margin = New Padding(7, 10, 7, 10)
+            ULblUsername.Name = "ULblUsername"
+            ULblUsername.Size = New Size(250, 39)
+            ULblUsername.TabIndex = 301
+            ULblUsername.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblUsername.XOText = "Username"
+            ULblUsername.XOTextAdjuster = True
+            ULblUsername.XOTextBorder = False
             ' 
             ' TxtUsername
             ' 
@@ -331,7 +333,8 @@
             TxtUsername.XOIsReplaceEmptyString = False
             TxtUsername.XOIsSearch = False
             TxtUsername.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtUsername.XOLinkedLabel = Nothing
+            TxtUsername.XOLinkedButton = Nothing
+            TxtUsername.XOLinkedLabel = ULblUsername
             TxtUsername.XOMandatoryBgColor = Color.LightPink
             TxtUsername.XOMandatoryBgColorDefault = Color.White
             TxtUsername.XOMandatoryMessage = Nothing
@@ -363,20 +366,20 @@
             ' 
             DgnModulesRoles.AllowUserToAddRows = False
             DgnModulesRoles.AllowUserToDeleteRows = False
-            DataGridViewCellStyle4.BackColor = Color.FromArgb(CByte(235), CByte(230), CByte(177))
-            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle4
+            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(208), CByte(250), CByte(185))
+            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
             DgnModulesRoles.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnModulesRoles.BorderStyle = BorderStyle.None
             DgnModulesRoles.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnModulesRoles.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle5.BackColor = Color.YellowGreen
-            DataGridViewCellStyle5.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle5.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle5.SelectionBackColor = Color.YellowGreen
-            DataGridViewCellStyle5.SelectionForeColor = Color.Black
-            DataGridViewCellStyle5.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle5
+            DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle2.BackColor = Color.YellowGreen
+            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
+            DataGridViewCellStyle2.SelectionForeColor = Color.Black
+            DataGridViewCellStyle2.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
             DgnModulesRoles.ColumnHeadersHeight = 43
             DgnModulesRoles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
             DgnModulesRoles.Columns.AddRange(New DataGridViewColumn() {modulegroup_name, module_code, useraccess_view, useraccess_add, useraccess_edit, useraccess_delete, useraccess_reports, empty, useraccess_id, module_id})
@@ -388,14 +391,14 @@
             DgnModulesRoles.Name = "DgnModulesRoles"
             DgnModulesRoles.ReadOnly = True
             DgnModulesRoles.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle6.BackColor = Color.YellowGreen
-            DataGridViewCellStyle6.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle6.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle6.SelectionBackColor = Color.Yellow
-            DataGridViewCellStyle6.SelectionForeColor = Color.Black
-            DataGridViewCellStyle6.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle6
+            DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle3.BackColor = Color.YellowGreen
+            DataGridViewCellStyle3.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle3.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle3.SelectionBackColor = Color.Yellow
+            DataGridViewCellStyle3.SelectionForeColor = Color.Black
+            DataGridViewCellStyle3.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
             DgnModulesRoles.RowHeadersWidth = 62
             DgnModulesRoles.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
             DgnModulesRoles.Size = New Size(786, 466)
@@ -517,15 +520,15 @@
             ' tpEmployment
             ' 
             tpEmployment.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
-            tpEmployment.Controls.Add(ULbl13)
+            tpEmployment.Controls.Add(ULblCompanyEmail)
             tpEmployment.Controls.Add(TxtCompanyEmail)
             tpEmployment.Controls.Add(BtnBrowseEmploymentType)
-            tpEmployment.Controls.Add(ULbl14)
-            tpEmployment.Controls.Add(ULbl12)
-            tpEmployment.Controls.Add(ULbl11)
-            tpEmployment.Controls.Add(ULbl10)
-            tpEmployment.Controls.Add(ULbl9)
-            tpEmployment.Controls.Add(ULbl6)
+            tpEmployment.Controls.Add(ULblEmployeeInitial)
+            tpEmployment.Controls.Add(ULblEmployeeCode)
+            tpEmployment.Controls.Add(ULblEmployeeType)
+            tpEmployment.Controls.Add(ULblEmployeePosition)
+            tpEmployment.Controls.Add(ULblDepartment)
+            tpEmployment.Controls.Add(ULblCompany)
             tpEmployment.Controls.Add(ChkActiveEmployee)
             tpEmployment.Controls.Add(TxtEmployeeNickname)
             tpEmployment.Controls.Add(TxtEmployeeNumber)
@@ -541,18 +544,18 @@
             tpEmployment.TabIndex = 2
             tpEmployment.Text = "EMPLOYMENT"
             ' 
-            ' ULbl13
+            ' ULblCompanyEmail
             ' 
-            ULbl13.BackColor = Color.Moccasin
-            ULbl13.Location = New Point(16, 379)
-            ULbl13.Margin = New Padding(5, 6, 5, 6)
-            ULbl13.Name = "ULbl13"
-            ULbl13.Size = New Size(272, 39)
-            ULbl13.TabIndex = 1062
-            ULbl13.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl13.XOText = "Company Email"
-            ULbl13.XOTextAdjuster = False
-            ULbl13.XOTextBorder = False
+            ULblCompanyEmail.BackColor = Color.Moccasin
+            ULblCompanyEmail.Location = New Point(16, 379)
+            ULblCompanyEmail.Margin = New Padding(5, 6, 5, 6)
+            ULblCompanyEmail.Name = "ULblCompanyEmail"
+            ULblCompanyEmail.Size = New Size(272, 39)
+            ULblCompanyEmail.TabIndex = 1062
+            ULblCompanyEmail.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCompanyEmail.XOText = "Company Email"
+            ULblCompanyEmail.XOTextAdjuster = False
+            ULblCompanyEmail.XOTextBorder = False
             ' 
             ' TxtCompanyEmail
             ' 
@@ -572,7 +575,8 @@
             TxtCompanyEmail.XOIsReplaceEmptyString = False
             TxtCompanyEmail.XOIsSearch = False
             TxtCompanyEmail.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtCompanyEmail.XOLinkedLabel = Nothing
+            TxtCompanyEmail.XOLinkedButton = Nothing
+            TxtCompanyEmail.XOLinkedLabel = ULblCompanyEmail
             TxtCompanyEmail.XOMandatoryBgColor = Color.LightPink
             TxtCompanyEmail.XOMandatoryBgColorDefault = Color.White
             TxtCompanyEmail.XOMandatoryMessage = Nothing
@@ -605,83 +609,83 @@
             BtnBrowseEmploymentType.XOValidateAllInput = False
             BtnBrowseEmploymentType.XOValidateAllInputTag = Nothing
             ' 
-            ' ULbl14
+            ' ULblEmployeeInitial
             ' 
-            ULbl14.BackColor = Color.Moccasin
-            ULbl14.Location = New Point(16, 445)
-            ULbl14.Margin = New Padding(12, 17, 12, 17)
-            ULbl14.Name = "ULbl14"
-            ULbl14.Size = New Size(272, 39)
-            ULbl14.TabIndex = 1061
-            ULbl14.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl14.XOText = "Initial"
-            ULbl14.XOTextAdjuster = True
-            ULbl14.XOTextBorder = False
+            ULblEmployeeInitial.BackColor = Color.Moccasin
+            ULblEmployeeInitial.Location = New Point(16, 445)
+            ULblEmployeeInitial.Margin = New Padding(12, 17, 12, 17)
+            ULblEmployeeInitial.Name = "ULblEmployeeInitial"
+            ULblEmployeeInitial.Size = New Size(272, 39)
+            ULblEmployeeInitial.TabIndex = 1061
+            ULblEmployeeInitial.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeInitial.XOText = "Initial"
+            ULblEmployeeInitial.XOTextAdjuster = True
+            ULblEmployeeInitial.XOTextBorder = False
             ' 
-            ' ULbl12
+            ' ULblEmployeeCode
             ' 
-            ULbl12.BackColor = Color.MistyRose
-            ULbl12.Location = New Point(16, 313)
-            ULbl12.Margin = New Padding(12, 17, 12, 17)
-            ULbl12.Name = "ULbl12"
-            ULbl12.Size = New Size(272, 39)
-            ULbl12.TabIndex = 1059
-            ULbl12.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl12.XOText = "Emp. Code"
-            ULbl12.XOTextAdjuster = True
-            ULbl12.XOTextBorder = False
+            ULblEmployeeCode.BackColor = Color.MistyRose
+            ULblEmployeeCode.Location = New Point(16, 313)
+            ULblEmployeeCode.Margin = New Padding(12, 17, 12, 17)
+            ULblEmployeeCode.Name = "ULblEmployeeCode"
+            ULblEmployeeCode.Size = New Size(272, 39)
+            ULblEmployeeCode.TabIndex = 1059
+            ULblEmployeeCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeCode.XOText = "Emp. Code"
+            ULblEmployeeCode.XOTextAdjuster = True
+            ULblEmployeeCode.XOTextBorder = False
             ' 
-            ' ULbl11
+            ' ULblEmployeeType
             ' 
-            ULbl11.BackColor = Color.MistyRose
-            ULbl11.Location = New Point(16, 247)
-            ULbl11.Margin = New Padding(12, 17, 12, 17)
-            ULbl11.Name = "ULbl11"
-            ULbl11.Size = New Size(272, 39)
-            ULbl11.TabIndex = 1058
-            ULbl11.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl11.XOText = "Emp. Type"
-            ULbl11.XOTextAdjuster = True
-            ULbl11.XOTextBorder = False
+            ULblEmployeeType.BackColor = Color.MistyRose
+            ULblEmployeeType.Location = New Point(16, 247)
+            ULblEmployeeType.Margin = New Padding(12, 17, 12, 17)
+            ULblEmployeeType.Name = "ULblEmployeeType"
+            ULblEmployeeType.Size = New Size(272, 39)
+            ULblEmployeeType.TabIndex = 1058
+            ULblEmployeeType.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeType.XOText = "Emp. Type"
+            ULblEmployeeType.XOTextAdjuster = True
+            ULblEmployeeType.XOTextBorder = False
             ' 
-            ' ULbl10
+            ' ULblEmployeePosition
             ' 
-            ULbl10.BackColor = Color.MistyRose
-            ULbl10.Location = New Point(16, 178)
-            ULbl10.Margin = New Padding(12, 17, 12, 17)
-            ULbl10.Name = "ULbl10"
-            ULbl10.Size = New Size(272, 39)
-            ULbl10.TabIndex = 1057
-            ULbl10.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl10.XOText = "Position"
-            ULbl10.XOTextAdjuster = True
-            ULbl10.XOTextBorder = False
+            ULblEmployeePosition.BackColor = Color.MistyRose
+            ULblEmployeePosition.Location = New Point(16, 178)
+            ULblEmployeePosition.Margin = New Padding(12, 17, 12, 17)
+            ULblEmployeePosition.Name = "ULblEmployeePosition"
+            ULblEmployeePosition.Size = New Size(272, 39)
+            ULblEmployeePosition.TabIndex = 1057
+            ULblEmployeePosition.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeePosition.XOText = "Position"
+            ULblEmployeePosition.XOTextAdjuster = True
+            ULblEmployeePosition.XOTextBorder = False
             ' 
-            ' ULbl9
+            ' ULblDepartment
             ' 
-            ULbl9.BackColor = Color.MistyRose
-            ULbl9.Location = New Point(16, 108)
-            ULbl9.Margin = New Padding(12, 17, 12, 17)
-            ULbl9.Name = "ULbl9"
-            ULbl9.Size = New Size(272, 39)
-            ULbl9.TabIndex = 1056
-            ULbl9.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl9.XOText = "Department"
-            ULbl9.XOTextAdjuster = True
-            ULbl9.XOTextBorder = False
+            ULblDepartment.BackColor = Color.MistyRose
+            ULblDepartment.Location = New Point(16, 108)
+            ULblDepartment.Margin = New Padding(12, 17, 12, 17)
+            ULblDepartment.Name = "ULblDepartment"
+            ULblDepartment.Size = New Size(272, 39)
+            ULblDepartment.TabIndex = 1056
+            ULblDepartment.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartment.XOText = "Department"
+            ULblDepartment.XOTextAdjuster = True
+            ULblDepartment.XOTextBorder = False
             ' 
-            ' ULbl6
+            ' ULblCompany
             ' 
-            ULbl6.BackColor = Color.MistyRose
-            ULbl6.Location = New Point(16, 38)
-            ULbl6.Margin = New Padding(12, 17, 12, 17)
-            ULbl6.Name = "ULbl6"
-            ULbl6.Size = New Size(272, 39)
-            ULbl6.TabIndex = 1055
-            ULbl6.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl6.XOText = "Company"
-            ULbl6.XOTextAdjuster = True
-            ULbl6.XOTextBorder = False
+            ULblCompany.BackColor = Color.MistyRose
+            ULblCompany.Location = New Point(16, 38)
+            ULblCompany.Margin = New Padding(12, 17, 12, 17)
+            ULblCompany.Name = "ULblCompany"
+            ULblCompany.Size = New Size(272, 39)
+            ULblCompany.TabIndex = 1055
+            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompany.XOText = "Company"
+            ULblCompany.XOTextAdjuster = True
+            ULblCompany.XOTextBorder = False
             ' 
             ' ChkActiveEmployee
             ' 
@@ -719,7 +723,8 @@
             TxtEmployeeNickname.XOIsReplaceEmptyString = False
             TxtEmployeeNickname.XOIsSearch = False
             TxtEmployeeNickname.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
-            TxtEmployeeNickname.XOLinkedLabel = Nothing
+            TxtEmployeeNickname.XOLinkedButton = Nothing
+            TxtEmployeeNickname.XOLinkedLabel = ULblEmployeeInitial
             TxtEmployeeNickname.XOMandatoryBgColor = Color.LightPink
             TxtEmployeeNickname.XOMandatoryBgColorDefault = Color.White
             TxtEmployeeNickname.XOMandatoryMessage = Nothing
@@ -752,7 +757,8 @@
             TxtEmployeeNumber.XOIsReplaceEmptyString = False
             TxtEmployeeNumber.XOIsSearch = False
             TxtEmployeeNumber.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
-            TxtEmployeeNumber.XOLinkedLabel = Nothing
+            TxtEmployeeNumber.XOLinkedButton = Nothing
+            TxtEmployeeNumber.XOLinkedLabel = ULblEmployeeCode
             TxtEmployeeNumber.XOMandatoryBgColor = Color.LightPink
             TxtEmployeeNumber.XOMandatoryBgColorDefault = Color.White
             TxtEmployeeNumber.XOMandatoryMessage = Nothing
@@ -786,7 +792,8 @@
             TxtEmploymentType.XOIsReplaceEmptyString = False
             TxtEmploymentType.XOIsSearch = False
             TxtEmploymentType.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtEmploymentType.XOLinkedLabel = Nothing
+            TxtEmploymentType.XOLinkedButton = BtnBrowseEmploymentType
+            TxtEmploymentType.XOLinkedLabel = ULblEmployeeType
             TxtEmploymentType.XOMandatoryBgColor = Color.LightPink
             TxtEmploymentType.XOMandatoryBgColorDefault = Color.White
             TxtEmploymentType.XOMandatoryMessage = Nothing
@@ -820,7 +827,8 @@
             TxtPosition.XOIsReplaceEmptyString = False
             TxtPosition.XOIsSearch = False
             TxtPosition.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtPosition.XOLinkedLabel = Nothing
+            TxtPosition.XOLinkedButton = BtnBrowsePosition
+            TxtPosition.XOLinkedLabel = ULblEmployeePosition
             TxtPosition.XOMandatoryBgColor = Color.LightPink
             TxtPosition.XOMandatoryBgColorDefault = Color.White
             TxtPosition.XOMandatoryMessage = Nothing
@@ -875,7 +883,8 @@
             TxTDepartment.XOIsReplaceEmptyString = False
             TxTDepartment.XOIsSearch = False
             TxTDepartment.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxTDepartment.XOLinkedLabel = Nothing
+            TxTDepartment.XOLinkedButton = Nothing
+            TxTDepartment.XOLinkedLabel = ULblDepartment
             TxTDepartment.XOMandatoryBgColor = Color.LightPink
             TxTDepartment.XOMandatoryBgColorDefault = Color.White
             TxTDepartment.XOMandatoryMessage = Nothing
@@ -909,7 +918,8 @@
             TxtCompany.XOIsReplaceEmptyString = False
             TxtCompany.XOIsSearch = False
             TxtCompany.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtCompany.XOLinkedLabel = Nothing
+            TxtCompany.XOLinkedButton = Nothing
+            TxtCompany.XOLinkedLabel = ULblCompany
             TxtCompany.XOMandatoryBgColor = Color.LightPink
             TxtCompany.XOMandatoryBgColorDefault = Color.White
             TxtCompany.XOMandatoryMessage = Nothing
@@ -926,12 +936,12 @@
             ' 
             tpGeneral.AutoScroll = True
             tpGeneral.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
-            tpGeneral.Controls.Add(ULbl_NationalID)
-            tpGeneral.Controls.Add(ULbl5)
-            tpGeneral.Controls.Add(ULbl4)
-            tpGeneral.Controls.Add(ULbl3)
-            tpGeneral.Controls.Add(ULbl16)
-            tpGeneral.Controls.Add(ULbl2)
+            tpGeneral.Controls.Add(ULblNationalID)
+            tpGeneral.Controls.Add(ULblEmployeeAddress)
+            tpGeneral.Controls.Add(ULblEmployeeGender)
+            tpGeneral.Controls.Add(ULblEmployeeBirthPlace)
+            tpGeneral.Controls.Add(ULblEmployeeDateOfBirth)
+            tpGeneral.Controls.Add(ULblEmployeeFullName)
             tpGeneral.Controls.Add(TxtAddress)
             tpGeneral.Controls.Add(TxtBirthPlace)
             tpGeneral.Controls.Add(DtpBirthDate)
@@ -946,83 +956,83 @@
             tpGeneral.TabIndex = 0
             tpGeneral.Text = "PERSONAL"
             ' 
-            ' ULbl_NationalID
+            ' ULblNationalID
             ' 
-            ULbl_NationalID.BackColor = Color.MistyRose
-            ULbl_NationalID.Location = New Point(16, 38)
-            ULbl_NationalID.Margin = New Padding(9, 13, 9, 13)
-            ULbl_NationalID.Name = "ULbl_NationalID"
-            ULbl_NationalID.Size = New Size(272, 39)
-            ULbl_NationalID.TabIndex = 1056
-            ULbl_NationalID.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl_NationalID.XOText = "National ID Card"
-            ULbl_NationalID.XOTextAdjuster = True
-            ULbl_NationalID.XOTextBorder = False
+            ULblNationalID.BackColor = Color.MistyRose
+            ULblNationalID.Location = New Point(16, 38)
+            ULblNationalID.Margin = New Padding(9, 13, 9, 13)
+            ULblNationalID.Name = "ULblNationalID"
+            ULblNationalID.Size = New Size(272, 39)
+            ULblNationalID.TabIndex = 1056
+            ULblNationalID.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblNationalID.XOText = "National ID Card"
+            ULblNationalID.XOTextAdjuster = True
+            ULblNationalID.XOTextBorder = False
             ' 
-            ' ULbl5
+            ' ULblEmployeeAddress
             ' 
-            ULbl5.BackColor = Color.Moccasin
-            ULbl5.Location = New Point(16, 379)
-            ULbl5.Margin = New Padding(9, 13, 9, 13)
-            ULbl5.Name = "ULbl5"
-            ULbl5.Size = New Size(272, 254)
-            ULbl5.TabIndex = 1055
-            ULbl5.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl5.XOText = "Address"
-            ULbl5.XOTextAdjuster = True
-            ULbl5.XOTextBorder = False
+            ULblEmployeeAddress.BackColor = Color.Moccasin
+            ULblEmployeeAddress.Location = New Point(16, 379)
+            ULblEmployeeAddress.Margin = New Padding(9, 13, 9, 13)
+            ULblEmployeeAddress.Name = "ULblEmployeeAddress"
+            ULblEmployeeAddress.Size = New Size(272, 254)
+            ULblEmployeeAddress.TabIndex = 1055
+            ULblEmployeeAddress.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeAddress.XOText = "Address"
+            ULblEmployeeAddress.XOTextAdjuster = True
+            ULblEmployeeAddress.XOTextBorder = False
             ' 
-            ' ULbl4
+            ' ULblEmployeeGender
             ' 
-            ULbl4.BackColor = Color.MistyRose
-            ULbl4.Location = New Point(16, 313)
-            ULbl4.Margin = New Padding(9, 13, 9, 13)
-            ULbl4.Name = "ULbl4"
-            ULbl4.Size = New Size(272, 39)
-            ULbl4.TabIndex = 1054
-            ULbl4.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl4.XOText = "Gender"
-            ULbl4.XOTextAdjuster = True
-            ULbl4.XOTextBorder = False
+            ULblEmployeeGender.BackColor = Color.MistyRose
+            ULblEmployeeGender.Location = New Point(16, 313)
+            ULblEmployeeGender.Margin = New Padding(9, 13, 9, 13)
+            ULblEmployeeGender.Name = "ULblEmployeeGender"
+            ULblEmployeeGender.Size = New Size(272, 39)
+            ULblEmployeeGender.TabIndex = 1054
+            ULblEmployeeGender.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeGender.XOText = "Gender"
+            ULblEmployeeGender.XOTextAdjuster = True
+            ULblEmployeeGender.XOTextBorder = False
             ' 
-            ' ULbl3
+            ' ULblEmployeeBirthPlace
             ' 
-            ULbl3.BackColor = Color.MistyRose
-            ULbl3.Location = New Point(16, 247)
-            ULbl3.Margin = New Padding(9, 13, 9, 13)
-            ULbl3.Name = "ULbl3"
-            ULbl3.Size = New Size(272, 39)
-            ULbl3.TabIndex = 1053
-            ULbl3.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl3.XOText = "Birth Place"
-            ULbl3.XOTextAdjuster = True
-            ULbl3.XOTextBorder = False
+            ULblEmployeeBirthPlace.BackColor = Color.MistyRose
+            ULblEmployeeBirthPlace.Location = New Point(16, 247)
+            ULblEmployeeBirthPlace.Margin = New Padding(9, 13, 9, 13)
+            ULblEmployeeBirthPlace.Name = "ULblEmployeeBirthPlace"
+            ULblEmployeeBirthPlace.Size = New Size(272, 39)
+            ULblEmployeeBirthPlace.TabIndex = 1053
+            ULblEmployeeBirthPlace.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeBirthPlace.XOText = "Birth Place"
+            ULblEmployeeBirthPlace.XOTextAdjuster = True
+            ULblEmployeeBirthPlace.XOTextBorder = False
             ' 
-            ' ULbl16
+            ' ULblEmployeeDateOfBirth
             ' 
-            ULbl16.BackColor = Color.MistyRose
-            ULbl16.Location = New Point(16, 178)
-            ULbl16.Margin = New Padding(9, 13, 9, 13)
-            ULbl16.Name = "ULbl16"
-            ULbl16.Size = New Size(272, 39)
-            ULbl16.TabIndex = 1052
-            ULbl16.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl16.XOText = "Date of Birth"
-            ULbl16.XOTextAdjuster = True
-            ULbl16.XOTextBorder = False
+            ULblEmployeeDateOfBirth.BackColor = Color.MistyRose
+            ULblEmployeeDateOfBirth.Location = New Point(16, 178)
+            ULblEmployeeDateOfBirth.Margin = New Padding(9, 13, 9, 13)
+            ULblEmployeeDateOfBirth.Name = "ULblEmployeeDateOfBirth"
+            ULblEmployeeDateOfBirth.Size = New Size(272, 39)
+            ULblEmployeeDateOfBirth.TabIndex = 1052
+            ULblEmployeeDateOfBirth.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeDateOfBirth.XOText = "Date of Birth"
+            ULblEmployeeDateOfBirth.XOTextAdjuster = True
+            ULblEmployeeDateOfBirth.XOTextBorder = False
             ' 
-            ' ULbl2
+            ' ULblEmployeeFullName
             ' 
-            ULbl2.BackColor = Color.MistyRose
-            ULbl2.Location = New Point(16, 108)
-            ULbl2.Margin = New Padding(9, 13, 9, 13)
-            ULbl2.Name = "ULbl2"
-            ULbl2.Size = New Size(272, 39)
-            ULbl2.TabIndex = 1051
-            ULbl2.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl2.XOText = "Full Name"
-            ULbl2.XOTextAdjuster = True
-            ULbl2.XOTextBorder = False
+            ULblEmployeeFullName.BackColor = Color.MistyRose
+            ULblEmployeeFullName.Location = New Point(16, 108)
+            ULblEmployeeFullName.Margin = New Padding(9, 13, 9, 13)
+            ULblEmployeeFullName.Name = "ULblEmployeeFullName"
+            ULblEmployeeFullName.Size = New Size(272, 39)
+            ULblEmployeeFullName.TabIndex = 1051
+            ULblEmployeeFullName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeFullName.XOText = "Full Name"
+            ULblEmployeeFullName.XOTextAdjuster = True
+            ULblEmployeeFullName.XOTextBorder = False
             ' 
             ' TxtAddress
             ' 
@@ -1046,7 +1056,8 @@
             TxtAddress.XOIsReplaceEmptyString = False
             TxtAddress.XOIsSearch = False
             TxtAddress.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
-            TxtAddress.XOLinkedLabel = Nothing
+            TxtAddress.XOLinkedButton = Nothing
+            TxtAddress.XOLinkedLabel = ULblEmployeeAddress
             TxtAddress.XOMandatoryBgColor = Color.LightPink
             TxtAddress.XOMandatoryBgColorDefault = Color.White
             TxtAddress.XOMandatoryMessage = Nothing
@@ -1079,7 +1090,8 @@
             TxtBirthPlace.XOIsReplaceEmptyString = False
             TxtBirthPlace.XOIsSearch = False
             TxtBirthPlace.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
-            TxtBirthPlace.XOLinkedLabel = Nothing
+            TxtBirthPlace.XOLinkedButton = Nothing
+            TxtBirthPlace.XOLinkedLabel = ULblEmployeeBirthPlace
             TxtBirthPlace.XOMandatoryBgColor = Color.LightPink
             TxtBirthPlace.XOMandatoryBgColorDefault = Color.White
             TxtBirthPlace.XOMandatoryMessage = Nothing
@@ -1124,7 +1136,8 @@
             TxtPersonalID.XOIsReplaceEmptyString = False
             TxtPersonalID.XOIsSearch = False
             TxtPersonalID.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
-            TxtPersonalID.XOLinkedLabel = ULbl_NationalID
+            TxtPersonalID.XOLinkedButton = Nothing
+            TxtPersonalID.XOLinkedLabel = ULblNationalID
             TxtPersonalID.XOMandatoryBgColor = Color.LightPink
             TxtPersonalID.XOMandatoryBgColorDefault = Color.White
             TxtPersonalID.XOMandatoryMessage = Nothing
@@ -1170,7 +1183,8 @@
             TxtFullName.XOIsReplaceEmptyString = False
             TxtFullName.XOIsSearch = False
             TxtFullName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
-            TxtFullName.XOLinkedLabel = Nothing
+            TxtFullName.XOLinkedButton = Nothing
+            TxtFullName.XOLinkedLabel = ULblEmployeeFullName
             TxtFullName.XOMandatoryBgColor = Color.LightPink
             TxtFullName.XOMandatoryBgColorDefault = Color.White
             TxtFullName.XOMandatoryMessage = Nothing
@@ -1290,19 +1304,19 @@
         Friend WithEvents GbxCredetials As CMCv.UI.Control.Gbx
         Friend WithEvents TxtUsername As CMCv.UI.Control.Txt
         Friend WithEvents ULbl8 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl5 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl4 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl3 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl16 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl2 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl14 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl12 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl11 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl10 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl9 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl6 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl7 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl_NationalID As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeAddress As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeGender As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeBirthPlace As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeDateOfBirth As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeFullName As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeInitial As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeCode As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeeType As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblEmployeePosition As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDepartment As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCompany As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblUsername As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblNationalID As CMCv.UI.Control.ULbl
         Friend WithEvents BtnBrowseEmploymentType As CMCv.UI.Control.Btn
         Friend WithEvents BtnRemovePhoto As CMCv.UI.Control.Btn
         Friend WithEvents modulegroup_name As DataGridViewTextBoxColumn
@@ -1316,6 +1330,6 @@
         Friend WithEvents useraccess_id As DataGridViewTextBoxColumn
         Friend WithEvents module_id As DataGridViewTextBoxColumn
         Friend WithEvents TxtCompanyEmail As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl13 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCompanyEmail As CMCv.UI.Control.ULbl
     End Class
 End Namespace

@@ -287,10 +287,14 @@
         ''' <param name="e"></param>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub TxtFullName_TextChanged(sender As Object, e As EventArgs) Handles TxtFullName.TextChanged
-            ' If the "Full Name" text box is not empty, generate a nickname based on the initials of the full name. The method splits the full name into words, takes the first letter of each word, concatenates them, and converts them to uppercase to form the nickname. This provides a convenient way to create a nickname without requiring additional input from the user.
-            If TxtFullName.Text.Length > 0 Then
-                TxtEmployeeNickname.Text = String.Concat(TxtFullName.Text.Trim.Split(" "c).Select(Function(w) w(0))).ToUpper()
-            End If
+            Try
+                ' If the "Full Name" text box is not empty, generate a nickname based on the initials of the full name. The method splits the full name into words, takes the first letter of each word, concatenates them, and converts them to uppercase to form the nickname. This provides a convenient way to create a nickname without requiring additional input from the user.
+                If TxtFullName.Text.Length > 0 Then
+                    TxtEmployeeNickname.Text = String.Concat(TxtFullName.Text.Trim.Split(" "c).Select(Function(w) w(0))).ToUpper()
+                End If
+            Catch ex As Exception
+                Decision(My.Application.Info.AssemblyName.ToUpper, "An error occurred while generating the nickname: " & ex.Message, LibApp.Ingrid.Global.PopupType.Alert, "Please do a correction to your input.", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+            End Try
         End Sub
 
         ''' <summary>
