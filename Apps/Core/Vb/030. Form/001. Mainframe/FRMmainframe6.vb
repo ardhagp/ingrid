@@ -982,7 +982,8 @@ Namespace UI.Canvas
                 End If
 
                 PnlProfile.Visible = IsProfileVisible(CInt(.Rows(0).Item(tSettings.C_SettingsShowProfile)), CBool(varDataProperties.AllParameters(tIngrid.P_UserIsRoot)))
-                PnlProfile.Height = 320
+                PnlProfile.Height = CMCv.DpiHelper.PixelScale(Me, 220)
+
                 ' If the profile panel is visible, we retrieve and display the user's profile information, including welcome message, employee number, name, position, and profile image. If the profile panel is not visible, we clear the labels and image to ensure no sensitive information is displayed.
                 If (PnlProfile.Visible) Then
                     LblWelcome.Text = LibSQL.CMDapp.ProfilePanel.Welcome(varDataProperties)

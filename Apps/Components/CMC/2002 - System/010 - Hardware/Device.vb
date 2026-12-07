@@ -1,5 +1,6 @@
 ﻿Imports System.Windows.Forms
 Imports System.Drawing
+Imports CMCv.UI.Canvas
 
 Namespace Device
     Public Enum DeviceFormFactor
@@ -48,6 +49,20 @@ Namespace Device
 
             ' Classify the device based on the diagonal size
             Return ClassifyByDiagonal(varDiagonalInches)
+        End Function
+
+        ''' <summary>
+        ''' Scales a pixel value based on the DPI of the provided form. This method is useful for ensuring that UI elements are appropriately sized across different screen resolutions and DPI settings.
+        ''' It takes a form and a pixel value as input, and returns the scaled pixel value.
+        ''' The scaling is done by multiplying the input value by the ratio of the form's DPI to the standard DPI (96).
+        ''' This ensures that UI elements maintain consistent physical size across different display settings.
+        ''' </summary>
+        ''' <param name="form">The form whose DPI is used for scaling.</param>
+        ''' <param name="value">The pixel value to be scaled.</param>
+        ''' <returns>The scaled pixel value.</returns>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function PixelScale(form As System.Windows.Forms.Form, value As Integer) As Integer
+            Return CInt(value * (form.DeviceDpi / 96.0F))
         End Function
 
         Public Shared Function ClassifyByDiagonal(diagonal As Double) As DeviceFormFactor
