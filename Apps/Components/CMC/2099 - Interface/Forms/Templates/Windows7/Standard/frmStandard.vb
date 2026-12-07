@@ -64,7 +64,8 @@ Namespace UI.Canvas
 
                 If XOWikiUrl <> String.Empty Then
                     BtnHelp.Visible = True
-                    Await ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_HELP, BtnHelp,, 64, 64, True, "Module")
+                    Await ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_HELP,
+                                                                            BtnHelp,, 48, 48, True, "Module", Me)
                 Else
                     BtnHelp.Visible = False
                 End If

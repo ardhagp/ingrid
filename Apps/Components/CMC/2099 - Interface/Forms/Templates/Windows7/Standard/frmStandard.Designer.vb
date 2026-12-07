@@ -22,15 +22,15 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMstandard))
-            Dim MySettings1 As My.MySettings = New My.MySettings()
-            Dim MySettings2 As My.MySettings = New My.MySettings()
+            Dim MySettings3 As My.MySettings = New My.MySettings()
+            Dim MySettings4 As My.MySettings = New My.MySettings()
             pnl_ = New UI.Control.Pnl(components)
-            XOFormTitle = New UI.Control.Lbl(components)
-            XOSubtitle = New UI.Control.Lbl(components)
             BtnHelp = New UI.Control.Btn(components)
             XOLogo = New UI.Control.Pbx(components)
             SLFLogo = New UI.Control.Pbx(components)
             XOLogoBackground = New UI.Control.Pbx(components)
+            XOFormTitle = New UI.Control.Lbl(components)
+            XOSubtitle = New UI.Control.Lbl(components)
             XOStatus = New UI.Control.Stt(components)
             SLFStatusLabel = New System.Windows.Forms.ToolStripStatusLabel()
             XOPanel = New UI.Control.Pnl(components)
@@ -59,35 +59,6 @@
             pnl_.Name = "pnl_"
             pnl_.Size = New System.Drawing.Size(1307, 104)
             pnl_.TabIndex = 999
-            ' 
-            ' XOFormTitle
-            ' 
-            XOFormTitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
-            XOFormTitle.BackColor = Drawing.Color.Transparent
-            XOFormTitle.Font = New System.Drawing.Font("Segoe UI", 18.0F, Drawing.FontStyle.Bold)
-            XOFormTitle.ForeColor = Drawing.Color.White
-            XOFormTitle.Location = New System.Drawing.Point(88, 7)
-            XOFormTitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
-            XOFormTitle.Name = "XOFormTitle"
-            XOFormTitle.Size = New System.Drawing.Size(1205, 48)
-            XOFormTitle.TabIndex = 997
-            XOFormTitle.Text = "{Form Title}"
-            XOFormTitle.TextAlign = Drawing.ContentAlignment.MiddleLeft
-            XOFormTitle.XOCustomElipsis = False
-            ' 
-            ' XOSubtitle
-            ' 
-            XOSubtitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
-            XOSubtitle.BackColor = Drawing.Color.Transparent
-            XOSubtitle.Font = New System.Drawing.Font("Segoe UI", 9.0F)
-            XOSubtitle.ForeColor = Drawing.Color.White
-            XOSubtitle.Location = New System.Drawing.Point(117, 58)
-            XOSubtitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
-            XOSubtitle.Name = "XOSubtitle"
-            XOSubtitle.Size = New System.Drawing.Size(1176, 25)
-            XOSubtitle.TabIndex = 996
-            XOSubtitle.Text = "Sub Deskripsi Form"
-            XOSubtitle.XOCustomElipsis = False
             ' 
             ' BtnHelp
             ' 
@@ -128,11 +99,11 @@
             ' SLFLogo
             ' 
             SLFLogo.BackColor = Drawing.Color.Black
-            MySettings1.CameraDeviceId = 0
-            MySettings1.MRUFiles = CType(resources.GetObject("MySettings1.MRUFiles"), Specialized.StringCollection)
-            MySettings1.SettingsKey = ""
-            MySettings1.SLFBackground = Drawing.Color.Black
-            SLFLogo.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings1, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
+            MySettings3.CameraDeviceId = 0
+            MySettings3.MRUFiles = CType(resources.GetObject("MySettings3.MRUFiles"), Specialized.StringCollection)
+            MySettings3.SettingsKey = ""
+            MySettings3.SLFBackground = Drawing.Color.Black
+            SLFLogo.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings3, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
             SLFLogo.ErrorImage = CType(resources.GetObject("SLFLogo.ErrorImage"), Drawing.Image)
             SLFLogo.Image = CType(resources.GetObject("SLFLogo.Image"), Drawing.Image)
             SLFLogo.InitialImage = CType(resources.GetObject("SLFLogo.InitialImage"), Drawing.Image)
@@ -150,11 +121,11 @@
             ' XOLogoBackground
             ' 
             XOLogoBackground.BackColor = Drawing.Color.Black
-            MySettings2.CameraDeviceId = 0
-            MySettings2.MRUFiles = CType(resources.GetObject("MySettings2.MRUFiles"), Specialized.StringCollection)
-            MySettings2.SettingsKey = ""
-            MySettings2.SLFBackground = Drawing.Color.Black
-            XOLogoBackground.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings2, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
+            MySettings4.CameraDeviceId = 0
+            MySettings4.MRUFiles = CType(resources.GetObject("MySettings4.MRUFiles"), Specialized.StringCollection)
+            MySettings4.SettingsKey = ""
+            MySettings4.SLFBackground = Drawing.Color.Black
+            XOLogoBackground.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings4, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
             XOLogoBackground.ErrorImage = CType(resources.GetObject("XOLogoBackground.ErrorImage"), Drawing.Image)
             XOLogoBackground.InitialImage = CType(resources.GetObject("XOLogoBackground.InitialImage"), Drawing.Image)
             XOLogoBackground.Location = New System.Drawing.Point(3, 6)
@@ -166,6 +137,35 @@
             XOLogoBackground.TabStop = False
             XOLogoBackground.XOBorderColor = Drawing.Color.DodgerBlue
             XOLogoBackground.XOShowBorder = False
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
+            XOFormTitle.BackColor = Drawing.Color.Transparent
+            XOFormTitle.Font = New System.Drawing.Font("Segoe UI", 18.0F, Drawing.FontStyle.Bold)
+            XOFormTitle.ForeColor = Drawing.Color.White
+            XOFormTitle.Location = New System.Drawing.Point(88, 7)
+            XOFormTitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
+            XOFormTitle.Name = "XOFormTitle"
+            XOFormTitle.Size = New System.Drawing.Size(1205, 48)
+            XOFormTitle.TabIndex = 997
+            XOFormTitle.Text = "{Form Title}"
+            XOFormTitle.TextAlign = Drawing.ContentAlignment.MiddleLeft
+            XOFormTitle.XOCustomElipsis = False
+            ' 
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
+            XOSubtitle.BackColor = Drawing.Color.Transparent
+            XOSubtitle.Font = New System.Drawing.Font("Segoe UI", 9.0F)
+            XOSubtitle.ForeColor = Drawing.Color.White
+            XOSubtitle.Location = New System.Drawing.Point(117, 58)
+            XOSubtitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
+            XOSubtitle.Name = "XOSubtitle"
+            XOSubtitle.Size = New System.Drawing.Size(1176, 25)
+            XOSubtitle.TabIndex = 996
+            XOSubtitle.Text = "{Form description}"
+            XOSubtitle.XOCustomElipsis = False
             ' 
             ' XOStatus
             ' 

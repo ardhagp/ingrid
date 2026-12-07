@@ -76,7 +76,8 @@ Namespace UI.Canvas
             Try
                 varDevice = CMCv.Device.Device.DetectFormFactor
                 CMCv.ImageEditor.File.GetImage.GetImageFromUrlAsync(My.Settings.URL_MainframeBackground, Me,, True, "Background")
-                CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_OPENCOMMAND, BtnExecute,, 48, 48, True, "Button")
+                CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_OPENCOMMAND,
+                                                                       BtnExecute,, 32, 32, True, "Button", Me)
                 PctProfile.Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-images.svg", True, 72, 72)
                 Ms_mainframe.Items("SUPPORT").Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-UPDATE.svg", True, 24, 24)
 
