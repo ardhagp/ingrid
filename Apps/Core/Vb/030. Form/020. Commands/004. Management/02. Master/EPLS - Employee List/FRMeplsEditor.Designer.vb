@@ -67,7 +67,7 @@
             TxTDepartment = New CMCv.UI.Control.Txt(components)
             TxtCompany = New CMCv.UI.Control.Txt(components)
             tpGeneral = New TabPage()
-            ULbl1 = New CMCv.UI.Control.ULbl()
+            ULbl_NationalID = New CMCv.UI.Control.ULbl()
             ULbl5 = New CMCv.UI.Control.ULbl()
             ULbl4 = New CMCv.UI.Control.ULbl()
             ULbl3 = New CMCv.UI.Control.ULbl()
@@ -111,12 +111,20 @@
             PnlBottomButton.Controls.SetChildIndex(BtnSave, 0)
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             ' 
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Size = New Size(1050, 25)
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Size = New Size(1079, 48)
+            ' 
             ' pnl_
             ' 
             pnl_.Margin = New Padding(7, 5, 7, 5)
             pnl_.Size = New Size(1181, 110)
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.AutoScroll = True
             XOPanel.Controls.Add(BtnRemovePhoto)
@@ -321,7 +329,9 @@
             TxtUsername.XOIsMandatory = False
             TxtUsername.XOIsPlaceholder = False
             TxtUsername.XOIsReplaceEmptyString = False
+            TxtUsername.XOIsSearch = False
             TxtUsername.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtUsername.XOLinkedLabel = Nothing
             TxtUsername.XOMandatoryBgColor = Color.LightPink
             TxtUsername.XOMandatoryBgColorDefault = Color.White
             TxtUsername.XOMandatoryMessage = Nothing
@@ -353,7 +363,7 @@
             ' 
             DgnModulesRoles.AllowUserToAddRows = False
             DgnModulesRoles.AllowUserToDeleteRows = False
-            DataGridViewCellStyle4.BackColor = Color.FromArgb(CByte(204), CByte(193), CByte(174))
+            DataGridViewCellStyle4.BackColor = Color.FromArgb(CByte(235), CByte(230), CByte(177))
             DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle4
             DgnModulesRoles.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnModulesRoles.BorderStyle = BorderStyle.None
@@ -560,7 +570,9 @@
             TxtCompanyEmail.XOIsMandatory = False
             TxtCompanyEmail.XOIsPlaceholder = False
             TxtCompanyEmail.XOIsReplaceEmptyString = False
+            TxtCompanyEmail.XOIsSearch = False
             TxtCompanyEmail.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtCompanyEmail.XOLinkedLabel = Nothing
             TxtCompanyEmail.XOMandatoryBgColor = Color.LightPink
             TxtCompanyEmail.XOMandatoryBgColorDefault = Color.White
             TxtCompanyEmail.XOMandatoryMessage = Nothing
@@ -705,7 +717,9 @@
             TxtEmployeeNickname.XOIsMandatory = False
             TxtEmployeeNickname.XOIsPlaceholder = False
             TxtEmployeeNickname.XOIsReplaceEmptyString = False
+            TxtEmployeeNickname.XOIsSearch = False
             TxtEmployeeNickname.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtEmployeeNickname.XOLinkedLabel = Nothing
             TxtEmployeeNickname.XOMandatoryBgColor = Color.LightPink
             TxtEmployeeNickname.XOMandatoryBgColorDefault = Color.White
             TxtEmployeeNickname.XOMandatoryMessage = Nothing
@@ -736,7 +750,9 @@
             TxtEmployeeNumber.XOIsMandatory = True
             TxtEmployeeNumber.XOIsPlaceholder = False
             TxtEmployeeNumber.XOIsReplaceEmptyString = False
+            TxtEmployeeNumber.XOIsSearch = False
             TxtEmployeeNumber.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtEmployeeNumber.XOLinkedLabel = Nothing
             TxtEmployeeNumber.XOMandatoryBgColor = Color.LightPink
             TxtEmployeeNumber.XOMandatoryBgColorDefault = Color.White
             TxtEmployeeNumber.XOMandatoryMessage = Nothing
@@ -768,7 +784,9 @@
             TxtEmploymentType.XOIsMandatory = False
             TxtEmploymentType.XOIsPlaceholder = False
             TxtEmploymentType.XOIsReplaceEmptyString = False
+            TxtEmploymentType.XOIsSearch = False
             TxtEmploymentType.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtEmploymentType.XOLinkedLabel = Nothing
             TxtEmploymentType.XOMandatoryBgColor = Color.LightPink
             TxtEmploymentType.XOMandatoryBgColorDefault = Color.White
             TxtEmploymentType.XOMandatoryMessage = Nothing
@@ -800,7 +818,9 @@
             TxtPosition.XOIsMandatory = False
             TxtPosition.XOIsPlaceholder = False
             TxtPosition.XOIsReplaceEmptyString = False
+            TxtPosition.XOIsSearch = False
             TxtPosition.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtPosition.XOLinkedLabel = Nothing
             TxtPosition.XOMandatoryBgColor = Color.LightPink
             TxtPosition.XOMandatoryBgColorDefault = Color.White
             TxtPosition.XOMandatoryMessage = Nothing
@@ -853,7 +873,9 @@
             TxTDepartment.XOIsMandatory = False
             TxTDepartment.XOIsPlaceholder = False
             TxTDepartment.XOIsReplaceEmptyString = False
+            TxTDepartment.XOIsSearch = False
             TxTDepartment.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxTDepartment.XOLinkedLabel = Nothing
             TxTDepartment.XOMandatoryBgColor = Color.LightPink
             TxTDepartment.XOMandatoryBgColorDefault = Color.White
             TxTDepartment.XOMandatoryMessage = Nothing
@@ -885,7 +907,9 @@
             TxtCompany.XOIsMandatory = False
             TxtCompany.XOIsPlaceholder = False
             TxtCompany.XOIsReplaceEmptyString = False
+            TxtCompany.XOIsSearch = False
             TxtCompany.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtCompany.XOLinkedLabel = Nothing
             TxtCompany.XOMandatoryBgColor = Color.LightPink
             TxtCompany.XOMandatoryBgColorDefault = Color.White
             TxtCompany.XOMandatoryMessage = Nothing
@@ -902,7 +926,7 @@
             ' 
             tpGeneral.AutoScroll = True
             tpGeneral.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
-            tpGeneral.Controls.Add(ULbl1)
+            tpGeneral.Controls.Add(ULbl_NationalID)
             tpGeneral.Controls.Add(ULbl5)
             tpGeneral.Controls.Add(ULbl4)
             tpGeneral.Controls.Add(ULbl3)
@@ -922,18 +946,18 @@
             tpGeneral.TabIndex = 0
             tpGeneral.Text = "PERSONAL"
             ' 
-            ' ULbl1
+            ' ULbl_NationalID
             ' 
-            ULbl1.BackColor = Color.MistyRose
-            ULbl1.Location = New Point(16, 38)
-            ULbl1.Margin = New Padding(9, 13, 9, 13)
-            ULbl1.Name = "ULbl1"
-            ULbl1.Size = New Size(272, 39)
-            ULbl1.TabIndex = 1056
-            ULbl1.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl1.XOText = "National ID Card"
-            ULbl1.XOTextAdjuster = True
-            ULbl1.XOTextBorder = False
+            ULbl_NationalID.BackColor = Color.MistyRose
+            ULbl_NationalID.Location = New Point(16, 38)
+            ULbl_NationalID.Margin = New Padding(9, 13, 9, 13)
+            ULbl_NationalID.Name = "ULbl_NationalID"
+            ULbl_NationalID.Size = New Size(272, 39)
+            ULbl_NationalID.TabIndex = 1056
+            ULbl_NationalID.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULbl_NationalID.XOText = "National ID Card"
+            ULbl_NationalID.XOTextAdjuster = True
+            ULbl_NationalID.XOTextBorder = False
             ' 
             ' ULbl5
             ' 
@@ -1020,7 +1044,9 @@
             TxtAddress.XOIsMandatory = False
             TxtAddress.XOIsPlaceholder = False
             TxtAddress.XOIsReplaceEmptyString = False
+            TxtAddress.XOIsSearch = False
             TxtAddress.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtAddress.XOLinkedLabel = Nothing
             TxtAddress.XOMandatoryBgColor = Color.LightPink
             TxtAddress.XOMandatoryBgColorDefault = Color.White
             TxtAddress.XOMandatoryMessage = Nothing
@@ -1051,7 +1077,9 @@
             TxtBirthPlace.XOIsMandatory = True
             TxtBirthPlace.XOIsPlaceholder = False
             TxtBirthPlace.XOIsReplaceEmptyString = False
+            TxtBirthPlace.XOIsSearch = False
             TxtBirthPlace.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtBirthPlace.XOLinkedLabel = Nothing
             TxtBirthPlace.XOMandatoryBgColor = Color.LightPink
             TxtBirthPlace.XOMandatoryBgColorDefault = Color.White
             TxtBirthPlace.XOMandatoryMessage = Nothing
@@ -1094,7 +1122,9 @@
             TxtPersonalID.XOIsMandatory = True
             TxtPersonalID.XOIsPlaceholder = False
             TxtPersonalID.XOIsReplaceEmptyString = False
+            TxtPersonalID.XOIsSearch = False
             TxtPersonalID.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtPersonalID.XOLinkedLabel = ULbl_NationalID
             TxtPersonalID.XOMandatoryBgColor = Color.LightPink
             TxtPersonalID.XOMandatoryBgColorDefault = Color.White
             TxtPersonalID.XOMandatoryMessage = Nothing
@@ -1138,7 +1168,9 @@
             TxtFullName.XOIsMandatory = True
             TxtFullName.XOIsPlaceholder = False
             TxtFullName.XOIsReplaceEmptyString = False
+            TxtFullName.XOIsSearch = False
             TxtFullName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtFullName.XOLinkedLabel = Nothing
             TxtFullName.XOMandatoryBgColor = Color.LightPink
             TxtFullName.XOMandatoryBgColorDefault = Color.White
             TxtFullName.XOMandatoryMessage = Nothing
@@ -1210,7 +1242,6 @@
             PnlBottomButton.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
@@ -1271,7 +1302,7 @@
         Friend WithEvents ULbl9 As CMCv.UI.Control.ULbl
         Friend WithEvents ULbl6 As CMCv.UI.Control.ULbl
         Friend WithEvents ULbl7 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl1 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULbl_NationalID As CMCv.UI.Control.ULbl
         Friend WithEvents BtnBrowseEmploymentType As CMCv.UI.Control.Btn
         Friend WithEvents BtnRemovePhoto As CMCv.UI.Control.Btn
         Friend WithEvents modulegroup_name As DataGridViewTextBoxColumn

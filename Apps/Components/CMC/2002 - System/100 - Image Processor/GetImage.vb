@@ -345,7 +345,8 @@
     Optional width As Integer = 24,
     Optional height As Integer = 24,
     Optional isusecache As Boolean = False,
-    Optional cachesubdirectory As String = ""
+    Optional cachesubdirectory As String = "",
+    Optional [form] As System.Windows.Forms.Form = Nothing
 ) As Task(Of Boolean)
 
             Try
@@ -393,7 +394,7 @@
                 'End Using
 
                 ' Convert to Bitmap
-                Dim bmp As System.Drawing.Bitmap = svgDoc.Draw(width, height)
+                Dim bmp As System.Drawing.Bitmap = svgDoc.Draw(DpiHelper.PixelScale(form, width), DpiHelper.PixelScale(form, height))
 
                 ' Assign to Button
                 button.Image = bmp

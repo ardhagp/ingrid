@@ -299,7 +299,7 @@
         ICh3d3cuZXZhbm9sZHMuY29tKQAh/hdNb2RpZmllZCBAIEdpZk1hZ2ljLmNvbQA7
 </value>
   </data>
-  <data name="MySettings1.MRUFiles" mimetype="application/x-microsoft.net.object.binary.base64">
+  <data name="MySettings3.MRUFiles" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAElTeXN0ZW0sIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0
         cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAvU3lzdGVtLkNvbGxlY3Rpb25z
@@ -606,7 +606,7 @@
         ICh3d3cuZXZhbm9sZHMuY29tKQAh/hdNb2RpZmllZCBAIEdpZk1hZ2ljLmNvbQA7
 </value>
   </data>
-  <data name="MySettings2.MRUFiles" mimetype="application/x-microsoft.net.object.binary.base64">
+  <data name="MySettings4.MRUFiles" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAElTeXN0ZW0sIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0
         cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAvU3lzdGVtLkNvbGxlY3Rpb25z
@@ -795,6 +795,9 @@
   </data>
   <metadata name="XOStatus.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 56</value>
+  </metadata>
+  <metadata name="Ttp.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>149, 56</value>
   </metadata>
   <data name="$this.Icon" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>

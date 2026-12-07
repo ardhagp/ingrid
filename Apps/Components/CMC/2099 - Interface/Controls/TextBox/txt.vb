@@ -1,4 +1,6 @@
-﻿Namespace UI.Control
+﻿Imports System.Windows.Forms
+
+Namespace UI.Control
     Public Class Txt
         Inherits System.Windows.Forms.TextBox
 
@@ -24,6 +26,11 @@
             Me.XOPlaceholderText = "Type then press Enter"
             Me.XOPasswordLengthMin = 8
             Me.XOPasswordStrengthCalc = False
+
+            If XOLinkedLabel IsNot Nothing Then
+                XOLinkedLabel.Height = XOPixelScale(Me, Me.Height)
+            End If
+
             Call FontSearchBox(True)
         End Sub
 
@@ -277,6 +284,11 @@
             Return varSqlSafeText
         End Function
 
+        '<System.Runtime.CompilerServices.Extension>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Function XOPixelScale(control As System.Windows.Forms.TextBox, value As Integer) As Integer
+            Return CInt(Math.Round(value * (control.DeviceDpi / 96.0F)))
+        End Function
         Private Sub CheckRestriction(valenurestriction As UI.Control.ControlCodeBase.EnumRestriction)
             Select Case valenurestriction
                 ' No restriction, allow all input
