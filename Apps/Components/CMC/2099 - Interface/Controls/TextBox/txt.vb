@@ -31,6 +31,10 @@ Namespace UI.Control
                 XOLinkedLabel.Height = XOPixelScale(Me, Me.Height)
             End If
 
+            If XOLinkedButton IsNot Nothing Then
+                XOLinkedButton.Height = XOPixelScale(Me, Me.Height)
+            End If
+
             Call FontSearchBox(True)
         End Sub
 
@@ -714,13 +718,25 @@ Namespace UI.Control
 
         Private varLinkedLabel As UI.Control.ULbl
         <System.ComponentModel.Category("XO.Format"),
-            System.ComponentModel.Description("Specifies the label control that is visually linked to this text box for enhanced user guidance")>
+            System.ComponentModel.Description("Specifies the label control that is visually linked to this text box")>
         Public Property XOLinkedLabel() As UI.Control.ULbl
             Get
                 Return varLinkedLabel
             End Get
             Set(value As UI.Control.ULbl)
                 varLinkedLabel = value
+            End Set
+        End Property
+
+        Private varLinkedButton As UI.Control.Btn
+        <System.ComponentModel.Category("XO.Format"),
+            System.ComponentModel.Description("Specifies the button control that is visually linked to this text box")>
+        Public Property XOLinkedButton() As UI.Control.Btn
+            Get
+                Return varLinkedButton
+            End Get
+            Set(value As UI.Control.Btn)
+                varLinkedButton = value
             End Set
         End Property
 

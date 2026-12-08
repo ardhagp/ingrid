@@ -65,7 +65,7 @@ Namespace UI.Canvas
                 If XOWikiUrl <> String.Empty Then
                     BtnHelp.Visible = True
                     Await ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_HELP,
-                                                                            BtnHelp,, 48, 48, True, "Module", Me)
+                                                                            BtnHelp,, 32, 32, True, "Module", Me)
                 Else
                     BtnHelp.Visible = False
                 End If
@@ -177,6 +177,8 @@ Namespace UI.Canvas
                 XOFormTitle.Width = pnl_.Width - 102 ' pnl_.width = 1307 ; XOFormTitle.widht = 1205
                 XOSubtitle.Width = pnl_.Width - 131 ' pnl_.width = 1307 ; XOSubtitle.widht = 1176
             End If
+            XOFormTitle.Top = DpiHelper.PixelScale(Me, 8)
+            XOSubtitle.Top = DpiHelper.PixelScale(Me, 40)
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
