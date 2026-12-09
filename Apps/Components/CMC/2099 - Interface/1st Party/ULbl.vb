@@ -18,6 +18,10 @@ Namespace UI.Control
             Me.XOText = "Text"
             Me.XOTextBorder = False
             Me.XOLabelColor = UI.Control.ControlCodeBase.EnumColorSelect.Default
+
+            If XOLinkedText IsNot Nothing Then
+                Me.Height = XOPixelScale(Me, XOLinkedText.Height)
+            End If
         End Sub
 
         <System.ComponentModel.Category("XO.Format"),
@@ -84,6 +88,18 @@ Namespace UI.Control
                 Tmr_.Enabled = False
             End If
         End Sub
+
+        Private varLinkedText As UI.Control.Txt
+        <System.ComponentModel.Category("XO.Format"),
+            System.ComponentModel.Description("Specifies the text control that is visually linked to this label")>
+        Public Property XOLinkedText() As UI.Control.Txt
+            Get
+                Return varLinkedText
+            End Get
+            Set(value As UI.Control.Txt)
+                varLinkedText = value
+            End Set
+        End Property
 
         Private varLabelColor As UI.Control.ControlCodeBase.EnumColorSelect
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -161,5 +177,11 @@ Namespace UI.Control
         Private Sub ULbl_Paint(sender As Object, e As System.Windows.Forms.PaintEventArgs) Handles Me.Paint
             UText.Height = Me.Height
         End Sub
+
+        '<System.Runtime.CompilerServices.Extension>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Function XOPixelScale(control As ULbl, value As Integer) As Integer
+            Return CInt(Math.Round(value * (control.DeviceDpi / 96.0F)))
+        End Function
     End Class
 End Namespace

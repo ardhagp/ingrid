@@ -22,9 +22,9 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMeplsEditor))
-            Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle10 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle11 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle12 As DataGridViewCellStyle = New DataGridViewCellStyle()
             ChkAddNew = New CMCv.UI.Control.Chk(components)
             BtnSave = New CMCv.UI.Control.Btn(components)
             BtnCancel = New CMCv.UI.Control.Btn(components)
@@ -307,6 +307,7 @@
             ULblUsername.Size = New Size(250, 39)
             ULblUsername.TabIndex = 301
             ULblUsername.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblUsername.XOLinkedText = Nothing
             ULblUsername.XOText = "Username"
             ULblUsername.XOTextAdjuster = True
             ULblUsername.XOTextBorder = False
@@ -366,20 +367,20 @@
             ' 
             DgnModulesRoles.AllowUserToAddRows = False
             DgnModulesRoles.AllowUserToDeleteRows = False
-            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(208), CByte(250), CByte(185))
-            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+            DataGridViewCellStyle10.BackColor = Color.FromArgb(CByte(209), CByte(207), CByte(163))
+            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle10
             DgnModulesRoles.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnModulesRoles.BorderStyle = BorderStyle.None
             DgnModulesRoles.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnModulesRoles.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle2.BackColor = Color.YellowGreen
-            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
-            DataGridViewCellStyle2.SelectionForeColor = Color.Black
-            DataGridViewCellStyle2.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+            DataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle11.BackColor = Color.YellowGreen
+            DataGridViewCellStyle11.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle11.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle11.SelectionBackColor = Color.YellowGreen
+            DataGridViewCellStyle11.SelectionForeColor = Color.Black
+            DataGridViewCellStyle11.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
             DgnModulesRoles.ColumnHeadersHeight = 43
             DgnModulesRoles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
             DgnModulesRoles.Columns.AddRange(New DataGridViewColumn() {modulegroup_name, module_code, useraccess_view, useraccess_add, useraccess_edit, useraccess_delete, useraccess_reports, empty, useraccess_id, module_id})
@@ -391,14 +392,14 @@
             DgnModulesRoles.Name = "DgnModulesRoles"
             DgnModulesRoles.ReadOnly = True
             DgnModulesRoles.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle3.BackColor = Color.YellowGreen
-            DataGridViewCellStyle3.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle3.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle3.SelectionBackColor = Color.Yellow
-            DataGridViewCellStyle3.SelectionForeColor = Color.Black
-            DataGridViewCellStyle3.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
+            DataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle12.BackColor = Color.YellowGreen
+            DataGridViewCellStyle12.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle12.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle12.SelectionBackColor = Color.Yellow
+            DataGridViewCellStyle12.SelectionForeColor = Color.Black
+            DataGridViewCellStyle12.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle12
             DgnModulesRoles.RowHeadersWidth = 62
             DgnModulesRoles.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
             DgnModulesRoles.Size = New Size(786, 466)
@@ -553,6 +554,7 @@
             ULblCompanyEmail.Size = New Size(272, 39)
             ULblCompanyEmail.TabIndex = 1062
             ULblCompanyEmail.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCompanyEmail.XOLinkedText = Nothing
             ULblCompanyEmail.XOText = "Company Email"
             ULblCompanyEmail.XOTextAdjuster = False
             ULblCompanyEmail.XOTextBorder = False
@@ -618,6 +620,7 @@
             ULblEmployeeInitial.Size = New Size(272, 39)
             ULblEmployeeInitial.TabIndex = 1061
             ULblEmployeeInitial.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeInitial.XOLinkedText = Nothing
             ULblEmployeeInitial.XOText = "Initial"
             ULblEmployeeInitial.XOTextAdjuster = True
             ULblEmployeeInitial.XOTextBorder = False
@@ -631,6 +634,7 @@
             ULblEmployeeCode.Size = New Size(272, 39)
             ULblEmployeeCode.TabIndex = 1059
             ULblEmployeeCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeCode.XOLinkedText = Nothing
             ULblEmployeeCode.XOText = "Emp. Code"
             ULblEmployeeCode.XOTextAdjuster = True
             ULblEmployeeCode.XOTextBorder = False
@@ -644,6 +648,7 @@
             ULblEmployeeType.Size = New Size(272, 39)
             ULblEmployeeType.TabIndex = 1058
             ULblEmployeeType.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeType.XOLinkedText = Nothing
             ULblEmployeeType.XOText = "Emp. Type"
             ULblEmployeeType.XOTextAdjuster = True
             ULblEmployeeType.XOTextBorder = False
@@ -657,6 +662,7 @@
             ULblEmployeePosition.Size = New Size(272, 39)
             ULblEmployeePosition.TabIndex = 1057
             ULblEmployeePosition.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeePosition.XOLinkedText = Nothing
             ULblEmployeePosition.XOText = "Position"
             ULblEmployeePosition.XOTextAdjuster = True
             ULblEmployeePosition.XOTextBorder = False
@@ -670,6 +676,7 @@
             ULblDepartment.Size = New Size(272, 39)
             ULblDepartment.TabIndex = 1056
             ULblDepartment.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartment.XOLinkedText = Nothing
             ULblDepartment.XOText = "Department"
             ULblDepartment.XOTextAdjuster = True
             ULblDepartment.XOTextBorder = False
@@ -683,6 +690,7 @@
             ULblCompany.Size = New Size(272, 39)
             ULblCompany.TabIndex = 1055
             ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompany.XOLinkedText = Nothing
             ULblCompany.XOText = "Company"
             ULblCompany.XOTextAdjuster = True
             ULblCompany.XOTextBorder = False
@@ -965,6 +973,7 @@
             ULblNationalID.Size = New Size(272, 39)
             ULblNationalID.TabIndex = 1056
             ULblNationalID.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblNationalID.XOLinkedText = Nothing
             ULblNationalID.XOText = "National ID Card"
             ULblNationalID.XOTextAdjuster = True
             ULblNationalID.XOTextBorder = False
@@ -978,6 +987,7 @@
             ULblEmployeeAddress.Size = New Size(272, 254)
             ULblEmployeeAddress.TabIndex = 1055
             ULblEmployeeAddress.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeAddress.XOLinkedText = Nothing
             ULblEmployeeAddress.XOText = "Address"
             ULblEmployeeAddress.XOTextAdjuster = True
             ULblEmployeeAddress.XOTextBorder = False
@@ -991,6 +1001,7 @@
             ULblEmployeeGender.Size = New Size(272, 39)
             ULblEmployeeGender.TabIndex = 1054
             ULblEmployeeGender.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeGender.XOLinkedText = Nothing
             ULblEmployeeGender.XOText = "Gender"
             ULblEmployeeGender.XOTextAdjuster = True
             ULblEmployeeGender.XOTextBorder = False
@@ -1004,6 +1015,7 @@
             ULblEmployeeBirthPlace.Size = New Size(272, 39)
             ULblEmployeeBirthPlace.TabIndex = 1053
             ULblEmployeeBirthPlace.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeBirthPlace.XOLinkedText = Nothing
             ULblEmployeeBirthPlace.XOText = "Birth Place"
             ULblEmployeeBirthPlace.XOTextAdjuster = True
             ULblEmployeeBirthPlace.XOTextBorder = False
@@ -1017,6 +1029,7 @@
             ULblEmployeeDateOfBirth.Size = New Size(272, 39)
             ULblEmployeeDateOfBirth.TabIndex = 1052
             ULblEmployeeDateOfBirth.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeDateOfBirth.XOLinkedText = Nothing
             ULblEmployeeDateOfBirth.XOText = "Date of Birth"
             ULblEmployeeDateOfBirth.XOTextAdjuster = True
             ULblEmployeeDateOfBirth.XOTextBorder = False
@@ -1030,6 +1043,7 @@
             ULblEmployeeFullName.Size = New Size(272, 39)
             ULblEmployeeFullName.TabIndex = 1051
             ULblEmployeeFullName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeFullName.XOLinkedText = Nothing
             ULblEmployeeFullName.XOText = "Full Name"
             ULblEmployeeFullName.XOTextAdjuster = True
             ULblEmployeeFullName.XOTextBorder = False
@@ -1114,6 +1128,7 @@
             DtpBirthDate.Name = "DtpBirthDate"
             DtpBirthDate.Size = New Size(425, 39)
             DtpBirthDate.TabIndex = 102
+            DtpBirthDate.XOLinkedLabel = ULblEmployeeDateOfBirth
             DtpBirthDate.XOResetOnDisabled = False
             ' 
             ' TxtPersonalID
@@ -1162,6 +1177,7 @@
             CboGender.Name = "CboGender"
             CboGender.Size = New Size(425, 40)
             CboGender.TabIndex = 104
+            CboGender.XOLinkedLabel = ULblEmployeeGender
             ' 
             ' TxtFullName
             ' 
@@ -1221,6 +1237,7 @@
             ULbl8.Size = New Size(250, 39)
             ULbl8.TabIndex = 1041
             ULbl8.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULbl8.XOLinkedText = TxtPersonalID
             ULbl8.XOText = "Photo"
             ULbl8.XOTextAdjuster = False
             ULbl8.XOTextBorder = False
