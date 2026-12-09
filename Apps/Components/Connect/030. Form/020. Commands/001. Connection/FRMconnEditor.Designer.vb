@@ -26,23 +26,23 @@
             BtnCancel = New CMCv.UI.Control.Btn(components)
             TbctlBasic = New CMCv.UI.Control.Tbx(components)
             tp1_ = New TabPage()
-            ULbl3 = New CMCv.UI.Control.ULbl()
+            ULblClient = New CMCv.UI.Control.ULbl()
             TxtClient = New CMCv.UI.Control.Txt(components)
             ChkIsMasked = New CMCv.UI.Control.Chk(components)
             btnExport = New CMCv.UI.Control.Btn(components)
             CboDBEngine = New CMCv.UI.Control.Cbo(components)
-            ULbl1 = New CMCv.UI.Control.ULbl()
-            ULbl_DatabaseName = New CMCv.UI.Control.ULbl()
+            ULblDatabaseEngine = New CMCv.UI.Control.ULbl()
+            ULblDatabaseName = New CMCv.UI.Control.ULbl()
             TxtDatabaseName = New CMCv.UI.Control.Txt(components)
             ChkDefault = New CMCv.UI.Control.Chk(components)
             TxtPassword = New CMCv.UI.Control.Txt(components)
             TxtUsername = New CMCv.UI.Control.Txt(components)
-            ULbl_Password = New CMCv.UI.Control.ULbl()
-            ULbl_Username = New CMCv.UI.Control.ULbl()
-            ULbl_Port = New CMCv.UI.Control.ULbl()
+            ULblPassword = New CMCv.UI.Control.ULbl()
+            ULblUsername = New CMCv.UI.Control.ULbl()
+            ULblPort = New CMCv.UI.Control.ULbl()
             TxtPort = New CMCv.UI.Control.Txt(components)
-            ULbl_Address = New CMCv.UI.Control.ULbl()
-            ULbl_Name = New CMCv.UI.Control.ULbl()
+            ULblServerAddress = New CMCv.UI.Control.ULbl()
+            ULblConnectionName = New CMCv.UI.Control.ULbl()
             TxtConnectionName = New CMCv.UI.Control.Txt(components)
             TxtAddress = New CMCv.UI.Control.Txt(components)
             tp2_ = New TabPage()
@@ -51,7 +51,7 @@
             Pnl1 = New CMCv.UI.Control.Pnl(components)
             txtImportContent = New CMCv.UI.Control.Txt(components)
             btnGet = New CMCv.UI.Control.Btn(components)
-            ULbl2 = New CMCv.UI.Control.ULbl()
+            ULblConnectionCode = New CMCv.UI.Control.ULbl()
             txtImportCode = New CMCv.UI.Control.Txt(components)
             Btn_Test = New CMCv.UI.Control.Btn(components)
             TtAllComponents = New ToolTip(components)
@@ -79,12 +79,22 @@
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             PnlBottomButton.Controls.SetChildIndex(Btn_Test, 0)
             ' 
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Location = New Point(117, 60)
+            XOSubtitle.Size = New Size(676, 25)
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Location = New Point(88, 12)
+            XOFormTitle.Size = New Size(705, 48)
+            ' 
             ' pnl_
             ' 
             pnl_.Margin = New Padding(7, 5, 7, 5)
             pnl_.Size = New Size(807, 110)
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(TbctlBasic)
             XOPanel.Margin = New Padding(7, 5, 7, 5)
@@ -155,23 +165,23 @@
             ' 
             tp1_.AutoScroll = True
             tp1_.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
-            tp1_.Controls.Add(ULbl3)
+            tp1_.Controls.Add(ULblClient)
             tp1_.Controls.Add(TxtClient)
             tp1_.Controls.Add(ChkIsMasked)
             tp1_.Controls.Add(btnExport)
             tp1_.Controls.Add(CboDBEngine)
-            tp1_.Controls.Add(ULbl1)
-            tp1_.Controls.Add(ULbl_DatabaseName)
+            tp1_.Controls.Add(ULblDatabaseEngine)
+            tp1_.Controls.Add(ULblDatabaseName)
             tp1_.Controls.Add(TxtDatabaseName)
             tp1_.Controls.Add(ChkDefault)
             tp1_.Controls.Add(TxtPassword)
             tp1_.Controls.Add(TxtUsername)
-            tp1_.Controls.Add(ULbl_Password)
-            tp1_.Controls.Add(ULbl_Username)
-            tp1_.Controls.Add(ULbl_Port)
+            tp1_.Controls.Add(ULblPassword)
+            tp1_.Controls.Add(ULblUsername)
+            tp1_.Controls.Add(ULblPort)
             tp1_.Controls.Add(TxtPort)
-            tp1_.Controls.Add(ULbl_Address)
-            tp1_.Controls.Add(ULbl_Name)
+            tp1_.Controls.Add(ULblServerAddress)
+            tp1_.Controls.Add(ULblConnectionName)
             tp1_.Controls.Add(TxtConnectionName)
             tp1_.Controls.Add(TxtAddress)
             tp1_.Location = New Point(4, 41)
@@ -182,19 +192,20 @@
             tp1_.TabIndex = 0
             tp1_.Text = "CONFIG"
             ' 
-            ' ULbl3
+            ' ULblClient
             ' 
-            ULbl3.BackColor = Color.AliceBlue
-            ULbl3.Location = New Point(16, 510)
-            ULbl3.Margin = New Padding(5, 6, 5, 6)
-            ULbl3.Name = "ULbl3"
-            ULbl3.Size = New Size(272, 35)
-            ULbl3.TabIndex = 1012
-            TtAllComponents.SetToolTip(ULbl3, "Test")
-            ULbl3.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl3.XOText = "Client"
-            ULbl3.XOTextAdjuster = False
-            ULbl3.XOTextBorder = False
+            ULblClient.BackColor = Color.AliceBlue
+            ULblClient.Location = New Point(16, 510)
+            ULblClient.Margin = New Padding(5, 6, 5, 6)
+            ULblClient.Name = "ULblClient"
+            ULblClient.Size = New Size(272, 35)
+            ULblClient.TabIndex = 1012
+            TtAllComponents.SetToolTip(ULblClient, "Test")
+            ULblClient.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblClient.XOLinkedText = Nothing
+            ULblClient.XOText = "Client"
+            ULblClient.XOTextAdjuster = False
+            ULblClient.XOTextBorder = False
             ' 
             ' TxtClient
             ' 
@@ -212,7 +223,10 @@
             TxtClient.XOIsMandatory = False
             TxtClient.XOIsPlaceholder = True
             TxtClient.XOIsReplaceEmptyString = False
+            TxtClient.XOIsSearch = False
             TxtClient.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtClient.XOLinkedButton = Nothing
+            TxtClient.XOLinkedLabel = ULblClient
             TxtClient.XOMandatoryBgColor = Color.LightPink
             TxtClient.XOMandatoryBgColorDefault = Color.White
             TxtClient.XOMandatoryMessage = Nothing
@@ -271,32 +285,35 @@
             CboDBEngine.Name = "CboDBEngine"
             CboDBEngine.Size = New Size(413, 40)
             CboDBEngine.TabIndex = 2
+            CboDBEngine.XOLinkedLabel = ULblDatabaseEngine
             ' 
-            ' ULbl1
+            ' ULblDatabaseEngine
             ' 
-            ULbl1.BackColor = Color.AliceBlue
-            ULbl1.Location = New Point(16, 108)
-            ULbl1.Margin = New Padding(10, 8, 10, 8)
-            ULbl1.Name = "ULbl1"
-            ULbl1.Size = New Size(272, 40)
-            ULbl1.TabIndex = 1010
-            ULbl1.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl1.XOText = "DB Engine"
-            ULbl1.XOTextAdjuster = False
-            ULbl1.XOTextBorder = False
+            ULblDatabaseEngine.BackColor = Color.AliceBlue
+            ULblDatabaseEngine.Location = New Point(16, 108)
+            ULblDatabaseEngine.Margin = New Padding(10, 8, 10, 8)
+            ULblDatabaseEngine.Name = "ULblDatabaseEngine"
+            ULblDatabaseEngine.Size = New Size(272, 40)
+            ULblDatabaseEngine.TabIndex = 1010
+            ULblDatabaseEngine.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblDatabaseEngine.XOLinkedText = Nothing
+            ULblDatabaseEngine.XOText = "DB Engine"
+            ULblDatabaseEngine.XOTextAdjuster = False
+            ULblDatabaseEngine.XOTextBorder = False
             ' 
-            ' ULbl_DatabaseName
+            ' ULblDatabaseName
             ' 
-            ULbl_DatabaseName.BackColor = Color.MistyRose
-            ULbl_DatabaseName.Location = New Point(16, 448)
-            ULbl_DatabaseName.Margin = New Padding(12, 17, 12, 17)
-            ULbl_DatabaseName.Name = "ULbl_DatabaseName"
-            ULbl_DatabaseName.Size = New Size(272, 39)
-            ULbl_DatabaseName.TabIndex = 1008
-            ULbl_DatabaseName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl_DatabaseName.XOText = "Database Name"
-            ULbl_DatabaseName.XOTextAdjuster = False
-            ULbl_DatabaseName.XOTextBorder = False
+            ULblDatabaseName.BackColor = Color.MistyRose
+            ULblDatabaseName.Location = New Point(16, 448)
+            ULblDatabaseName.Margin = New Padding(12, 17, 12, 17)
+            ULblDatabaseName.Name = "ULblDatabaseName"
+            ULblDatabaseName.Size = New Size(272, 39)
+            ULblDatabaseName.TabIndex = 1008
+            ULblDatabaseName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDatabaseName.XOLinkedText = Nothing
+            ULblDatabaseName.XOText = "Database Name"
+            ULblDatabaseName.XOTextAdjuster = False
+            ULblDatabaseName.XOTextBorder = False
             ' 
             ' TxtDatabaseName
             ' 
@@ -316,7 +333,10 @@
             TxtDatabaseName.XOIsMandatory = True
             TxtDatabaseName.XOIsPlaceholder = False
             TxtDatabaseName.XOIsReplaceEmptyString = False
+            TxtDatabaseName.XOIsSearch = False
             TxtDatabaseName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtDatabaseName.XOLinkedButton = Nothing
+            TxtDatabaseName.XOLinkedLabel = ULblDatabaseName
             TxtDatabaseName.XOMandatoryBgColor = Color.LightPink
             TxtDatabaseName.XOMandatoryBgColorDefault = Color.White
             TxtDatabaseName.XOMandatoryMessage = Nothing
@@ -364,7 +384,10 @@
             TxtPassword.XOIsMandatory = True
             TxtPassword.XOIsPlaceholder = False
             TxtPassword.XOIsReplaceEmptyString = False
+            TxtPassword.XOIsSearch = False
             TxtPassword.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtPassword.XOLinkedButton = Nothing
+            TxtPassword.XOLinkedLabel = ULblPassword
             TxtPassword.XOMandatoryBgColor = Color.LightPink
             TxtPassword.XOMandatoryBgColorDefault = Color.White
             TxtPassword.XOMandatoryMessage = Nothing
@@ -395,7 +418,10 @@
             TxtUsername.XOIsMandatory = True
             TxtUsername.XOIsPlaceholder = False
             TxtUsername.XOIsReplaceEmptyString = False
+            TxtUsername.XOIsSearch = False
             TxtUsername.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtUsername.XOLinkedButton = Nothing
+            TxtUsername.XOLinkedLabel = ULblUsername
             TxtUsername.XOMandatoryBgColor = Color.LightPink
             TxtUsername.XOMandatoryBgColorDefault = Color.White
             TxtUsername.XOMandatoryMessage = Nothing
@@ -408,44 +434,47 @@
             TxtUsername.XOSelectOnFocus = False
             TxtUsername.XOSqlText = ""
             ' 
-            ' ULbl_Password
+            ' ULblPassword
             ' 
-            ULbl_Password.BackColor = Color.AliceBlue
-            ULbl_Password.Location = New Point(16, 386)
-            ULbl_Password.Margin = New Padding(12, 17, 12, 17)
-            ULbl_Password.Name = "ULbl_Password"
-            ULbl_Password.Size = New Size(272, 35)
-            ULbl_Password.TabIndex = 1005
-            ULbl_Password.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl_Password.XOText = "Password"
-            ULbl_Password.XOTextAdjuster = False
-            ULbl_Password.XOTextBorder = False
+            ULblPassword.BackColor = Color.AliceBlue
+            ULblPassword.Location = New Point(16, 386)
+            ULblPassword.Margin = New Padding(12, 17, 12, 17)
+            ULblPassword.Name = "ULblPassword"
+            ULblPassword.Size = New Size(272, 35)
+            ULblPassword.TabIndex = 1005
+            ULblPassword.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblPassword.XOLinkedText = Nothing
+            ULblPassword.XOText = "Password"
+            ULblPassword.XOTextAdjuster = False
+            ULblPassword.XOTextBorder = False
             ' 
-            ' ULbl_Username
+            ' ULblUsername
             ' 
-            ULbl_Username.BackColor = Color.AliceBlue
-            ULbl_Username.Location = New Point(16, 313)
-            ULbl_Username.Margin = New Padding(12, 17, 12, 17)
-            ULbl_Username.Name = "ULbl_Username"
-            ULbl_Username.Size = New Size(272, 39)
-            ULbl_Username.TabIndex = 1004
-            ULbl_Username.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl_Username.XOText = "Username"
-            ULbl_Username.XOTextAdjuster = False
-            ULbl_Username.XOTextBorder = False
+            ULblUsername.BackColor = Color.AliceBlue
+            ULblUsername.Location = New Point(16, 313)
+            ULblUsername.Margin = New Padding(12, 17, 12, 17)
+            ULblUsername.Name = "ULblUsername"
+            ULblUsername.Size = New Size(272, 39)
+            ULblUsername.TabIndex = 1004
+            ULblUsername.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblUsername.XOLinkedText = Nothing
+            ULblUsername.XOText = "Username"
+            ULblUsername.XOTextAdjuster = False
+            ULblUsername.XOTextBorder = False
             ' 
-            ' ULbl_Port
+            ' ULblPort
             ' 
-            ULbl_Port.BackColor = Color.AliceBlue
-            ULbl_Port.Location = New Point(16, 247)
-            ULbl_Port.Margin = New Padding(12, 17, 12, 17)
-            ULbl_Port.Name = "ULbl_Port"
-            ULbl_Port.Size = New Size(272, 39)
-            ULbl_Port.TabIndex = 1003
-            ULbl_Port.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl_Port.XOText = "Port"
-            ULbl_Port.XOTextAdjuster = False
-            ULbl_Port.XOTextBorder = False
+            ULblPort.BackColor = Color.AliceBlue
+            ULblPort.Location = New Point(16, 247)
+            ULblPort.Margin = New Padding(12, 17, 12, 17)
+            ULblPort.Name = "ULblPort"
+            ULblPort.Size = New Size(272, 39)
+            ULblPort.TabIndex = 1003
+            ULblPort.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblPort.XOLinkedText = Nothing
+            ULblPort.XOText = "Port"
+            ULblPort.XOTextAdjuster = False
+            ULblPort.XOTextBorder = False
             ' 
             ' TxtPort
             ' 
@@ -466,7 +495,10 @@
             TxtPort.XOIsMandatory = True
             TxtPort.XOIsPlaceholder = False
             TxtPort.XOIsReplaceEmptyString = False
+            TxtPort.XOIsSearch = False
             TxtPort.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtPort.XOLinkedButton = Nothing
+            TxtPort.XOLinkedLabel = ULblPort
             TxtPort.XOMandatoryBgColor = Color.LightPink
             TxtPort.XOMandatoryBgColorDefault = Color.White
             TxtPort.XOMandatoryMessage = Nothing
@@ -479,31 +511,33 @@
             TxtPort.XOSelectOnFocus = False
             TxtPort.XOSqlText = ""
             ' 
-            ' ULbl_Address
+            ' ULblServerAddress
             ' 
-            ULbl_Address.BackColor = Color.AliceBlue
-            ULbl_Address.Location = New Point(16, 178)
-            ULbl_Address.Margin = New Padding(12, 17, 12, 17)
-            ULbl_Address.Name = "ULbl_Address"
-            ULbl_Address.Size = New Size(272, 39)
-            ULbl_Address.TabIndex = 1001
-            ULbl_Address.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl_Address.XOText = "Address"
-            ULbl_Address.XOTextAdjuster = False
-            ULbl_Address.XOTextBorder = False
+            ULblServerAddress.BackColor = Color.AliceBlue
+            ULblServerAddress.Location = New Point(16, 178)
+            ULblServerAddress.Margin = New Padding(12, 17, 12, 17)
+            ULblServerAddress.Name = "ULblServerAddress"
+            ULblServerAddress.Size = New Size(272, 39)
+            ULblServerAddress.TabIndex = 1001
+            ULblServerAddress.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblServerAddress.XOLinkedText = Nothing
+            ULblServerAddress.XOText = "Address"
+            ULblServerAddress.XOTextAdjuster = False
+            ULblServerAddress.XOTextBorder = False
             ' 
-            ' ULbl_Name
+            ' ULblConnectionName
             ' 
-            ULbl_Name.BackColor = Color.AliceBlue
-            ULbl_Name.Location = New Point(16, 38)
-            ULbl_Name.Margin = New Padding(12, 17, 12, 17)
-            ULbl_Name.Name = "ULbl_Name"
-            ULbl_Name.Size = New Size(272, 39)
-            ULbl_Name.TabIndex = 1000
-            ULbl_Name.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
-            ULbl_Name.XOText = "Connection Name"
-            ULbl_Name.XOTextAdjuster = False
-            ULbl_Name.XOTextBorder = False
+            ULblConnectionName.BackColor = Color.AliceBlue
+            ULblConnectionName.Location = New Point(16, 38)
+            ULblConnectionName.Margin = New Padding(12, 17, 12, 17)
+            ULblConnectionName.Name = "ULblConnectionName"
+            ULblConnectionName.Size = New Size(272, 39)
+            ULblConnectionName.TabIndex = 1000
+            ULblConnectionName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblConnectionName.XOLinkedText = Nothing
+            ULblConnectionName.XOText = "Connection Name"
+            ULblConnectionName.XOTextAdjuster = False
+            ULblConnectionName.XOTextBorder = False
             ' 
             ' TxtConnectionName
             ' 
@@ -523,7 +557,10 @@
             TxtConnectionName.XOIsMandatory = True
             TxtConnectionName.XOIsPlaceholder = False
             TxtConnectionName.XOIsReplaceEmptyString = False
+            TxtConnectionName.XOIsSearch = False
             TxtConnectionName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtConnectionName.XOLinkedButton = Nothing
+            TxtConnectionName.XOLinkedLabel = ULblConnectionName
             TxtConnectionName.XOMandatoryBgColor = Color.LightPink
             TxtConnectionName.XOMandatoryBgColorDefault = Color.White
             TxtConnectionName.XOMandatoryMessage = Nothing
@@ -554,7 +591,10 @@
             TxtAddress.XOIsMandatory = True
             TxtAddress.XOIsPlaceholder = False
             TxtAddress.XOIsReplaceEmptyString = False
+            TxtAddress.XOIsSearch = False
             TxtAddress.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtAddress.XOLinkedButton = Nothing
+            TxtAddress.XOLinkedLabel = ULblServerAddress
             TxtAddress.XOMandatoryBgColor = Color.LightPink
             TxtAddress.XOMandatoryBgColorDefault = Color.White
             TxtAddress.XOMandatoryMessage = Nothing
@@ -575,7 +615,7 @@
             tp2_.Controls.Add(btnSaveAs)
             tp2_.Controls.Add(Pnl1)
             tp2_.Controls.Add(btnGet)
-            tp2_.Controls.Add(ULbl2)
+            tp2_.Controls.Add(ULblConnectionCode)
             tp2_.Controls.Add(txtImportCode)
             tp2_.Location = New Point(4, 41)
             tp2_.Name = "tp2_"
@@ -650,7 +690,10 @@
             txtImportContent.XOIsMandatory = False
             txtImportContent.XOIsPlaceholder = False
             txtImportContent.XOIsReplaceEmptyString = False
+            txtImportContent.XOIsSearch = False
             txtImportContent.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            txtImportContent.XOLinkedButton = Nothing
+            txtImportContent.XOLinkedLabel = Nothing
             txtImportContent.XOMandatoryBgColor = Color.LightPink
             txtImportContent.XOMandatoryBgColorDefault = Color.White
             txtImportContent.XOMandatoryMessage = Nothing
@@ -683,18 +726,19 @@
             btnGet.XOValidateAllInput = False
             btnGet.XOValidateAllInputTag = Nothing
             ' 
-            ' ULbl2
+            ' ULblConnectionCode
             ' 
-            ULbl2.BackColor = Color.Moccasin
-            ULbl2.Location = New Point(9, 17)
-            ULbl2.Margin = New Padding(6, 8, 6, 8)
-            ULbl2.Name = "ULbl2"
-            ULbl2.Size = New Size(231, 39)
-            ULbl2.TabIndex = 1
-            ULbl2.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl2.XOText = "Connection Code"
-            ULbl2.XOTextAdjuster = False
-            ULbl2.XOTextBorder = False
+            ULblConnectionCode.BackColor = Color.Moccasin
+            ULblConnectionCode.Location = New Point(9, 17)
+            ULblConnectionCode.Margin = New Padding(6, 8, 6, 8)
+            ULblConnectionCode.Name = "ULblConnectionCode"
+            ULblConnectionCode.Size = New Size(231, 39)
+            ULblConnectionCode.TabIndex = 1
+            ULblConnectionCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblConnectionCode.XOLinkedText = Nothing
+            ULblConnectionCode.XOText = "Connection Code"
+            ULblConnectionCode.XOTextAdjuster = False
+            ULblConnectionCode.XOTextBorder = False
             ' 
             ' txtImportCode
             ' 
@@ -712,7 +756,10 @@
             txtImportCode.XOIsMandatory = False
             txtImportCode.XOIsPlaceholder = False
             txtImportCode.XOIsReplaceEmptyString = False
+            txtImportCode.XOIsSearch = False
             txtImportCode.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            txtImportCode.XOLinkedButton = Nothing
+            txtImportCode.XOLinkedLabel = ULblConnectionCode
             txtImportCode.XOMandatoryBgColor = Color.LightPink
             txtImportCode.XOMandatoryBgColorDefault = Color.White
             txtImportCode.XOMandatoryMessage = Nothing
@@ -765,7 +812,6 @@
             PnlBottomButton.ResumeLayout(False)
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
@@ -787,21 +833,21 @@
         Friend WithEvents TxtAddress As CMCv.UI.Control.Txt
         Friend WithEvents TxtConnectionName As CMCv.UI.Control.Txt
         Friend WithEvents TxtPort As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl_Address As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl_Name As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl_Password As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl_Username As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl_Port As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblServerAddress As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblConnectionName As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblPassword As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblUsername As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblPort As CMCv.UI.Control.ULbl
         Friend WithEvents TxtPassword As CMCv.UI.Control.Txt
         Friend WithEvents TxtUsername As CMCv.UI.Control.Txt
         Friend WithEvents Btn_Test As CMCv.UI.Control.Btn
         Friend WithEvents ChkDefault As CMCv.UI.Control.Chk
         Friend WithEvents TxtDatabaseName As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl_DatabaseName As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl1 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDatabaseName As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDatabaseEngine As CMCv.UI.Control.ULbl
         Friend WithEvents CboDBEngine As CMCv.UI.Control.Cbo
         Friend WithEvents tp2_ As TabPage
-        Friend WithEvents ULbl2 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblConnectionCode As CMCv.UI.Control.ULbl
         Friend WithEvents txtImportCode As CMCv.UI.Control.Txt
         Friend WithEvents btnGet As CMCv.UI.Control.Btn
         Friend WithEvents Pnl1 As CMCv.UI.Control.Pnl
@@ -811,7 +857,7 @@
         Friend WithEvents btnSaveAs As CMCv.UI.Control.Btn
         Friend WithEvents ChkIsMasked As CMCv.UI.Control.Chk
         Friend WithEvents TtAllComponents As ToolTip
-        Friend WithEvents ULbl3 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblClient As CMCv.UI.Control.ULbl
         Friend WithEvents TxtClient As CMCv.UI.Control.Txt
     End Class
 End Namespace

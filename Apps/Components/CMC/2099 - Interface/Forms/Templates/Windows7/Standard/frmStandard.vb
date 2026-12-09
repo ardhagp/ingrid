@@ -177,8 +177,8 @@ Namespace UI.Canvas
                 XOFormTitle.Width = pnl_.Width - 102 ' pnl_.width = 1307 ; XOFormTitle.widht = 1205
                 XOSubtitle.Width = pnl_.Width - 131 ' pnl_.width = 1307 ; XOSubtitle.widht = 1176
             End If
-            XOFormTitle.Top = DpiHelper.PixelScale(Me, 8)
-            XOSubtitle.Top = DpiHelper.PixelScale(Me, 40)
+            XOFormTitle.Top = DpiHelper.PixelScale(Me, 7)
+            XOSubtitle.Top = DpiHelper.PixelScale(Me, 41)
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>

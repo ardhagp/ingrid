@@ -68,10 +68,12 @@
             ' 
             ' XOSubtitle
             ' 
+            XOSubtitle.Location = New Point(117, 60)
             XOSubtitle.Size = New Size(1050, 25)
             ' 
             ' XOFormTitle
             ' 
+            XOFormTitle.Location = New Point(88, 12)
             XOFormTitle.Size = New Size(1079, 48)
             ' 
             ' pnl_
@@ -117,6 +119,7 @@
             TxtCode.XOIsReplaceEmptyString = False
             TxtCode.XOIsSearch = False
             TxtCode.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtCode.XOLinkedButton = Nothing
             TxtCode.XOLinkedLabel = ULblCompanyCode
             TxtCode.XOMandatoryBgColor = Color.LightPink
             TxtCode.XOMandatoryBgColorDefault = Color.White
@@ -139,6 +142,7 @@
             ULblCompanyCode.Size = New Size(272, 39)
             ULblCompanyCode.TabIndex = 1006
             ULblCompanyCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompanyCode.XOLinkedText = Nothing
             ULblCompanyCode.XOText = "Company Code"
             ULblCompanyCode.XOTextAdjuster = False
             ULblCompanyCode.XOTextBorder = False
@@ -162,6 +166,7 @@
             TxtSearchTerm1.XOIsReplaceEmptyString = False
             TxtSearchTerm1.XOIsSearch = False
             TxtSearchTerm1.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtSearchTerm1.XOLinkedButton = Nothing
             TxtSearchTerm1.XOLinkedLabel = ULblSearchTerm1
             TxtSearchTerm1.XOMandatoryBgColor = Color.LightPink
             TxtSearchTerm1.XOMandatoryBgColorDefault = Color.White
@@ -184,6 +189,7 @@
             ULblSearchTerm1.Size = New Size(272, 39)
             ULblSearchTerm1.TabIndex = 1008
             ULblSearchTerm1.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblSearchTerm1.XOLinkedText = Nothing
             ULblSearchTerm1.XOText = "Search Term 1"
             ULblSearchTerm1.XOTextAdjuster = False
             ULblSearchTerm1.XOTextBorder = False
@@ -207,6 +213,7 @@
             TxtSearchTerm2.XOIsReplaceEmptyString = False
             TxtSearchTerm2.XOIsSearch = False
             TxtSearchTerm2.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtSearchTerm2.XOLinkedButton = Nothing
             TxtSearchTerm2.XOLinkedLabel = ULblSearchTerm2
             TxtSearchTerm2.XOMandatoryBgColor = Color.LightPink
             TxtSearchTerm2.XOMandatoryBgColorDefault = Color.White
@@ -229,6 +236,7 @@
             ULblSearchTerm2.Size = New Size(272, 39)
             ULblSearchTerm2.TabIndex = 1009
             ULblSearchTerm2.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblSearchTerm2.XOLinkedText = Nothing
             ULblSearchTerm2.XOText = "Search Term 2"
             ULblSearchTerm2.XOTextAdjuster = False
             ULblSearchTerm2.XOTextBorder = False
@@ -253,6 +261,7 @@
             TxtDescription.XOIsReplaceEmptyString = False
             TxtDescription.XOIsSearch = False
             TxtDescription.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtDescription.XOLinkedButton = Nothing
             TxtDescription.XOLinkedLabel = ULblDescription
             TxtDescription.XOMandatoryBgColor = Color.LightPink
             TxtDescription.XOMandatoryBgColorDefault = Color.White
@@ -275,6 +284,7 @@
             ULblDescription.Size = New Size(272, 254)
             ULblDescription.TabIndex = 1010
             ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblDescription.XOLinkedText = Nothing
             ULblDescription.XOText = "Description"
             ULblDescription.XOTextAdjuster = False
             ULblDescription.XOTextBorder = False
@@ -344,6 +354,7 @@
             TxtName.XOIsReplaceEmptyString = False
             TxtName.XOIsSearch = False
             TxtName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtName.XOLinkedButton = Nothing
             TxtName.XOLinkedLabel = ULblCompanyName
             TxtName.XOMandatoryBgColor = Color.LightPink
             TxtName.XOMandatoryBgColorDefault = Color.White
@@ -366,6 +377,7 @@
             ULblCompanyName.Size = New Size(272, 39)
             ULblCompanyName.TabIndex = 1007
             ULblCompanyName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompanyName.XOLinkedText = Nothing
             ULblCompanyName.XOText = "Company Name"
             ULblCompanyName.XOTextAdjuster = False
             ULblCompanyName.XOTextBorder = False
@@ -430,6 +442,7 @@
             ULblCompanyLogo.Size = New Size(250, 39)
             ULblCompanyLogo.TabIndex = 1012
             ULblCompanyLogo.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCompanyLogo.XOLinkedText = Nothing
             ULblCompanyLogo.XOText = "Company Logo"
             ULblCompanyLogo.XOTextAdjuster = False
             ULblCompanyLogo.XOTextBorder = False

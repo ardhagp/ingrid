@@ -447,8 +447,6 @@
             Tv_mainframe.Font = New Font("Segoe UI", 14F)
             Tv_mainframe.ForeColor = Color.White
             Tv_mainframe.HideSelection = False
-            Tv_mainframe.ImageIndex = 0
-            Tv_mainframe.ImageList = Imglst_mainframe
             Tv_mainframe.Indent = 19
             Tv_mainframe.Location = New Point(0, 80)
             Tv_mainframe.Margin = New Padding(4, 5, 4, 5)
@@ -1043,7 +1041,10 @@
             Txt_shortcut.XOIsMandatory = False
             Txt_shortcut.XOIsPlaceholder = False
             Txt_shortcut.XOIsReplaceEmptyString = False
+            Txt_shortcut.XOIsSearch = False
             Txt_shortcut.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            Txt_shortcut.XOLinkedButton = Nothing
+            Txt_shortcut.XOLinkedLabel = Nothing
             Txt_shortcut.XOMandatoryBgColor = Color.LightPink
             Txt_shortcut.XOMandatoryBgColorDefault = Color.White
             Txt_shortcut.XOMandatoryMessage = Nothing
@@ -1233,7 +1234,10 @@
             TxtRunning.XOIsMandatory = False
             TxtRunning.XOIsPlaceholder = False
             TxtRunning.XOIsReplaceEmptyString = False
+            TxtRunning.XOIsSearch = False
             TxtRunning.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtRunning.XOLinkedButton = Nothing
+            TxtRunning.XOLinkedLabel = Nothing
             TxtRunning.XOMandatoryBgColor = Color.LightPink
             TxtRunning.XOMandatoryBgColorDefault = Color.White
             TxtRunning.XOMandatoryMessage = Nothing

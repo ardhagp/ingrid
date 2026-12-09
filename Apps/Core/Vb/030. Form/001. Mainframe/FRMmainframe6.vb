@@ -81,6 +81,9 @@ Namespace UI.Canvas
                 PctProfile.Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-images.svg", True, 72, 72)
                 Ms_mainframe.Items("SUPPORT").Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-UPDATE.svg", True, 24, 24)
 
+                Tv_mainframe.ImageList = CreateTreeViewImageList(Me, 24)
+                Tv_mainframe.Refresh()
+
                 ' Set MDI Client Background Color
                 For Each ctrl As Control In Me.Controls
                     If TypeOf ctrl Is MdiClient Then
@@ -653,6 +656,20 @@ Namespace UI.Canvas
         ' ---------------------------------------------------------
         ' Functions and Subroutines
         ' ---------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Function CreateTreeViewImageList([form] As System.Windows.Forms.Form, scale As Integer) As ImageList
+
+            Dim img As New ImageList With {
+            .ColorDepth = ColorDepth.Depth32Bit,
+            .ImageSize = New Size(CMCv.DpiHelper.PixelScale(form, scale), CMCv.DpiHelper.PixelScale(form, scale))
+            }
+
+            img.Images.Add("for_treeview_documents", My.Resources.for_treeview_documents_16)
+            img.Images.Add("folder", My.Resources.for_treeview_documents_16)
+
+            Return img
+        End Function
+
         ''' <summary>
         ''' This subroutine sets up the auto-complete functionality for the Txt_shortcut control. It retrieves a dataset of available commands from the application modules and populates an AutoCompleteStringCollection with the module codes. The Txt_shortcut control is then configured to use this collection for auto-completion, allowing users to easily find and enter commands. If any exceptions occur during this process, they are logged appropriately.
         ''' </summary>

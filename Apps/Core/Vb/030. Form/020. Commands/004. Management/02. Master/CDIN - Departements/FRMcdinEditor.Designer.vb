@@ -27,10 +27,10 @@
             CboCompany = New CMCv.UI.Control.Cbo(components)
             TxtDeptName = New CMCv.UI.Control.Txt(components)
             TxtDescription = New CMCv.UI.Control.Txt(components)
-            ULbl1 = New CMCv.UI.Control.ULbl()
-            ULbl2 = New CMCv.UI.Control.ULbl()
-            ULbl3 = New CMCv.UI.Control.ULbl()
-            ULbl4 = New CMCv.UI.Control.ULbl()
+            ULblCompany = New CMCv.UI.Control.ULbl()
+            ULblDepartmentCode = New CMCv.UI.Control.ULbl()
+            ULblDepartmentName = New CMCv.UI.Control.ULbl()
+            ULblDescription = New CMCv.UI.Control.ULbl()
             ChkAddNew = New CMCv.UI.Control.Chk(components)
             TbxDepartment = New CMCv.UI.Control.Tbx(components)
             TpDetail = New TabPage()
@@ -56,12 +56,22 @@
             PnlBottomButton.Controls.SetChildIndex(BtnSave, 0)
             PnlBottomButton.Controls.SetChildIndex(ChkAddNew, 0)
             ' 
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Location = New Point(117, 60)
+            XOSubtitle.Size = New Size(693, 25)
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Location = New Point(88, 12)
+            XOFormTitle.Size = New Size(722, 48)
+            ' 
             ' pnl_
             ' 
             pnl_.Margin = New Padding(7, 5, 7, 5)
             pnl_.Size = New Size(824, 110)
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(TbxDepartment)
             XOPanel.Margin = New Padding(7, 5, 7, 5)
@@ -132,7 +142,10 @@
             TxtDeptCode.XOIsMandatory = True
             TxtDeptCode.XOIsPlaceholder = False
             TxtDeptCode.XOIsReplaceEmptyString = False
+            TxtDeptCode.XOIsSearch = False
             TxtDeptCode.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtDeptCode.XOLinkedButton = Nothing
+            TxtDeptCode.XOLinkedLabel = ULblDepartmentCode
             TxtDeptCode.XOMandatoryBgColor = Color.LightPink
             TxtDeptCode.XOMandatoryBgColorDefault = Color.White
             TxtDeptCode.XOMandatoryMessage = Nothing
@@ -157,6 +170,7 @@
             CboCompany.Name = "CboCompany"
             CboCompany.Size = New Size(425, 40)
             CboCompany.TabIndex = 0
+            CboCompany.XOLinkedLabel = ULblCompany
             ' 
             ' TxtDeptName
             ' 
@@ -175,7 +189,10 @@
             TxtDeptName.XOIsMandatory = True
             TxtDeptName.XOIsPlaceholder = False
             TxtDeptName.XOIsReplaceEmptyString = False
+            TxtDeptName.XOIsSearch = False
             TxtDeptName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtDeptName.XOLinkedButton = Nothing
+            TxtDeptName.XOLinkedLabel = ULblDepartmentName
             TxtDeptName.XOMandatoryBgColor = Color.LightPink
             TxtDeptName.XOMandatoryBgColorDefault = Color.White
             TxtDeptName.XOMandatoryMessage = Nothing
@@ -206,7 +223,10 @@
             TxtDescription.XOIsMandatory = False
             TxtDescription.XOIsPlaceholder = False
             TxtDescription.XOIsReplaceEmptyString = False
+            TxtDescription.XOIsSearch = False
             TxtDescription.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.UPPERCASE
+            TxtDescription.XOLinkedButton = Nothing
+            TxtDescription.XOLinkedLabel = ULblDescription
             TxtDescription.XOMandatoryBgColor = Color.LightPink
             TxtDescription.XOMandatoryBgColorDefault = Color.White
             TxtDescription.XOMandatoryMessage = Nothing
@@ -219,57 +239,61 @@
             TxtDescription.XOSelectOnFocus = False
             TxtDescription.XOSqlText = ""
             ' 
-            ' ULbl1
+            ' ULblCompany
             ' 
-            ULbl1.BackColor = Color.MistyRose
-            ULbl1.Location = New Point(16, 38)
-            ULbl1.Margin = New Padding(9, 6, 9, 6)
-            ULbl1.Name = "ULbl1"
-            ULbl1.Size = New Size(272, 39)
-            ULbl1.TabIndex = 1004
-            ULbl1.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl1.XOText = "Company"
-            ULbl1.XOTextAdjuster = False
-            ULbl1.XOTextBorder = False
+            ULblCompany.BackColor = Color.MistyRose
+            ULblCompany.Location = New Point(16, 38)
+            ULblCompany.Margin = New Padding(9, 6, 9, 6)
+            ULblCompany.Name = "ULblCompany"
+            ULblCompany.Size = New Size(272, 39)
+            ULblCompany.TabIndex = 1004
+            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompany.XOLinkedText = Nothing
+            ULblCompany.XOText = "Company"
+            ULblCompany.XOTextAdjuster = False
+            ULblCompany.XOTextBorder = False
             ' 
-            ' ULbl2
+            ' ULblDepartmentCode
             ' 
-            ULbl2.BackColor = Color.MistyRose
-            ULbl2.Location = New Point(16, 108)
-            ULbl2.Margin = New Padding(9, 6, 9, 6)
-            ULbl2.Name = "ULbl2"
-            ULbl2.Size = New Size(272, 39)
-            ULbl2.TabIndex = 1005
-            ULbl2.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl2.XOText = "Dept. Code"
-            ULbl2.XOTextAdjuster = False
-            ULbl2.XOTextBorder = False
+            ULblDepartmentCode.BackColor = Color.MistyRose
+            ULblDepartmentCode.Location = New Point(16, 108)
+            ULblDepartmentCode.Margin = New Padding(9, 6, 9, 6)
+            ULblDepartmentCode.Name = "ULblDepartmentCode"
+            ULblDepartmentCode.Size = New Size(272, 39)
+            ULblDepartmentCode.TabIndex = 1005
+            ULblDepartmentCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartmentCode.XOLinkedText = Nothing
+            ULblDepartmentCode.XOText = "Dept. Code"
+            ULblDepartmentCode.XOTextAdjuster = False
+            ULblDepartmentCode.XOTextBorder = False
             ' 
-            ' ULbl3
+            ' ULblDepartmentName
             ' 
-            ULbl3.BackColor = Color.MistyRose
-            ULbl3.Location = New Point(16, 178)
-            ULbl3.Margin = New Padding(9, 6, 9, 6)
-            ULbl3.Name = "ULbl3"
-            ULbl3.Size = New Size(272, 39)
-            ULbl3.TabIndex = 1006
-            ULbl3.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULbl3.XOText = "Dept. Name"
-            ULbl3.XOTextAdjuster = False
-            ULbl3.XOTextBorder = False
+            ULblDepartmentName.BackColor = Color.MistyRose
+            ULblDepartmentName.Location = New Point(16, 178)
+            ULblDepartmentName.Margin = New Padding(9, 6, 9, 6)
+            ULblDepartmentName.Name = "ULblDepartmentName"
+            ULblDepartmentName.Size = New Size(272, 39)
+            ULblDepartmentName.TabIndex = 1006
+            ULblDepartmentName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartmentName.XOLinkedText = Nothing
+            ULblDepartmentName.XOText = "Dept. Name"
+            ULblDepartmentName.XOTextAdjuster = False
+            ULblDepartmentName.XOTextBorder = False
             ' 
-            ' ULbl4
+            ' ULblDescription
             ' 
-            ULbl4.BackColor = Color.Moccasin
-            ULbl4.Location = New Point(16, 247)
-            ULbl4.Margin = New Padding(9, 6, 9, 6)
-            ULbl4.Name = "ULbl4"
-            ULbl4.Size = New Size(272, 254)
-            ULbl4.TabIndex = 1007
-            ULbl4.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl4.XOText = "Description"
-            ULbl4.XOTextAdjuster = False
-            ULbl4.XOTextBorder = False
+            ULblDescription.BackColor = Color.Moccasin
+            ULblDescription.Location = New Point(16, 247)
+            ULblDescription.Margin = New Padding(9, 6, 9, 6)
+            ULblDescription.Name = "ULblDescription"
+            ULblDescription.Size = New Size(272, 254)
+            ULblDescription.TabIndex = 1007
+            ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblDescription.XOLinkedText = Nothing
+            ULblDescription.XOText = "Description"
+            ULblDescription.XOTextAdjuster = False
+            ULblDescription.XOTextBorder = False
             ' 
             ' ChkAddNew
             ' 
@@ -302,11 +326,11 @@
             ' 
             TpDetail.AutoScroll = True
             TpDetail.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
-            TpDetail.Controls.Add(ULbl3)
-            TpDetail.Controls.Add(ULbl4)
-            TpDetail.Controls.Add(ULbl2)
+            TpDetail.Controls.Add(ULblDepartmentName)
+            TpDetail.Controls.Add(ULblDescription)
+            TpDetail.Controls.Add(ULblDepartmentCode)
             TpDetail.Controls.Add(TxtDescription)
-            TpDetail.Controls.Add(ULbl1)
+            TpDetail.Controls.Add(ULblCompany)
             TpDetail.Controls.Add(TxtDeptName)
             TpDetail.Controls.Add(TxtDeptCode)
             TpDetail.Controls.Add(CboCompany)
@@ -327,7 +351,6 @@
             PnlBottomButton.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
@@ -343,10 +366,10 @@
         Friend WithEvents CboCompany As CMCv.UI.Control.Cbo
         Friend WithEvents TxtDeptCode As CMCv.UI.Control.Txt
         Friend WithEvents TxtDescription As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl3 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl2 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl1 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl4 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDepartmentName As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDepartmentCode As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCompany As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblDescription As CMCv.UI.Control.ULbl
         Friend WithEvents ChkAddNew As CMCv.UI.Control.Chk
         Friend WithEvents TbxDepartment As CMCv.UI.Control.Tbx
         Friend WithEvents TpDetail As TabPage
