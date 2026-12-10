@@ -17,7 +17,7 @@
             MyBase.DoubleBuffered = True
 
             If XOLinkedLabel IsNot Nothing Then
-                Me.Height = XOPixelScale(Me, XOLinkedLabel.Height)
+                XOLinkedLabel.Height = XOPixelScale(Me, XOLinkedLabel.Height)
             End If
         End Sub
 

@@ -142,9 +142,9 @@
             ' 
             XOFormTitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
             XOFormTitle.BackColor = Drawing.Color.Transparent
-            XOFormTitle.Font = New System.Drawing.Font("Segoe UI", 18.0F, Drawing.FontStyle.Bold)
+            XOFormTitle.Font = New System.Drawing.Font("Segoe UI", 18F, Drawing.FontStyle.Bold)
             XOFormTitle.ForeColor = Drawing.Color.White
-            XOFormTitle.Location = New System.Drawing.Point(88, 7)
+            XOFormTitle.Location = New System.Drawing.Point(88, 10)
             XOFormTitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
             XOFormTitle.Name = "XOFormTitle"
             XOFormTitle.Size = New System.Drawing.Size(1205, 48)
@@ -157,9 +157,9 @@
             ' 
             XOSubtitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
             XOSubtitle.BackColor = Drawing.Color.Transparent
-            XOSubtitle.Font = New System.Drawing.Font("Segoe UI", 9.0F)
+            XOSubtitle.Font = New System.Drawing.Font("Segoe UI", 9F)
             XOSubtitle.ForeColor = Drawing.Color.White
-            XOSubtitle.Location = New System.Drawing.Point(117, 58)
+            XOSubtitle.Location = New System.Drawing.Point(117, 62)
             XOSubtitle.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
             XOSubtitle.Name = "XOSubtitle"
             XOSubtitle.Size = New System.Drawing.Size(1176, 25)
