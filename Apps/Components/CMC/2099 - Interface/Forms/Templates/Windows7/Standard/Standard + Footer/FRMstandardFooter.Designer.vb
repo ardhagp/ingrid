@@ -32,24 +32,19 @@
             CType(imgLine, ComponentModel.ISupportInitialize).BeginInit()
             SuspendLayout()
             ' 
-            ' SLFLogo
-            ' 
-            SLFLogo.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
-            ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Margin = New System.Windows.Forms.Padding(8, 0, 8, 0)
+            XOSubtitle.Location = New System.Drawing.Point(117, 62)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.Margin = New System.Windows.Forms.Padding(8, 0, 8, 0)
+            XOFormTitle.Location = New System.Drawing.Point(88, 10)
             ' 
             ' pnl_
             ' 
-            pnl_.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
             pnl_.Size = New System.Drawing.Size(1307, 110)
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.AutoScroll = False
             XOPanel.Controls.Add(PnlBottomButton)
@@ -93,7 +88,6 @@
             ShowInTaskbar = False
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()

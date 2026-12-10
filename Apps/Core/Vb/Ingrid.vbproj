@@ -408,6 +408,11 @@
     <Compile Update="030. Form\030. Tools\999. First Guide\FRMfirstguide.Designer.vb">
       <DependentUpon>FRMfirstguide.vb</DependentUpon>
     </Compile>
+    <Compile Update="Resources\ImageResource.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ImageResource.resx</DependentUpon>
+    </Compile>
     <Compile Update="UI\Dataset\ADSglobal.Designer.vb">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -437,13 +442,12 @@
   <ItemGroup>
     <EmbeddedResource Include="030. Form\020. Commands\750. Custom\Activity Reports\DAR - Daily Activity Reports\Reports\DAR_RContent.rdlc" />
     <EmbeddedResource Include="Resources\background-waving-band01.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_128.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_16.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_24.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_256.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_32.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_512.png" />
-    <EmbeddedResource Include="Resources\for_treeview_delivery-truck_64.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_128.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_24.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_256.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_32.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_512.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_64.png" />
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_128.png" />
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_16.png" />
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_24.png" />
@@ -451,12 +455,12 @@
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_32.png" />
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_512.png" />
     <EmbeddedResource Include="Resources\for_treeview_pie-chart_64.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_16.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_24.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_256.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_32.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_512.png" />
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_64.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_16.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_24.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_256.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_32.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_512.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_64.png" />
   </ItemGroup>
   <ItemGroup>
     <None Update="030. Form\020. Commands\750. Custom\Activity Reports\DAR - Daily Activity Reports\Reports\DAR_RDS.xsc">
@@ -575,14 +579,14 @@
     <Content Include="Resources\catalog.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <EmbeddedResource Include="Resources\for_treeview_settings-default_128.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_128.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_16.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_24.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_256.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_32.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_512.png" />
-    <EmbeddedResource Include="Resources\for_treeview_account-settings_64.png" />
+    <EmbeddedResource Include="Resources\for_treeview_settings_default_128.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_128.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_16.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_24.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_256.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_32.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_512.png" />
+    <EmbeddedResource Include="Resources\for_treeview_account_settings_64.png" />
     <EmbeddedResource Include="Resources\for_treeview_box_128.png" />
     <EmbeddedResource Include="Resources\for_treeview_box_16.png" />
     <EmbeddedResource Include="Resources\for_treeview_box_24.png" />
@@ -598,7 +602,7 @@
     <EmbeddedResource Include="Resources\for_treeview_coin_512.png" />
     <EmbeddedResource Include="Resources\for_treeview_coin_64.png" />
     <EmbeddedResource Include="Resources\for_treeview_crisismanagement_16.png" />
-    <EmbeddedResource Include="Resources\for_treeview_deliverytruck_16.png" />
+    <EmbeddedResource Include="Resources\for_treeview_delivery_truck_16.png" />
     <EmbeddedResource Include="Resources\for_treeview_documents_16.png" />
     <EmbeddedResource Include="Resources\for_treeview_dollar_16.png" />
     <EmbeddedResource Include="Resources\for_treeview_folder_128.png" />
@@ -756,13 +760,6 @@
     <None Remove="Resources\background-waving-band01.png" />
     <None Remove="Resources\catalog.db" />
     <None Remove="Resources\CATALOG.mdb" />
-    <None Remove="Resources\for_treeview_account-settings_128.png" />
-    <None Remove="Resources\for_treeview_account-settings_16.png" />
-    <None Remove="Resources\for_treeview_account-settings_24.png" />
-    <None Remove="Resources\for_treeview_account-settings_256.png" />
-    <None Remove="Resources\for_treeview_account-settings_32.png" />
-    <None Remove="Resources\for_treeview_account-settings_512.png" />
-    <None Remove="Resources\for_treeview_account-settings_64.png" />
     <None Remove="Resources\for_treeview_box_128.png" />
     <None Remove="Resources\for_treeview_box_16.png" />
     <None Remove="Resources\for_treeview_box_24.png" />
@@ -778,14 +775,6 @@
     <None Remove="Resources\for_treeview_coin_512.png" />
     <None Remove="Resources\for_treeview_coin_64.png" />
     <None Remove="Resources\for_treeview_crisismanagement_16.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_128.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_16.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_24.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_256.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_32.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_512.png" />
-    <None Remove="Resources\for_treeview_delivery-truck_64.png" />
-    <None Remove="Resources\for_treeview_deliverytruck_16.png" />
     <None Remove="Resources\for_treeview_documents_16.png" />
     <None Remove="Resources\for_treeview_dollar_16.png" />
     <None Remove="Resources\for_treeview_folder_128.png" />
@@ -849,19 +838,17 @@
     <None Remove="Resources\for_treeview_record_grayred_32.png" />
     <None Remove="Resources\for_treeview_record_grayred_512.png" />
     <None Remove="Resources\for_treeview_record_grayred_64.png" />
-    <None Remove="Resources\for_treeview_settings-default_128.png" />
-    <None Remove="Resources\for_treeview_settings-default_16.png" />
-    <None Remove="Resources\for_treeview_settings-default_24.png" />
-    <None Remove="Resources\for_treeview_settings-default_256.png" />
-    <None Remove="Resources\for_treeview_settings-default_32.png" />
-    <None Remove="Resources\for_treeview_settings-default_512.png" />
-    <None Remove="Resources\for_treeview_settings-default_64.png" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Update="My Project\Resources.resx">
       <Generator>PublicVbMyResourcesResXFileCodeGenerator</Generator>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\ImageResource.resx">
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ImageResource.Designer.vb</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
 </Project>

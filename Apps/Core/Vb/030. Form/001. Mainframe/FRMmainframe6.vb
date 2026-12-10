@@ -81,8 +81,7 @@ Namespace UI.Canvas
                 PctProfile.Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-images.svg", True, 72, 72)
                 Ms_mainframe.Items("SUPPORT").Image = CMCv.ImageEditor.File.GetImage.ConvertSvgToBmp("\Resources\svg-UPDATE.svg", True, 24, 24)
 
-                Tv_mainframe.ImageList = CreateTreeViewImageList(Me, 24)
-                Tv_mainframe.Refresh()
+                Call SetTreeViewImageList()
 
                 ' Set MDI Client Background Color
                 For Each ctrl As Control In Me.Controls
@@ -657,18 +656,73 @@ Namespace UI.Canvas
         ' Functions and Subroutines
         ' ---------------------------------------------------------
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function CreateTreeViewImageList([form] As System.Windows.Forms.Form, scale As Integer) As ImageList
+        Private Shared Function CreateTreeViewImageList([form] As System.Windows.Forms.Form, scale As Integer) As ImageList
 
             Dim img As New ImageList With {
             .ColorDepth = ColorDepth.Depth32Bit,
             .ImageSize = New Size(CMCv.DpiHelper.PixelScale(form, scale), CMCv.DpiHelper.PixelScale(form, scale))
             }
 
-            img.Images.Add("for_treeview_documents", My.Resources.for_treeview_documents_16)
-            img.Images.Add("folder", My.Resources.for_treeview_documents_16)
+            img.Images.Add("for_treeview_box_256.png", My.Resources.ImageResource.for_treeview_box_256)
+            img.Images.Add("for_treeview_folder_512.png", My.Resources.ImageResource.for_treeview_folder_512)
+            img.Images.Add("for_treeview_record_blue_512.png", My.Resources.ImageResource.for_treeview_record_blue_512)
+            img.Images.Add("for_treeview_record_grayred_512.png", My.Resources.ImageResource.for_treeview_record_grayred_512)
+            img.Images.Add("for_treeview_account_settings_512.png", My.Resources.ImageResource.for_treeview_account_settings_512)
+            img.Images.Add("for_treeview_folder_paper_512.png", My.Resources.ImageResource.for_treeview_folder_paper_512)
+            img.Images.Add("for_treeview_coin_512.png", My.Resources.ImageResource.for_treeview_coin_512)
+            img.Images.Add("for_treeview_online-shop_512.png", My.Resources.ImageResource.for_treeview_online_shop_512)
+            img.Images.Add("for_treeview_delivery_truck_512.png", My.Resources.ImageResource.for_treeview_delivery_truck_512)
+            img.Images.Add("for_treeview_puzzle_512.png", My.Resources.ImageResource.for_treeview_puzzle_512)
+            img.Images.Add("for_treeview_idcard_512.png", My.Resources.ImageResource.for_treeview_idcard_512)
+            img.Images.Add("for_treeview_settings-default_512.png", My.Resources.ImageResource.for_treeview_settings_default_512)
 
             Return img
         End Function
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub SetTreeViewImageList()
+            With Tv_mainframe
+                .ImageList = CreateTreeViewImageList(Me, 24)
+                .Nodes("nd_folder_logistics").ImageKey = "for_treeview_box_256.png"
+                .Nodes("nd_folder_logistics").SelectedImageKey = "for_treeview_box_256.png"
+                .Nodes("nd_folder_administration").ImageKey = "for_treeview_folder_paper_512.png"
+                .Nodes("nd_folder_administration").SelectedImageKey = "for_treeview_folder_paper_512.png"
+                .Nodes("nd_folder_accounting").ImageKey = "for_treeview_coin_512.png"
+                .Nodes("nd_folder_accounting").SelectedImageKey = "for_treeview_coin_512.png"
+                .Nodes("nd_folder_management").ImageKey = "for_treeview_account_settings_512.png"
+                .Nodes("nd_folder_management").SelectedImageKey = "for_treeview_account_settings_512.png"
+                .Nodes("nd_folder_procurement").ImageKey = "for_treeview_online-shop_512.png"
+                .Nodes("nd_folder_procurement").SelectedImageKey = "for_treeview_online-shop_512.png"
+                .Nodes("nd_folder_transportation").ImageKey = "for_treeview_delivery_truck_512.png"
+                .Nodes("nd_folder_transportation").SelectedImageKey = "for_treeview_delivery_truck_512.png"
+                .Nodes("nd_folder_custom").ImageKey = "for_treeview_puzzle_512.png"
+                .Nodes("nd_folder_custom").SelectedImageKey = "for_treeview_puzzle_512.png"
+                .Nodes("nd_folder_myfolder").ImageKey = "for_treeview_idcard_512.png"
+                .Nodes("nd_folder_myfolder").SelectedImageKey = "for_treeview_idcard_512.png"
+                .Nodes("nd_folder_systemsettings").ImageKey = "for_treeview_settings-default_512.png"
+                .Nodes("nd_folder_systemsettings").SelectedImageKey = "for_treeview_settings-default_512.png"
+
+                ApplyNodeIcons(.Nodes) ' Apply icons to child nodes recursively
+
+                .Refresh()
+            End With
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub ApplyNodeIcons(nodes As System.Windows.Forms.TreeNodeCollection)
+            For Each node As System.Windows.Forms.TreeNode In nodes
+                Select Case node.Name
+                    Case "nd_folder"
+                        node.ImageKey = "for_treeview_folder_512.png"
+                        node.SelectedImageKey = "for_treeview_folder_512.png"
+                    Case "nd_file"
+                        node.ImageKey = "for_treeview_record_blue_512.png"
+                        node.SelectedImageKey = "for_treeview_record_grayred_512.png"
+                End Select
+
+                ApplyNodeIcons(node.Nodes) ' Recursively apply icons to child nodes
+            Next
+        End Sub
 
         ''' <summary>
         ''' This subroutine sets up the auto-complete functionality for the Txt_shortcut control. It retrieves a dataset of available commands from the application modules and populates an AutoCompleteStringCollection with the module codes. The Txt_shortcut control is then configured to use this collection for auto-completion, allowing users to easily find and enter commands. If any exceptions occur during this process, they are logged appropriately.

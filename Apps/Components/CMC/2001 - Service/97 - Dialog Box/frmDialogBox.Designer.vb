@@ -54,10 +54,6 @@
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             PnlBottomButton.Controls.SetChildIndex(BtnOk, 0)
             ' 
-            ' pnl_
-            ' 
-            pnl_.Size = New System.Drawing.Size(1115, 110)
-            ' 
             ' SLFPanel
             ' 
             XOPanel.Controls.Add(TxtMessage)
@@ -273,11 +269,9 @@
             ' 
             ' FRMdialogbox
             ' 
-            AutoScaleDimensions = New System.Drawing.SizeF(10.0F, 25.0F)
             ClientSize = New System.Drawing.Size(1115, 608)
             ControlBox = False
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
-            Margin = New System.Windows.Forms.Padding(22, 44, 22, 44)
             MaximizeBox = False
             MinimizeBox = False
             Name = "FRMdialogbox"

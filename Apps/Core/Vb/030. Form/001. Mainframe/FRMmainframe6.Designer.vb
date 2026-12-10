@@ -126,7 +126,6 @@
             SUPPORT = New ToolStripMenuItem()
             pnl_mainframe_left = New CMCv.UI.Control.Pnl(components)
             Tv_mainframe = New CMCv.UI.Control.Tv(components)
-            Imglst_mainframe = New ImageList(components)
             PnlStorage = New CMCv.UI.Control.Pnl(components)
             pgFileStorage = New Syncfusion.Windows.Forms.Tools.ProgressBarAdv()
             pgDataStorage = New Syncfusion.Windows.Forms.Tools.ProgressBarAdv()
@@ -145,6 +144,7 @@
             LblEmployeeName = New CMCv.UI.Control.Lbl(components)
             LblEmpNumber = New CMCv.UI.Control.Lbl(components)
             LblWelcome = New CMCv.UI.Control.Lbl(components)
+            Imglst_mainframe = New ImageList(components)
             St_mainframe = New CMCv.UI.Control.Stt(components)
             Ts_status = New ToolStripStatusLabel()
             Ts_caps = New ToolStripStatusLabel()
@@ -451,407 +451,296 @@
             Tv_mainframe.Location = New Point(0, 80)
             Tv_mainframe.Margin = New Padding(4, 5, 4, 5)
             Tv_mainframe.Name = "Tv_mainframe"
-            TreeNode1.ImageKey = "for_treeview_pie-chart_512.png"
+            TreeNode1.ImageKey = "(default)"
             TreeNode1.Name = "nd_folder"
-            TreeNode1.SelectedImageKey = "for_treeview_pie-chart_512.png"
+            TreeNode1.SelectedImageKey = "(default)"
             TreeNode1.Text = "Dashboard"
-            TreeNode2.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode2.ImageKey = "(default)"
             TreeNode2.Name = "nd_file"
-            TreeNode2.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode2.SelectedImageKey = "(default)"
             TreeNode2.Tag = "MCTG"
             TreeNode2.Text = "MCTG - Material Catalog"
-            TreeNode3.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode3.ImageKey = "(default)"
             TreeNode3.Name = "nd_file"
-            TreeNode3.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode3.SelectedImageKey = "(default)"
             TreeNode3.Tag = "MMGR"
             TreeNode3.Text = "MMGR - Material Group"
-            TreeNode4.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode4.ImageKey = "(default)"
             TreeNode4.Name = "nd_file"
-            TreeNode4.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode4.SelectedImageKey = "(default)"
             TreeNode4.Tag = "MMTY"
             TreeNode4.Text = "MMTY - Material Type"
-            TreeNode5.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode5.ImageKey = "(default)"
             TreeNode5.Name = "nd_file"
-            TreeNode5.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode5.SelectedImageKey = "(default)"
             TreeNode5.Tag = "MMVT"
             TreeNode5.Text = "MMVT - Material Valuation"
-            TreeNode6.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode6.ImageKey = "(default)"
             TreeNode6.Name = "nd_file"
-            TreeNode6.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode6.SelectedImageKey = "(default)"
             TreeNode6.Tag = "PLNT"
             TreeNode6.Text = "PLNT - Plant List"
-            TreeNode7.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode7.ImageKey = "(default)"
             TreeNode7.Name = "nd_file"
-            TreeNode7.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode7.SelectedImageKey = "(default)"
             TreeNode7.Tag = "SLOC"
             TreeNode7.Text = "SLOC - Storage Location"
-            TreeNode8.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode8.ImageKey = "(default)"
             TreeNode8.Name = "nd_file"
-            TreeNode8.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode8.SelectedImageKey = "(default)"
             TreeNode8.Tag = "MOW"
             TreeNode8.Text = "MOW - Material Ownership"
-            TreeNode9.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode9.ImageKey = "(default)"
             TreeNode9.Name = "nd_file"
-            TreeNode9.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode9.SelectedImageKey = "(default)"
             TreeNode9.Tag = "UOM"
             TreeNode9.Text = "UOM - Unit Of Measurement"
-            TreeNode10.ImageKey = "for_treeview_folder_512.png"
+            TreeNode10.ImageKey = "(default)"
             TreeNode10.Name = "nd_folder"
-            TreeNode10.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode10.SelectedImageKey = "(default)"
             TreeNode10.StateImageKey = "(none)"
             TreeNode10.Text = "Master"
-            TreeNode11.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode11.ImageKey = "(default)"
             TreeNode11.Name = "nd_file"
-            TreeNode11.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode11.SelectedImageKey = "(default)"
             TreeNode11.Tag = "MMIT"
             TreeNode11.Text = "MMIT - Material Inventory Table"
-            TreeNode12.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode12.ImageKey = "(default)"
             TreeNode12.Name = "nd_file"
-            TreeNode12.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode12.SelectedImageKey = "(default)"
             TreeNode12.Tag = "MMSI"
             TreeNode12.Text = "MMSI - Material Stock Info"
-            TreeNode13.ImageKey = "for_treeview_folder_512.png"
+            TreeNode13.ImageKey = "(default)"
             TreeNode13.Name = "nd_folder"
-            TreeNode13.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode13.SelectedImageKey = "(default)"
             TreeNode13.Text = "Inventory"
-            TreeNode14.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode14.ImageKey = "(default)"
             TreeNode14.Name = "nd_file"
-            TreeNode14.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode14.SelectedImageKey = "(default)"
             TreeNode14.Tag = "DE001"
             TreeNode14.Text = "DE001 - Logistics Data Entry"
-            TreeNode15.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode15.ImageKey = "(default)"
             TreeNode15.Name = "nd_file"
-            TreeNode15.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode15.SelectedImageKey = "(default)"
             TreeNode15.Tag = "MVT"
             TreeNode15.Text = "MVT - Movement Type"
-            TreeNode16.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode16.ImageKey = "(default)"
             TreeNode16.Name = "nd_file"
-            TreeNode16.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode16.SelectedImageKey = "(default)"
             TreeNode16.Tag = "STG"
             TreeNode16.Text = "STG - Direction List"
-            TreeNode17.ImageKey = "for_treeview_folder_512.png"
+            TreeNode17.ImageKey = "(default)"
             TreeNode17.Name = "nd_folder"
-            TreeNode17.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode17.SelectedImageKey = "(default)"
             TreeNode17.Text = "Additionals"
-            TreeNode18.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode18.ImageKey = "(default)"
             TreeNode18.Name = "nd_file"
-            TreeNode18.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode18.SelectedImageKey = "(default)"
             TreeNode18.Tag = "SYN01"
             TreeNode18.Text = "SYN01 - Import"
-            TreeNode19.ImageKey = "for_treeview_folder_512.png"
+            TreeNode19.ImageKey = "(default)"
             TreeNode19.Name = "nd_folder"
-            TreeNode19.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode19.SelectedImageKey = "(default)"
             TreeNode19.Text = "Tools"
-            TreeNode20.ImageKey = "for_treeview_folder_512.png"
+            TreeNode20.ImageKey = "(default)"
             TreeNode20.Name = "nd_folder"
-            TreeNode20.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode20.SelectedImageKey = "(default)"
             TreeNode20.Text = "Transaction"
-            TreeNode21.ImageKey = "for_treeview_box_256.png"
-            TreeNode21.Name = "nd_folder"
-            TreeNode21.SelectedImageKey = "for_treeview_box_256.png"
+            TreeNode21.ImageKey = "(default)"
+            TreeNode21.Name = "nd_folder_logistics"
+            TreeNode21.SelectedImageKey = "(default)"
             TreeNode21.StateImageKey = "(none)"
             TreeNode21.Text = "Logistics"
-            TreeNode22.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode22.ImageKey = "(default)"
             TreeNode22.Name = "nd_file"
-            TreeNode22.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode22.SelectedImageKey = "(default)"
             TreeNode22.Tag = "JIDR"
             TreeNode22.Text = "JIDR - Job Instructions"
-            TreeNode23.ImageKey = "for_treeview_folder_512.png"
+            TreeNode23.ImageKey = "(default)"
             TreeNode23.Name = "nd_folder"
-            TreeNode23.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode23.SelectedImageKey = "(default)"
             TreeNode23.Text = "Documents"
-            TreeNode24.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode24.ImageKey = "(default)"
             TreeNode24.Name = "nd_file"
-            TreeNode24.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode24.SelectedImageKey = "(default)"
             TreeNode24.Tag = "SVCC"
             TreeNode24.Text = "SVCC - Service Company"
-            TreeNode25.ImageKey = "for_treeview_folder_512.png"
+            TreeNode25.ImageKey = "(default)"
             TreeNode25.Name = "nd_folder"
-            TreeNode25.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode25.SelectedImageKey = "(default)"
             TreeNode25.Text = "Contact Person"
-            TreeNode26.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode26.ImageKey = "(default)"
             TreeNode26.Name = "nd_file"
-            TreeNode26.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode26.SelectedImageKey = "(default)"
             TreeNode26.Tag = "GRN"
             TreeNode26.Text = "GRN - Goods Received Records"
-            TreeNode27.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode27.ImageKey = "(default)"
             TreeNode27.Name = "nd_file"
-            TreeNode27.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode27.SelectedImageKey = "(default)"
             TreeNode27.Tag = "TFS"
             TreeNode27.Text = "TFS - Transfer Records"
-            TreeNode28.ImageKey = "for_treeview_folder_512.png"
+            TreeNode28.ImageKey = "(default)"
             TreeNode28.Name = "nd_folder"
-            TreeNode28.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode28.SelectedImageKey = "(default)"
             TreeNode28.Text = "Log Book"
-            TreeNode29.ImageKey = "for_treeview_folder_paper_512.png"
-            TreeNode29.Name = "nd_folder"
-            TreeNode29.SelectedImageKey = "for_treeview_folder_paper_512.png"
+            TreeNode29.ImageKey = "(default)"
+            TreeNode29.Name = "nd_folder_administration"
+            TreeNode29.SelectedImageKey = "(default)"
             TreeNode29.Text = "Administration"
-            TreeNode30.ImageKey = "for_treeview_pie-chart_512.png"
+            TreeNode30.ImageKey = "(default)"
             TreeNode30.Name = "nd_folder"
-            TreeNode30.SelectedImageKey = "for_treeview_pie-chart_512.png"
+            TreeNode30.SelectedImageKey = "(default)"
             TreeNode30.Text = "Dashboard"
-            TreeNode31.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode31.ImageKey = "(default)"
             TreeNode31.Name = "nd_file"
-            TreeNode31.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode31.SelectedImageKey = "(default)"
             TreeNode31.Tag = "ACBK"
             TreeNode31.Text = "ACBK - Accounting Book"
-            TreeNode32.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode32.ImageKey = "(default)"
             TreeNode32.Name = "nd_file"
-            TreeNode32.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode32.SelectedImageKey = "(default)"
             TreeNode32.Tag = "ACGR"
             TreeNode32.Text = "ACGR - Account Group"
-            TreeNode33.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode33.ImageKey = "(default)"
             TreeNode33.Name = "nd_file"
-            TreeNode33.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode33.SelectedImageKey = "(default)"
             TreeNode33.Tag = "ACCO"
             TreeNode33.Text = "ACCO - Account List"
-            TreeNode34.ImageKey = "for_treeview_folder_512.png"
+            TreeNode34.ImageKey = "(default)"
             TreeNode34.Name = "nd_folder"
-            TreeNode34.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode34.SelectedImageKey = "(default)"
             TreeNode34.Text = "Master"
-            TreeNode35.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode35.ImageKey = "(default)"
             TreeNode35.Name = "nd_file"
-            TreeNode35.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode35.SelectedImageKey = "(default)"
             TreeNode35.Tag = "ACTP"
             TreeNode35.Text = "ACTP - Transaction Posting"
-            TreeNode36.ImageKey = "for_treeview_folder_512.png"
+            TreeNode36.ImageKey = "(default)"
             TreeNode36.Name = "nd_folder"
-            TreeNode36.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode36.SelectedImageKey = "(default)"
             TreeNode36.Text = "Transaction"
-            TreeNode37.ImageKey = "for_treeview_coin_512.png"
-            TreeNode37.Name = "nd_folder"
-            TreeNode37.SelectedImageKey = "for_treeview_coin_512.png"
+            TreeNode37.ImageKey = "(default)"
+            TreeNode37.Name = "nd_folder_accounting"
+            TreeNode37.SelectedImageKey = "(default)"
             TreeNode37.Text = "Accounting"
-            TreeNode38.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode38.ImageKey = "(default)"
             TreeNode38.Name = "nd_file"
-            TreeNode38.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode38.SelectedImageKey = "(default)"
             TreeNode38.Tag = "CCIN"
             TreeNode38.Text = "CCIN - Companies"
-            TreeNode39.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode39.ImageKey = "(default)"
             TreeNode39.Name = "nd_file"
-            TreeNode39.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode39.SelectedImageKey = "(default)"
             TreeNode39.Tag = "CDIN"
             TreeNode39.Text = "CDIN - Departements"
-            TreeNode40.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode40.ImageKey = "(default)"
             TreeNode40.Name = "nd_file"
-            TreeNode40.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode40.SelectedImageKey = "(default)"
             TreeNode40.Tag = "POST"
             TreeNode40.Text = "POST - Positions"
-            TreeNode41.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode41.ImageKey = "(default)"
             TreeNode41.Name = "nd_file"
-            TreeNode41.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode41.SelectedImageKey = "(default)"
             TreeNode41.Tag = "EPLS"
             TreeNode41.Text = "EPLS - Employee List"
-            TreeNode42.ImageKey = "for_treeview_folder_512.png"
+            TreeNode42.ImageKey = "(default)"
             TreeNode42.Name = "nd_folder"
-            TreeNode42.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode42.SelectedImageKey = "(default)"
             TreeNode42.Text = "Master"
-            TreeNode43.ImageKey = "for_treeview_account-settings_512.png"
-            TreeNode43.Name = "nd_folder"
-            TreeNode43.SelectedImageKey = "for_treeview_account-settings_512.png"
+            TreeNode43.ImageKey = "(default)"
+            TreeNode43.Name = "nd_folder_management"
+            TreeNode43.SelectedImageKey = "(default)"
             TreeNode43.Text = "Management"
-            TreeNode44.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode44.ImageKey = "(default)"
             TreeNode44.Name = "nd_file"
-            TreeNode44.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode44.SelectedImageKey = "(default)"
             TreeNode44.Tag = "VDLS"
             TreeNode44.Text = "VDLS - Vendor List"
-            TreeNode45.ImageKey = "for_treeview_folder_512.png"
+            TreeNode45.ImageKey = "(default)"
             TreeNode45.Name = "nd_folder"
-            TreeNode45.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode45.SelectedImageKey = "(default)"
             TreeNode45.Text = "Master"
-            TreeNode46.ImageKey = "for_treeview_online-shop_512.png"
-            TreeNode46.Name = "nd_folder"
-            TreeNode46.SelectedImageKey = "for_treeview_online-shop_512.png"
+            TreeNode46.ImageKey = "(default)"
+            TreeNode46.Name = "nd_folder_procurement"
+            TreeNode46.SelectedImageKey = "(default)"
             TreeNode46.Text = "Procurement"
-            TreeNode47.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode47.ImageKey = "(default)"
             TreeNode47.Name = "nd_file"
-            TreeNode47.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode47.SelectedImageKey = "(default)"
             TreeNode47.Tag = "VHCL"
             TreeNode47.Text = "VHCL - Vehicle List"
-            TreeNode48.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode48.ImageKey = "(default)"
             TreeNode48.Name = "nd_file"
-            TreeNode48.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode48.SelectedImageKey = "(default)"
             TreeNode48.Tag = "VHCT"
             TreeNode48.Text = "VHCT - Vehicle Type"
-            TreeNode49.ImageKey = "for_treeview_folder_512.png"
+            TreeNode49.ImageKey = "(default)"
             TreeNode49.Name = "nd_folder"
-            TreeNode49.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode49.SelectedImageKey = "(default)"
             TreeNode49.Text = "Master"
-            TreeNode50.ImageKey = "for_treeview_delivery-truck_512.png"
-            TreeNode50.Name = "nd_folder"
-            TreeNode50.SelectedImageKey = "for_treeview_delivery-truck_512.png"
+            TreeNode50.ImageKey = "(default)"
+            TreeNode50.Name = "nd_folder_transportation"
+            TreeNode50.SelectedImageKey = "(default)"
             TreeNode50.Text = "Transportation"
-            TreeNode51.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode51.ImageKey = "(default)"
             TreeNode51.Name = "nd_file"
-            TreeNode51.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode51.SelectedImageKey = "(default)"
             TreeNode51.Tag = "DAR"
             TreeNode51.Text = "DAR - Daily Activity Reports"
-            TreeNode52.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode52.ImageKey = "(default)"
             TreeNode52.Name = "nd_file"
-            TreeNode52.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode52.SelectedImageKey = "(default)"
             TreeNode52.Tag = "DRTM"
             TreeNode52.Text = "DRTM - DAR Templates"
-            TreeNode53.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode53.ImageKey = "(default)"
             TreeNode53.Name = "nd_file"
-            TreeNode53.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode53.SelectedImageKey = "(default)"
             TreeNode53.Tag = "DRAA"
             TreeNode53.Text = "DRAA - DAR Area List"
-            TreeNode54.ImageKey = "for_treeview_folder_512.png"
+            TreeNode54.ImageKey = "(default)"
             TreeNode54.Name = "nd_folder"
-            TreeNode54.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode54.SelectedImageKey = "(default)"
             TreeNode54.Text = "Activity Reports"
-            TreeNode55.ImageKey = "for_treeview_puzzle_512.png"
-            TreeNode55.Name = "nd_folder"
-            TreeNode55.SelectedImageKey = "for_treeview_puzzle_512.png"
+            TreeNode55.ImageKey = "(default)"
+            TreeNode55.Name = "nd_folder_custom"
+            TreeNode55.SelectedImageKey = "(default)"
             TreeNode55.Text = "Custom"
-            TreeNode56.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode56.ImageKey = "(default)"
             TreeNode56.Name = "nd_file"
-            TreeNode56.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode56.SelectedImageKey = "(default)"
             TreeNode56.Tag = "PINF"
             TreeNode56.Text = "PINF - Personal Information"
-            TreeNode57.ImageKey = "for_treeview_idcard_512.png"
-            TreeNode57.Name = "nd_folder"
-            TreeNode57.SelectedImageKey = "for_treeview_idcard_512.png"
+            TreeNode57.ImageKey = "(default)"
+            TreeNode57.Name = "nd_folder_myfolder"
+            TreeNode57.SelectedImageKey = "(default)"
             TreeNode57.Text = "My Folder"
-            TreeNode58.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode58.ImageKey = "(default)"
             TreeNode58.Name = "nd_file"
-            TreeNode58.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode58.SelectedImageKey = "(default)"
             TreeNode58.Tag = "UAC"
             TreeNode58.Text = "UAC - User Access Credentials"
-            TreeNode59.ImageKey = "for_treeview_folder_512.png"
+            TreeNode59.ImageKey = "(default)"
             TreeNode59.Name = "nd_folder"
-            TreeNode59.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode59.SelectedImageKey = "(default)"
             TreeNode59.Text = "Credentials"
-            TreeNode60.ImageKey = "for_treeview_record_blue_512.png"
+            TreeNode60.ImageKey = "(default)"
             TreeNode60.Name = "nd_file"
-            TreeNode60.SelectedImageKey = "for_treeview_record_grayred_512.png"
+            TreeNode60.SelectedImageKey = "(default)"
             TreeNode60.Tag = "MODS"
             TreeNode60.Text = "MODS - Application Modules"
-            TreeNode61.ImageKey = "for_treeview_folder_512.png"
+            TreeNode61.ImageKey = "(default)"
             TreeNode61.Name = "nd_folder"
-            TreeNode61.SelectedImageKey = "for_treeview_folder_512.png"
+            TreeNode61.SelectedImageKey = "(default)"
             TreeNode61.Text = "Application"
-            TreeNode62.ImageKey = "for_treeview_settings-default_512.png"
-            TreeNode62.Name = "nd_folder"
-            TreeNode62.SelectedImageKey = "for_treeview_settings-default_512.png"
+            TreeNode62.ImageKey = "(default)"
+            TreeNode62.Name = "nd_folder_systemsettings"
+            TreeNode62.SelectedImageKey = "(default)"
             TreeNode62.Text = "System Settings"
             Tv_mainframe.Nodes.AddRange(New TreeNode() {TreeNode21, TreeNode29, TreeNode37, TreeNode43, TreeNode46, TreeNode50, TreeNode55, TreeNode57, TreeNode62})
             Tv_mainframe.SelectedImageKey = "for_treeview_record_grayred_512.png"
             Tv_mainframe.ShowLines = False
             Tv_mainframe.Size = New Size(421, 143)
-            Tv_mainframe.StateImageList = Imglst_mainframe
             Tv_mainframe.TabIndex = 2
-            ' 
-            ' Imglst_mainframe
-            ' 
-            Imglst_mainframe.ColorDepth = ColorDepth.Depth32Bit
-            Imglst_mainframe.ImageStream = CType(resources.GetObject("Imglst_mainframe.ImageStream"), ImageListStreamer)
-            Imglst_mainframe.TransparentColor = Color.Transparent
-            Imglst_mainframe.Images.SetKeyName(0, "for_treeview_documents_16.png")
-            Imglst_mainframe.Images.SetKeyName(1, "for_treeview_dollar_16.png")
-            Imglst_mainframe.Images.SetKeyName(2, "for_treeview_crisismanagement_16.png")
-            Imglst_mainframe.Images.SetKeyName(3, "for_treeview_folder_16.png")
-            Imglst_mainframe.Images.SetKeyName(4, "for_treeview_performace_16.png")
-            Imglst_mainframe.Images.SetKeyName(5, "for_treeview_settings_16.png")
-            Imglst_mainframe.Images.SetKeyName(6, "for_treeview_settings2_16.png")
-            Imglst_mainframe.Images.SetKeyName(7, "for_treeview_record_16.png")
-            Imglst_mainframe.Images.SetKeyName(8, "for_treeview_menu_16.png")
-            Imglst_mainframe.Images.SetKeyName(9, "for_treeview_deliverytruck_16.png")
-            Imglst_mainframe.Images.SetKeyName(10, "for_treeview_id_16.png")
-            Imglst_mainframe.Images.SetKeyName(11, "for_treeview_puzzle_16.png")
-            Imglst_mainframe.Images.SetKeyName(12, "for_treeview_shoppingcart_16.png")
-            Imglst_mainframe.Images.SetKeyName(13, "for_treeview_box_16.png")
-            Imglst_mainframe.Images.SetKeyName(14, "for_treeview_box_24.png")
-            Imglst_mainframe.Images.SetKeyName(15, "for_treeview_box_32.png")
-            Imglst_mainframe.Images.SetKeyName(16, "for_treeview_box_64.png")
-            Imglst_mainframe.Images.SetKeyName(17, "for_treeview_box_128.png")
-            Imglst_mainframe.Images.SetKeyName(18, "for_treeview_box_256.png")
-            Imglst_mainframe.Images.SetKeyName(19, "for_treeview_box_512.png")
-            Imglst_mainframe.Images.SetKeyName(20, "for_treeview_folder_16.png")
-            Imglst_mainframe.Images.SetKeyName(21, "for_treeview_folder_24.png")
-            Imglst_mainframe.Images.SetKeyName(22, "for_treeview_folder_32.png")
-            Imglst_mainframe.Images.SetKeyName(23, "for_treeview_folder_64.png")
-            Imglst_mainframe.Images.SetKeyName(24, "for_treeview_folder_128.png")
-            Imglst_mainframe.Images.SetKeyName(25, "for_treeview_folder_256.png")
-            Imglst_mainframe.Images.SetKeyName(26, "for_treeview_folder_512.png")
-            Imglst_mainframe.Images.SetKeyName(27, "for_treeview_idcard_16.png")
-            Imglst_mainframe.Images.SetKeyName(28, "for_treeview_idcard_24.png")
-            Imglst_mainframe.Images.SetKeyName(29, "for_treeview_idcard_32.png")
-            Imglst_mainframe.Images.SetKeyName(30, "for_treeview_idcard_64.png")
-            Imglst_mainframe.Images.SetKeyName(31, "for_treeview_idcard_128.png")
-            Imglst_mainframe.Images.SetKeyName(32, "for_treeview_idcard_256.png")
-            Imglst_mainframe.Images.SetKeyName(33, "for_treeview_idcard_512.png")
-            Imglst_mainframe.Images.SetKeyName(34, "for_treeview_record_16.png")
-            Imglst_mainframe.Images.SetKeyName(35, "for_treeview_record_blue_16.png")
-            Imglst_mainframe.Images.SetKeyName(36, "for_treeview_record_blue_24.png")
-            Imglst_mainframe.Images.SetKeyName(37, "for_treeview_record_blue_32.png")
-            Imglst_mainframe.Images.SetKeyName(38, "for_treeview_record_blue_64.png")
-            Imglst_mainframe.Images.SetKeyName(39, "for_treeview_record_blue_128.png")
-            Imglst_mainframe.Images.SetKeyName(40, "for_treeview_record_blue_256.png")
-            Imglst_mainframe.Images.SetKeyName(41, "for_treeview_record_blue_512.png")
-            Imglst_mainframe.Images.SetKeyName(42, "for_treeview_record_grayred_16.png")
-            Imglst_mainframe.Images.SetKeyName(43, "for_treeview_record_grayred_24.png")
-            Imglst_mainframe.Images.SetKeyName(44, "for_treeview_record_grayred_32.png")
-            Imglst_mainframe.Images.SetKeyName(45, "for_treeview_record_grayred_64.png")
-            Imglst_mainframe.Images.SetKeyName(46, "for_treeview_record_grayred_128.png")
-            Imglst_mainframe.Images.SetKeyName(47, "for_treeview_record_grayred_256.png")
-            Imglst_mainframe.Images.SetKeyName(48, "for_treeview_record_grayred_512.png")
-            Imglst_mainframe.Images.SetKeyName(49, "for_treeview_folder_paper_16.png")
-            Imglst_mainframe.Images.SetKeyName(50, "for_treeview_folder_paper_24.png")
-            Imglst_mainframe.Images.SetKeyName(51, "for_treeview_folder_paper_32.png")
-            Imglst_mainframe.Images.SetKeyName(52, "for_treeview_folder_paper_64.png")
-            Imglst_mainframe.Images.SetKeyName(53, "for_treeview_folder_paper_128.png")
-            Imglst_mainframe.Images.SetKeyName(54, "for_treeview_folder_paper_256.png")
-            Imglst_mainframe.Images.SetKeyName(55, "for_treeview_folder_paper_512.png")
-            Imglst_mainframe.Images.SetKeyName(56, "for_treeview_coin_16.png")
-            Imglst_mainframe.Images.SetKeyName(57, "for_treeview_coin_24.png")
-            Imglst_mainframe.Images.SetKeyName(58, "for_treeview_coin_32.png")
-            Imglst_mainframe.Images.SetKeyName(59, "for_treeview_coin_64.png")
-            Imglst_mainframe.Images.SetKeyName(60, "for_treeview_coin_128.png")
-            Imglst_mainframe.Images.SetKeyName(61, "for_treeview_coin_256.png")
-            Imglst_mainframe.Images.SetKeyName(62, "for_treeview_coin_512.png")
-            Imglst_mainframe.Images.SetKeyName(63, "for_treeview_account-settings_24.png")
-            Imglst_mainframe.Images.SetKeyName(64, "for_treeview_account-settings_32.png")
-            Imglst_mainframe.Images.SetKeyName(65, "for_treeview_account-settings_64.png")
-            Imglst_mainframe.Images.SetKeyName(66, "for_treeview_account-settings_128.png")
-            Imglst_mainframe.Images.SetKeyName(67, "for_treeview_account-settings_256.png")
-            Imglst_mainframe.Images.SetKeyName(68, "for_treeview_account-settings_512.png")
-            Imglst_mainframe.Images.SetKeyName(69, "for_treeview_online-shop_16.png")
-            Imglst_mainframe.Images.SetKeyName(70, "for_treeview_online-shop_24.png")
-            Imglst_mainframe.Images.SetKeyName(71, "for_treeview_online-shop_32.png")
-            Imglst_mainframe.Images.SetKeyName(72, "for_treeview_online-shop_64.png")
-            Imglst_mainframe.Images.SetKeyName(73, "for_treeview_online-shop_128.png")
-            Imglst_mainframe.Images.SetKeyName(74, "for_treeview_online-shop_256.png")
-            Imglst_mainframe.Images.SetKeyName(75, "for_treeview_online-shop_512.png")
-            Imglst_mainframe.Images.SetKeyName(76, "for_treeview_puzzle_16.png")
-            Imglst_mainframe.Images.SetKeyName(77, "for_treeview_puzzle_24.png")
-            Imglst_mainframe.Images.SetKeyName(78, "for_treeview_puzzle_32.png")
-            Imglst_mainframe.Images.SetKeyName(79, "for_treeview_puzzle_64.png")
-            Imglst_mainframe.Images.SetKeyName(80, "for_treeview_puzzle_128.png")
-            Imglst_mainframe.Images.SetKeyName(81, "for_treeview_puzzle_256.png")
-            Imglst_mainframe.Images.SetKeyName(82, "for_treeview_puzzle_512.png")
-            Imglst_mainframe.Images.SetKeyName(83, "for_treeview_settings-default_16.png")
-            Imglst_mainframe.Images.SetKeyName(84, "for_treeview_settings-default_24.png")
-            Imglst_mainframe.Images.SetKeyName(85, "for_treeview_settings-default_32.png")
-            Imglst_mainframe.Images.SetKeyName(86, "for_treeview_settings-default_64.png")
-            Imglst_mainframe.Images.SetKeyName(87, "for_treeview_settings-default_128.png")
-            Imglst_mainframe.Images.SetKeyName(88, "for_treeview_settings-default_256.png")
-            Imglst_mainframe.Images.SetKeyName(89, "for_treeview_settings-default_512.png")
-            Imglst_mainframe.Images.SetKeyName(90, "for_treeview_delivery-truck_16.png")
-            Imglst_mainframe.Images.SetKeyName(91, "for_treeview_delivery-truck_24.png")
-            Imglst_mainframe.Images.SetKeyName(92, "for_treeview_delivery-truck_32.png")
-            Imglst_mainframe.Images.SetKeyName(93, "for_treeview_delivery-truck_64.png")
-            Imglst_mainframe.Images.SetKeyName(94, "for_treeview_delivery-truck_128.png")
-            Imglst_mainframe.Images.SetKeyName(95, "for_treeview_delivery-truck_256.png")
-            Imglst_mainframe.Images.SetKeyName(96, "for_treeview_delivery-truck_512.png")
-            Imglst_mainframe.Images.SetKeyName(97, "for_treeview_pie-chart_16.png")
-            Imglst_mainframe.Images.SetKeyName(98, "for_treeview_pie-chart_24.png")
-            Imglst_mainframe.Images.SetKeyName(99, "for_treeview_pie-chart_32.png")
-            Imglst_mainframe.Images.SetKeyName(100, "for_treeview_pie-chart_64.png")
-            Imglst_mainframe.Images.SetKeyName(101, "for_treeview_pie-chart_128.png")
-            Imglst_mainframe.Images.SetKeyName(102, "for_treeview_pie-chart_256.png")
-            Imglst_mainframe.Images.SetKeyName(103, "for_treeview_pie-chart_512.png")
             ' 
             ' PnlStorage
             ' 
@@ -1159,6 +1048,116 @@
             LblWelcome.TabIndex = 1
             LblWelcome.TextAlign = ContentAlignment.MiddleCenter
             LblWelcome.XOCustomElipsis = False
+            ' 
+            ' Imglst_mainframe
+            ' 
+            Imglst_mainframe.ColorDepth = ColorDepth.Depth32Bit
+            Imglst_mainframe.ImageStream = CType(resources.GetObject("Imglst_mainframe.ImageStream"), ImageListStreamer)
+            Imglst_mainframe.TransparentColor = Color.Transparent
+            Imglst_mainframe.Images.SetKeyName(0, "for_treeview_documents_16.png")
+            Imglst_mainframe.Images.SetKeyName(1, "for_treeview_dollar_16.png")
+            Imglst_mainframe.Images.SetKeyName(2, "for_treeview_crisismanagement_16.png")
+            Imglst_mainframe.Images.SetKeyName(3, "for_treeview_folder_16.png")
+            Imglst_mainframe.Images.SetKeyName(4, "for_treeview_performace_16.png")
+            Imglst_mainframe.Images.SetKeyName(5, "for_treeview_settings_16.png")
+            Imglst_mainframe.Images.SetKeyName(6, "for_treeview_settings2_16.png")
+            Imglst_mainframe.Images.SetKeyName(7, "for_treeview_record_16.png")
+            Imglst_mainframe.Images.SetKeyName(8, "for_treeview_menu_16.png")
+            Imglst_mainframe.Images.SetKeyName(9, "for_treeview_deliverytruck_16.png")
+            Imglst_mainframe.Images.SetKeyName(10, "for_treeview_id_16.png")
+            Imglst_mainframe.Images.SetKeyName(11, "for_treeview_puzzle_16.png")
+            Imglst_mainframe.Images.SetKeyName(12, "for_treeview_shoppingcart_16.png")
+            Imglst_mainframe.Images.SetKeyName(13, "for_treeview_box_16.png")
+            Imglst_mainframe.Images.SetKeyName(14, "for_treeview_box_24.png")
+            Imglst_mainframe.Images.SetKeyName(15, "for_treeview_box_32.png")
+            Imglst_mainframe.Images.SetKeyName(16, "for_treeview_box_64.png")
+            Imglst_mainframe.Images.SetKeyName(17, "for_treeview_box_128.png")
+            Imglst_mainframe.Images.SetKeyName(18, "for_treeview_box_256.png")
+            Imglst_mainframe.Images.SetKeyName(19, "for_treeview_box_512.png")
+            Imglst_mainframe.Images.SetKeyName(20, "for_treeview_folder_16.png")
+            Imglst_mainframe.Images.SetKeyName(21, "for_treeview_folder_24.png")
+            Imglst_mainframe.Images.SetKeyName(22, "for_treeview_folder_32.png")
+            Imglst_mainframe.Images.SetKeyName(23, "for_treeview_folder_64.png")
+            Imglst_mainframe.Images.SetKeyName(24, "for_treeview_folder_128.png")
+            Imglst_mainframe.Images.SetKeyName(25, "for_treeview_folder_256.png")
+            Imglst_mainframe.Images.SetKeyName(26, "for_treeview_folder_512.png")
+            Imglst_mainframe.Images.SetKeyName(27, "for_treeview_idcard_16.png")
+            Imglst_mainframe.Images.SetKeyName(28, "for_treeview_idcard_24.png")
+            Imglst_mainframe.Images.SetKeyName(29, "for_treeview_idcard_32.png")
+            Imglst_mainframe.Images.SetKeyName(30, "for_treeview_idcard_64.png")
+            Imglst_mainframe.Images.SetKeyName(31, "for_treeview_idcard_128.png")
+            Imglst_mainframe.Images.SetKeyName(32, "for_treeview_idcard_256.png")
+            Imglst_mainframe.Images.SetKeyName(33, "for_treeview_idcard_512.png")
+            Imglst_mainframe.Images.SetKeyName(34, "for_treeview_record_16.png")
+            Imglst_mainframe.Images.SetKeyName(35, "for_treeview_record_blue_16.png")
+            Imglst_mainframe.Images.SetKeyName(36, "for_treeview_record_blue_24.png")
+            Imglst_mainframe.Images.SetKeyName(37, "for_treeview_record_blue_32.png")
+            Imglst_mainframe.Images.SetKeyName(38, "for_treeview_record_blue_64.png")
+            Imglst_mainframe.Images.SetKeyName(39, "for_treeview_record_blue_128.png")
+            Imglst_mainframe.Images.SetKeyName(40, "for_treeview_record_blue_256.png")
+            Imglst_mainframe.Images.SetKeyName(41, "for_treeview_record_blue_512.png")
+            Imglst_mainframe.Images.SetKeyName(42, "for_treeview_record_grayred_16.png")
+            Imglst_mainframe.Images.SetKeyName(43, "for_treeview_record_grayred_24.png")
+            Imglst_mainframe.Images.SetKeyName(44, "for_treeview_record_grayred_32.png")
+            Imglst_mainframe.Images.SetKeyName(45, "for_treeview_record_grayred_64.png")
+            Imglst_mainframe.Images.SetKeyName(46, "for_treeview_record_grayred_128.png")
+            Imglst_mainframe.Images.SetKeyName(47, "for_treeview_record_grayred_256.png")
+            Imglst_mainframe.Images.SetKeyName(48, "for_treeview_record_grayred_512.png")
+            Imglst_mainframe.Images.SetKeyName(49, "for_treeview_folder_paper_16.png")
+            Imglst_mainframe.Images.SetKeyName(50, "for_treeview_folder_paper_24.png")
+            Imglst_mainframe.Images.SetKeyName(51, "for_treeview_folder_paper_32.png")
+            Imglst_mainframe.Images.SetKeyName(52, "for_treeview_folder_paper_64.png")
+            Imglst_mainframe.Images.SetKeyName(53, "for_treeview_folder_paper_128.png")
+            Imglst_mainframe.Images.SetKeyName(54, "for_treeview_folder_paper_256.png")
+            Imglst_mainframe.Images.SetKeyName(55, "for_treeview_folder_paper_512.png")
+            Imglst_mainframe.Images.SetKeyName(56, "for_treeview_coin_16.png")
+            Imglst_mainframe.Images.SetKeyName(57, "for_treeview_coin_24.png")
+            Imglst_mainframe.Images.SetKeyName(58, "for_treeview_coin_32.png")
+            Imglst_mainframe.Images.SetKeyName(59, "for_treeview_coin_64.png")
+            Imglst_mainframe.Images.SetKeyName(60, "for_treeview_coin_128.png")
+            Imglst_mainframe.Images.SetKeyName(61, "for_treeview_coin_256.png")
+            Imglst_mainframe.Images.SetKeyName(62, "for_treeview_coin_512.png")
+            Imglst_mainframe.Images.SetKeyName(63, "for_treeview_account-settings_24.png")
+            Imglst_mainframe.Images.SetKeyName(64, "for_treeview_account-settings_32.png")
+            Imglst_mainframe.Images.SetKeyName(65, "for_treeview_account-settings_64.png")
+            Imglst_mainframe.Images.SetKeyName(66, "for_treeview_account-settings_128.png")
+            Imglst_mainframe.Images.SetKeyName(67, "for_treeview_account-settings_256.png")
+            Imglst_mainframe.Images.SetKeyName(68, "for_treeview_account-settings_512.png")
+            Imglst_mainframe.Images.SetKeyName(69, "for_treeview_online-shop_16.png")
+            Imglst_mainframe.Images.SetKeyName(70, "for_treeview_online-shop_24.png")
+            Imglst_mainframe.Images.SetKeyName(71, "for_treeview_online-shop_32.png")
+            Imglst_mainframe.Images.SetKeyName(72, "for_treeview_online-shop_64.png")
+            Imglst_mainframe.Images.SetKeyName(73, "for_treeview_online-shop_128.png")
+            Imglst_mainframe.Images.SetKeyName(74, "for_treeview_online-shop_256.png")
+            Imglst_mainframe.Images.SetKeyName(75, "for_treeview_online-shop_512.png")
+            Imglst_mainframe.Images.SetKeyName(76, "for_treeview_puzzle_16.png")
+            Imglst_mainframe.Images.SetKeyName(77, "for_treeview_puzzle_24.png")
+            Imglst_mainframe.Images.SetKeyName(78, "for_treeview_puzzle_32.png")
+            Imglst_mainframe.Images.SetKeyName(79, "for_treeview_puzzle_64.png")
+            Imglst_mainframe.Images.SetKeyName(80, "for_treeview_puzzle_128.png")
+            Imglst_mainframe.Images.SetKeyName(81, "for_treeview_puzzle_256.png")
+            Imglst_mainframe.Images.SetKeyName(82, "for_treeview_puzzle_512.png")
+            Imglst_mainframe.Images.SetKeyName(83, "for_treeview_settings-default_16.png")
+            Imglst_mainframe.Images.SetKeyName(84, "for_treeview_settings-default_24.png")
+            Imglst_mainframe.Images.SetKeyName(85, "for_treeview_settings-default_32.png")
+            Imglst_mainframe.Images.SetKeyName(86, "for_treeview_settings-default_64.png")
+            Imglst_mainframe.Images.SetKeyName(87, "for_treeview_settings-default_128.png")
+            Imglst_mainframe.Images.SetKeyName(88, "for_treeview_settings-default_256.png")
+            Imglst_mainframe.Images.SetKeyName(89, "for_treeview_settings-default_512.png")
+            Imglst_mainframe.Images.SetKeyName(90, "for_treeview_delivery-truck_16.png")
+            Imglst_mainframe.Images.SetKeyName(91, "for_treeview_delivery-truck_24.png")
+            Imglst_mainframe.Images.SetKeyName(92, "for_treeview_delivery-truck_32.png")
+            Imglst_mainframe.Images.SetKeyName(93, "for_treeview_delivery-truck_64.png")
+            Imglst_mainframe.Images.SetKeyName(94, "for_treeview_delivery-truck_128.png")
+            Imglst_mainframe.Images.SetKeyName(95, "for_treeview_delivery-truck_256.png")
+            Imglst_mainframe.Images.SetKeyName(96, "for_treeview_delivery-truck_512.png")
+            Imglst_mainframe.Images.SetKeyName(97, "for_treeview_pie-chart_16.png")
+            Imglst_mainframe.Images.SetKeyName(98, "for_treeview_pie-chart_24.png")
+            Imglst_mainframe.Images.SetKeyName(99, "for_treeview_pie-chart_32.png")
+            Imglst_mainframe.Images.SetKeyName(100, "for_treeview_pie-chart_64.png")
+            Imglst_mainframe.Images.SetKeyName(101, "for_treeview_pie-chart_128.png")
+            Imglst_mainframe.Images.SetKeyName(102, "for_treeview_pie-chart_256.png")
+            Imglst_mainframe.Images.SetKeyName(103, "for_treeview_pie-chart_512.png")
             ' 
             ' St_mainframe
             ' 

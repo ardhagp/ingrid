@@ -28,6 +28,7 @@
             pnl_.SuspendLayout()
             XOPanel.SuspendLayout()
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).BeginInit()
+            CType(XOLogo, ComponentModel.ISupportInitialize).BeginInit()
             PnlBottomButton.SuspendLayout()
             CType(imgLine, ComponentModel.ISupportInitialize).BeginInit()
             SuspendLayout()
@@ -42,7 +43,11 @@
             ' 
             TxtFind.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
             ' 
-            ' SLFPanel
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Location = New System.Drawing.Point(117, 62)
+            ' 
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(PnlBottomButton)
             XOPanel.Controls.SetChildIndex(PnlFind, 0)
@@ -80,9 +85,9 @@
             PnlFind.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
+            CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
             PnlBottomButton.ResumeLayout(False)
             CType(imgLine, ComponentModel.ISupportInitialize).EndInit()
             ResumeLayout(False)

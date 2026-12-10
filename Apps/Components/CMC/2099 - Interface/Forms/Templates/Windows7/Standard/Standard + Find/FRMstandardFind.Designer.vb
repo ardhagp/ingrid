@@ -33,35 +33,13 @@
             PnlFind.SuspendLayout()
             SuspendLayout()
             ' 
-            ' SLFLogo
-            ' 
-            SLFLogo.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
-            ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Margin = New System.Windows.Forms.Padding(8, 0, 8, 0)
-            XOSubtitle.Size = New System.Drawing.Size(82, 25)
-            XOSubtitle.Text = "{Subtitle}"
+            XOSubtitle.Location = New System.Drawing.Point(117, 62)
             ' 
-            ' XOFormTitle
-            ' 
-            XOFormTitle.Margin = New System.Windows.Forms.Padding(8, 0, 8, 0)
-            ' 
-            ' pnl_
-            ' 
-            pnl_.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
-            pnl_.Size = New System.Drawing.Size(1307, 110)
-            ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(PnlFind)
-            XOPanel.Location = New System.Drawing.Point(0, 110)
-            XOPanel.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
-            XOPanel.Size = New System.Drawing.Size(1307, 947)
-            ' 
-            ' XOLogoBackground
-            ' 
-            XOLogoBackground.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
             ' 
             ' PnlFind
             ' 
@@ -127,7 +105,10 @@
             TxtFind.XOIsMandatory = False
             TxtFind.XOIsPlaceholder = True
             TxtFind.XOIsReplaceEmptyString = False
+            TxtFind.XOIsSearch = False
             TxtFind.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtFind.XOLinkedButton = Nothing
+            TxtFind.XOLinkedLabel = Nothing
             TxtFind.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtFind.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtFind.XOMandatoryMessage = Nothing
@@ -145,11 +126,9 @@
             AutoScaleDimensions = New System.Drawing.SizeF(10F, 25F)
             ClientSize = New System.Drawing.Size(1307, 1079)
             KeyPreview = True
-            Margin = New System.Windows.Forms.Padding(13, 23, 13, 23)
             Name = "FRMstandardFind"
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
