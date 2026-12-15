@@ -452,7 +452,7 @@
             Tv_mainframe.Margin = New Padding(4, 5, 4, 5)
             Tv_mainframe.Name = "Tv_mainframe"
             TreeNode1.ImageKey = "(default)"
-            TreeNode1.Name = "nd_folder"
+            TreeNode1.Name = "nd_folder_dashboard"
             TreeNode1.SelectedImageKey = "(default)"
             TreeNode1.Text = "Dashboard"
             TreeNode2.ImageKey = "(default)"
@@ -588,7 +588,7 @@
             TreeNode29.SelectedImageKey = "(default)"
             TreeNode29.Text = "Administration"
             TreeNode30.ImageKey = "(default)"
-            TreeNode30.Name = "nd_folder"
+            TreeNode30.Name = "nd_folder_dashboard"
             TreeNode30.SelectedImageKey = "(default)"
             TreeNode30.Text = "Dashboard"
             TreeNode31.ImageKey = "(default)"

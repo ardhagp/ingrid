@@ -675,7 +675,7 @@ Namespace UI.Canvas
             img.Images.Add("for_treeview_puzzle_512.png", My.Resources.ImageResource.for_treeview_puzzle_512)
             img.Images.Add("for_treeview_idcard_512.png", My.Resources.ImageResource.for_treeview_idcard_512)
             img.Images.Add("for_treeview_settings-default_512.png", My.Resources.ImageResource.for_treeview_settings_default_512)
-
+            img.Images.Add("for_treeview_pie_chart_512.png", My.Resources.ImageResource.for_treeview_pie_chart_512)
             Return img
         End Function
 
@@ -712,6 +712,9 @@ Namespace UI.Canvas
         Private Sub ApplyNodeIcons(nodes As System.Windows.Forms.TreeNodeCollection)
             For Each node As System.Windows.Forms.TreeNode In nodes
                 Select Case node.Name
+                    Case "nd_folder_dashboard"
+                        node.ImageKey = "for_treeview_pie_chart_512.png"
+                        node.SelectedImageKey = "for_treeview_pie_chart_512.png"
                     Case "nd_folder"
                         node.ImageKey = "for_treeview_folder_512.png"
                         node.SelectedImageKey = "for_treeview_folder_512.png"
