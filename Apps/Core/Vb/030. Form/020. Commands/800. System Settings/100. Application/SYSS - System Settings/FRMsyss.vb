@@ -69,6 +69,7 @@ Namespace UI.Canvas
                     TxtApiSecret.Text = If(.Item(tSettings.C_SettingsApiSecret) Is Nothing, "", CMCv.Security.Decrypt.Aes(CMCv.Security.Decrypt.Aes(.Item(tSettings.C_SettingsApiSecret).ToString)))
                     TxtApiBucketName.Text = If(.Item(tSettings.C_SettingsApiBucketName) Is Nothing, "", CMCv.Security.Decrypt.Aes(.Item(tSettings.C_SettingsApiBucketName).ToString))
                     TxtApiServiceUrl.Text = If(.Item(tSettings.C_SettingsApiServiceUrl) Is Nothing, "", CMCv.Security.Decrypt.Aes(.Item(tSettings.C_SettingsApiServiceUrl).ToString))
+                    TxtDatabaseMaxSize.Text = If(.Item(tSettings.C_SettingsDatabaseMaxSize) Is Nothing, "", .Item(tSettings.C_SettingsDatabaseMaxSize).ToString)
                     TxtFileDb.Text = .Item(tSettings.C_SettingsStorageDb).ToString
                     nudMinPassword.Value = CInt(.Item(tSettings.C_SettingsMinPasswordLength))
                     TxtClientCode.Text = .Item(tClient.C_ClientCode).ToString
@@ -79,6 +80,8 @@ Namespace UI.Canvas
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMsyss_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_SYSS, XOLogo,, 512, 512, True, "Module")
+
             Call GetData()
             If CboStorageProvider.Text = "None" Then
                 TxtFileDb.Visible = False
@@ -154,13 +157,13 @@ Namespace UI.Canvas
                     TxtApiServiceUrl.Enabled = False
                     TxtApiBucketName.Enabled = False
                 ElseIf .Text = "Database" Then
-                    ULblApiKey.XOText = "File Database"
+                    ULblCloudStorageApiKey.XOText = "File Database"
                     TxtApiKey.Enabled = False
                     TxtApiKey.Visible = False
-                    ULblApiSecret.Visible = False
+                    ULblCloudStorageApiSecret.Visible = False
                     TxtApiSecret.Enabled = False
                     TxtApiSecret.Visible = False
-                    ULblApiServiceUrl.Visible = False
+                    ULblCloudStorageApiServiceUrl.Visible = False
                     TxtApiServiceUrl.Enabled = False
                     TxtApiServiceUrl.Visible = False
                     TxtFileDb.Visible = True
@@ -168,19 +171,19 @@ Namespace UI.Canvas
                     TxtApiBucketName.Enabled = False
                     TxtApiBucketName.Visible = False
                 Else
-                    ULblApiKey.Visible = True
-                    ULblApiKey.XOText = "API Key"
-                    ULblApiSecret.Visible = True
-                    ULblApiSecret.XOText = "API Secret"
+                    ULblCloudStorageApiKey.Visible = True
+                    ULblCloudStorageApiKey.XOText = "API Key"
+                    ULblCloudStorageApiSecret.Visible = True
+                    ULblCloudStorageApiSecret.XOText = "API Secret"
                     TxtApiKey.Visible = True
                     TxtApiKey.Enabled = True
                     TxtApiSecret.Visible = True
                     TxtApiSecret.Enabled = True
-                    ULblApiServiceUrl.Visible = True
+                    ULblCloudStorageApiServiceUrl.Visible = True
                     If .Text = "BackBlaze B2" Then
-                        ULblApiServiceUrl.XOText = "API Service URL"
+                        ULblCloudStorageApiServiceUrl.XOText = "API Service URL"
                     ElseIf .Text = "Cloudinary" Then
-                        ULblApiServiceUrl.XOText = "Cloud Name"
+                        ULblCloudStorageApiServiceUrl.XOText = "Cloud Name"
                     End If
                     TxtApiServiceUrl.Enabled = True
                     TxtApiServiceUrl.Visible = True

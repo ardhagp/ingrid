@@ -391,12 +391,23 @@
         ''' <param name="databasename"></param>
         ''' <returns></returns>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function DataCurrentSize(databasename As String) As Double
+        Public Shared Function DataCurrentSize(dataproperties As LibApp.Ingrid.Global.Properties) As Double
             Dim varSize As Double
 
             Try
-                varDatabaseRequestMssql2008(0).Query = String.Format("SELECT (size*8)/1024 AS SizeMB FROM sys.database_files where name='db_universe_erp'")
-                varSize = CType(varDatabaseEngineMssql2008.GetValue(databasename, varDatabaseRequestMssql2008(0).Query), Double)
+                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
+                    varDatabaseRequestMssql2008(0).Query = String.Format("SELECT (size*8)/1024 AS SizeMB FROM sys.database_files where name='db_universe_erp'")
+                    varSize = CType(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(0).Query), Double)
+                End If
+
+                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                    SetValue(dataproperties.AllParameters, tIngrid.P_DatabaseName, dataproperties.ConnectionDatabaseName)
+                    varDatabaseRequestMysql(0).Query = $"select round(sum(data_length + index_length) / 1024 / 1024, 2) AS SizeMB " &
+                                                       $"from information_schema.TABLES " &
+                                                       $"where table_schema = {tIngrid.P_DatabaseName} " &
+                                                       $"group by table_schema;"
+                    varSize = CType(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0).Query, dataproperties.AllParameters), Double)
+                End If
 
                 Return varSize
             Catch ex As Exception

@@ -26,33 +26,37 @@ Namespace UI.Canvas
             TbctlSettings = New CMCv.UI.Control.Tbx(components)
             tbInterface = New TabPage()
             GbxPanels = New CMCv.UI.Control.Gbx(components)
-            ULbl3 = New CMCv.UI.Control.ULbl()
-            ULbl2 = New CMCv.UI.Control.ULbl()
-            ULbl1 = New CMCv.UI.Control.ULbl()
+            ULblVisibilityShowNewsTicker = New CMCv.UI.Control.ULbl()
+            ULblVisibilityShowStorage = New CMCv.UI.Control.ULbl()
+            ULblVisibilityShowProfile = New CMCv.UI.Control.ULbl()
             CboProfile = New CMCv.UI.Control.Cbo(components)
             CboStorage = New CMCv.UI.Control.Cbo(components)
             CboNewsTicker = New CMCv.UI.Control.Cbo(components)
             tbStorage = New TabPage()
-            Gbx3 = New CMCv.UI.Control.Gbx(components)
-            ULbl12 = New CMCv.UI.Control.ULbl()
+            GbxDatabase = New CMCv.UI.Control.Gbx(components)
+            LblDbSize = New CMCv.UI.Control.Lbl(components)
+            TxtDatabaseMaxSize = New CMCv.UI.Control.Txt(components)
+            ULblDatabaseMaximumSize = New CMCv.UI.Control.ULbl()
+            GbxCloudStorageProvider = New CMCv.UI.Control.Gbx(components)
+            ULblCloudStorageBucketName = New CMCv.UI.Control.ULbl()
             TxtApiBucketName = New CMCv.UI.Control.Txt(components)
             TxtApiServiceUrl = New CMCv.UI.Control.Txt(components)
-            ULblApiServiceUrl = New CMCv.UI.Control.ULbl()
-            ULblApiSecret = New CMCv.UI.Control.ULbl()
+            ULblCloudStorageApiServiceUrl = New CMCv.UI.Control.ULbl()
+            ULblCloudStorageApiSecret = New CMCv.UI.Control.ULbl()
             TxtApiSecret = New CMCv.UI.Control.Txt(components)
             TxtApiKey = New CMCv.UI.Control.Txt(components)
+            ULblCloudStorageApiKey = New CMCv.UI.Control.ULbl()
             CboStorageProvider = New CMCv.UI.Control.Cbo(components)
-            ULblApiKey = New CMCv.UI.Control.ULbl()
-            ULbl9 = New CMCv.UI.Control.ULbl()
+            ULblCloudStorageProvider = New CMCv.UI.Control.ULbl()
             TxtFileDb = New CMCv.UI.Control.Txt(components)
             GbxWatermark = New CMCv.UI.Control.Gbx(components)
-            ULbl7 = New CMCv.UI.Control.ULbl()
-            ULbl6 = New CMCv.UI.Control.ULbl()
+            ULblWatermarkText = New CMCv.UI.Control.ULbl()
+            ULblWatermarkShowTo = New CMCv.UI.Control.ULbl()
             CboWatermark = New CMCv.UI.Control.Cbo(components)
             TxtWatermark = New CMCv.UI.Control.Txt(components)
-            Gbx1 = New CMCv.UI.Control.Gbx(components)
-            ULbl5 = New CMCv.UI.Control.ULbl()
-            ULbl4 = New CMCv.UI.Control.ULbl()
+            GbxUploadLimit = New CMCv.UI.Control.Gbx(components)
+            ULblUploadLimitPdfSize = New CMCv.UI.Control.ULbl()
+            ULblUploadLimitPhotoSize = New CMCv.UI.Control.ULbl()
             Lbl7 = New CMCv.UI.Control.Lbl(components)
             nudUploadPDF = New NumericUpDown()
             Lbl6 = New CMCv.UI.Control.Lbl(components)
@@ -60,11 +64,11 @@ Namespace UI.Canvas
             tbSecurity = New TabPage()
             Gbx4 = New CMCv.UI.Control.Gbx(components)
             TxtClientName = New CMCv.UI.Control.Txt(components)
+            ULblClientName = New CMCv.UI.Control.ULbl()
             TxtClientCode = New CMCv.UI.Control.Txt(components)
-            ULbl11 = New CMCv.UI.Control.ULbl()
-            ULbl10 = New CMCv.UI.Control.ULbl()
+            ULblClientCode = New CMCv.UI.Control.ULbl()
             Gbx2 = New CMCv.UI.Control.Gbx(components)
-            ULbl8 = New CMCv.UI.Control.ULbl()
+            ULblPasswordMinimumLength = New CMCv.UI.Control.ULbl()
             nudMinPassword = New NumericUpDown()
             BtnClose = New CMCv.UI.Control.Btn(components)
             BtnSave = New CMCv.UI.Control.Btn(components)
@@ -78,9 +82,10 @@ Namespace UI.Canvas
             tbInterface.SuspendLayout()
             GbxPanels.SuspendLayout()
             tbStorage.SuspendLayout()
-            Gbx3.SuspendLayout()
+            GbxDatabase.SuspendLayout()
+            GbxCloudStorageProvider.SuspendLayout()
             GbxWatermark.SuspendLayout()
-            Gbx1.SuspendLayout()
+            GbxUploadLimit.SuspendLayout()
             CType(nudUploadPDF, ComponentModel.ISupportInitialize).BeginInit()
             CType(nudUploadPhoto, ComponentModel.ISupportInitialize).BeginInit()
             tbSecurity.SuspendLayout()
@@ -115,10 +120,10 @@ Namespace UI.Canvas
             TxtFind.Margin = New Padding(7, 10, 7, 10)
             TxtFind.Visible = False
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(TbctlSettings)
-            XOPanel.Size = New Size(1307, 946)
+            XOPanel.Size = New Size(1307, 952)
             XOPanel.Controls.SetChildIndex(PnlFind, 0)
             XOPanel.Controls.SetChildIndex(TbctlSettings, 0)
             ' 
@@ -133,30 +138,31 @@ Namespace UI.Canvas
             TbctlSettings.Margin = New Padding(6, 5, 6, 5)
             TbctlSettings.Name = "TbctlSettings"
             TbctlSettings.SelectedIndex = 0
-            TbctlSettings.Size = New Size(1307, 858)
+            TbctlSettings.Size = New Size(1307, 864)
             TbctlSettings.TabIndex = 802
             ' 
             ' tbInterface
             ' 
+            tbInterface.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             tbInterface.Controls.Add(GbxPanels)
             tbInterface.Location = New Point(4, 41)
             tbInterface.Margin = New Padding(6, 5, 6, 5)
             tbInterface.Name = "tbInterface"
             tbInterface.Padding = New Padding(6, 5, 6, 5)
-            tbInterface.Size = New Size(1299, 813)
+            tbInterface.Size = New Size(1299, 819)
             tbInterface.TabIndex = 0
             tbInterface.Text = "INTERFACE"
-            tbInterface.UseVisualStyleBackColor = True
             ' 
             ' GbxPanels
             ' 
-            GbxPanels.Controls.Add(ULbl3)
-            GbxPanels.Controls.Add(ULbl2)
-            GbxPanels.Controls.Add(ULbl1)
+            GbxPanels.Controls.Add(ULblVisibilityShowNewsTicker)
+            GbxPanels.Controls.Add(ULblVisibilityShowStorage)
+            GbxPanels.Controls.Add(ULblVisibilityShowProfile)
             GbxPanels.Controls.Add(CboProfile)
             GbxPanels.Controls.Add(CboStorage)
             GbxPanels.Controls.Add(CboNewsTicker)
             GbxPanels.Font = New Font("Segoe UI", 12F)
+            GbxPanels.ForeColor = Color.White
             GbxPanels.Location = New Point(26, 28)
             GbxPanels.Margin = New Padding(6, 5, 6, 5)
             GbxPanels.Name = "GbxPanels"
@@ -166,44 +172,47 @@ Namespace UI.Canvas
             GbxPanels.TabStop = False
             GbxPanels.Text = "Panel Visibility"
             ' 
-            ' ULbl3
+            ' ULblVisibilityShowNewsTicker
             ' 
-            ULbl3.BackColor = Color.Moccasin
-            ULbl3.Location = New Point(11, 192)
-            ULbl3.Margin = New Padding(7, 10, 7, 10)
-            ULbl3.Name = "ULbl3"
-            ULbl3.Size = New Size(267, 39)
-            ULbl3.TabIndex = 9
-            ULbl3.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl3.XOText = "Show News Ticker"
-            ULbl3.XOTextAdjuster = False
-            ULbl3.XOTextBorder = False
+            ULblVisibilityShowNewsTicker.BackColor = Color.Moccasin
+            ULblVisibilityShowNewsTicker.Location = New Point(11, 192)
+            ULblVisibilityShowNewsTicker.Margin = New Padding(7, 10, 7, 10)
+            ULblVisibilityShowNewsTicker.Name = "ULblVisibilityShowNewsTicker"
+            ULblVisibilityShowNewsTicker.Size = New Size(250, 39)
+            ULblVisibilityShowNewsTicker.TabIndex = 9
+            ULblVisibilityShowNewsTicker.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblVisibilityShowNewsTicker.XOLinkedText = Nothing
+            ULblVisibilityShowNewsTicker.XOText = "Show News Ticker"
+            ULblVisibilityShowNewsTicker.XOTextAdjuster = False
+            ULblVisibilityShowNewsTicker.XOTextBorder = False
             ' 
-            ' ULbl2
+            ' ULblVisibilityShowStorage
             ' 
-            ULbl2.BackColor = Color.Moccasin
-            ULbl2.Location = New Point(11, 125)
-            ULbl2.Margin = New Padding(7, 10, 7, 10)
-            ULbl2.Name = "ULbl2"
-            ULbl2.Size = New Size(267, 39)
-            ULbl2.TabIndex = 8
-            ULbl2.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl2.XOText = "Show Storage"
-            ULbl2.XOTextAdjuster = False
-            ULbl2.XOTextBorder = False
+            ULblVisibilityShowStorage.BackColor = Color.Moccasin
+            ULblVisibilityShowStorage.Location = New Point(11, 125)
+            ULblVisibilityShowStorage.Margin = New Padding(7, 10, 7, 10)
+            ULblVisibilityShowStorage.Name = "ULblVisibilityShowStorage"
+            ULblVisibilityShowStorage.Size = New Size(250, 39)
+            ULblVisibilityShowStorage.TabIndex = 8
+            ULblVisibilityShowStorage.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblVisibilityShowStorage.XOLinkedText = Nothing
+            ULblVisibilityShowStorage.XOText = "Show Storage"
+            ULblVisibilityShowStorage.XOTextAdjuster = False
+            ULblVisibilityShowStorage.XOTextBorder = False
             ' 
-            ' ULbl1
+            ' ULblVisibilityShowProfile
             ' 
-            ULbl1.BackColor = Color.Moccasin
-            ULbl1.Location = New Point(11, 58)
-            ULbl1.Margin = New Padding(7, 10, 7, 10)
-            ULbl1.Name = "ULbl1"
-            ULbl1.Size = New Size(267, 39)
-            ULbl1.TabIndex = 7
-            ULbl1.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl1.XOText = "Show Profile"
-            ULbl1.XOTextAdjuster = False
-            ULbl1.XOTextBorder = False
+            ULblVisibilityShowProfile.BackColor = Color.Moccasin
+            ULblVisibilityShowProfile.Location = New Point(11, 58)
+            ULblVisibilityShowProfile.Margin = New Padding(7, 10, 7, 10)
+            ULblVisibilityShowProfile.Name = "ULblVisibilityShowProfile"
+            ULblVisibilityShowProfile.Size = New Size(250, 39)
+            ULblVisibilityShowProfile.TabIndex = 7
+            ULblVisibilityShowProfile.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblVisibilityShowProfile.XOLinkedText = Nothing
+            ULblVisibilityShowProfile.XOText = "Show Profile"
+            ULblVisibilityShowProfile.XOTextAdjuster = False
+            ULblVisibilityShowProfile.XOTextBorder = False
             ' 
             ' CboProfile
             ' 
@@ -211,11 +220,12 @@ Namespace UI.Canvas
             CboProfile.FlatStyle = FlatStyle.System
             CboProfile.Font = New Font("Segoe UI", 12F)
             CboProfile.FormattingEnabled = True
-            CboProfile.Location = New Point(290, 58)
+            CboProfile.Location = New Point(273, 58)
             CboProfile.Margin = New Padding(6, 5, 6, 5)
             CboProfile.Name = "CboProfile"
             CboProfile.Size = New Size(305, 40)
             CboProfile.TabIndex = 0
+            CboProfile.XOLinkedLabel = ULblVisibilityShowProfile
             ' 
             ' CboStorage
             ' 
@@ -223,11 +233,12 @@ Namespace UI.Canvas
             CboStorage.FlatStyle = FlatStyle.System
             CboStorage.Font = New Font("Segoe UI", 12F)
             CboStorage.FormattingEnabled = True
-            CboStorage.Location = New Point(290, 125)
+            CboStorage.Location = New Point(273, 125)
             CboStorage.Margin = New Padding(6, 5, 6, 5)
             CboStorage.Name = "CboStorage"
             CboStorage.Size = New Size(307, 40)
             CboStorage.TabIndex = 1
+            CboStorage.XOLinkedLabel = ULblVisibilityShowStorage
             ' 
             ' CboNewsTicker
             ' 
@@ -235,60 +246,136 @@ Namespace UI.Canvas
             CboNewsTicker.FlatStyle = FlatStyle.System
             CboNewsTicker.Font = New Font("Segoe UI", 12F)
             CboNewsTicker.FormattingEnabled = True
-            CboNewsTicker.Location = New Point(290, 192)
+            CboNewsTicker.Location = New Point(273, 192)
             CboNewsTicker.Margin = New Padding(6, 5, 6, 5)
             CboNewsTicker.Name = "CboNewsTicker"
             CboNewsTicker.Size = New Size(307, 40)
             CboNewsTicker.TabIndex = 2
+            CboNewsTicker.XOLinkedLabel = ULblVisibilityShowNewsTicker
             ' 
             ' tbStorage
             ' 
             tbStorage.AutoScroll = True
-            tbStorage.Controls.Add(Gbx3)
+            tbStorage.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
+            tbStorage.Controls.Add(GbxDatabase)
+            tbStorage.Controls.Add(GbxCloudStorageProvider)
             tbStorage.Controls.Add(GbxWatermark)
-            tbStorage.Controls.Add(Gbx1)
+            tbStorage.Controls.Add(GbxUploadLimit)
             tbStorage.Location = New Point(4, 41)
             tbStorage.Margin = New Padding(6, 5, 6, 5)
             tbStorage.Name = "tbStorage"
             tbStorage.Padding = New Padding(6, 5, 6, 5)
-            tbStorage.Size = New Size(1299, 813)
+            tbStorage.Size = New Size(1299, 819)
             tbStorage.TabIndex = 1
             tbStorage.Text = "STORAGE"
-            tbStorage.UseVisualStyleBackColor = True
             ' 
-            ' Gbx3
+            ' GbxDatabase
             ' 
-            Gbx3.Controls.Add(ULbl12)
-            Gbx3.Controls.Add(TxtApiBucketName)
-            Gbx3.Controls.Add(TxtApiServiceUrl)
-            Gbx3.Controls.Add(ULblApiServiceUrl)
-            Gbx3.Controls.Add(ULblApiSecret)
-            Gbx3.Controls.Add(TxtApiSecret)
-            Gbx3.Controls.Add(TxtApiKey)
-            Gbx3.Controls.Add(CboStorageProvider)
-            Gbx3.Controls.Add(ULblApiKey)
-            Gbx3.Controls.Add(ULbl9)
-            Gbx3.Controls.Add(TxtFileDb)
-            Gbx3.Font = New Font("Segoe UI", 12F)
-            Gbx3.Location = New Point(26, 478)
-            Gbx3.Name = "Gbx3"
-            Gbx3.Size = New Size(683, 377)
-            Gbx3.TabIndex = 13
-            Gbx3.TabStop = False
-            Gbx3.Text = "Cloud Storage Provider"
+            GbxDatabase.Controls.Add(LblDbSize)
+            GbxDatabase.Controls.Add(TxtDatabaseMaxSize)
+            GbxDatabase.Controls.Add(ULblDatabaseMaximumSize)
+            GbxDatabase.Font = New Font("Segoe UI", 12F)
+            GbxDatabase.ForeColor = Color.White
+            GbxDatabase.Location = New Point(26, 887)
+            GbxDatabase.Name = "GbxDatabase"
+            GbxDatabase.Size = New Size(683, 150)
+            GbxDatabase.TabIndex = 14
+            GbxDatabase.TabStop = False
+            GbxDatabase.Text = "Database"
             ' 
-            ' ULbl12
+            ' LblDbSize
             ' 
-            ULbl12.BackColor = Color.Moccasin
-            ULbl12.Location = New Point(11, 316)
-            ULbl12.Margin = New Padding(5, 6, 5, 6)
-            ULbl12.Name = "ULbl12"
-            ULbl12.Size = New Size(250, 39)
-            ULbl12.TabIndex = 9
-            ULbl12.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl12.XOText = "Bucket Name"
-            ULbl12.XOTextAdjuster = False
-            ULbl12.XOTextBorder = False
+            LblDbSize.AutoSize = True
+            LblDbSize.Font = New Font("Segoe UI", 12F)
+            LblDbSize.Location = New Point(400, 65)
+            LblDbSize.Name = "LblDbSize"
+            LblDbSize.Size = New Size(44, 32)
+            LblDbSize.TabIndex = 2
+            LblDbSize.Text = "GB"
+            LblDbSize.XOCustomElipsis = False
+            ' 
+            ' TxtDatabaseMaxSize
+            ' 
+            TxtDatabaseMaxSize.Font = New Font("Segoe UI", 12F)
+            TxtDatabaseMaxSize.Location = New Point(273, 62)
+            TxtDatabaseMaxSize.MaxLength = 255
+            TxtDatabaseMaxSize.Name = "TxtDatabaseMaxSize"
+            TxtDatabaseMaxSize.Size = New Size(121, 39)
+            TxtDatabaseMaxSize.TabIndex = 1
+            TxtDatabaseMaxSize.Tag = "txt"
+            TxtDatabaseMaxSize.TextAlign = HorizontalAlignment.Center
+            TxtDatabaseMaxSize.XOAutoTrim = False
+            TxtDatabaseMaxSize.XOHighlightColor = Color.LightYellow
+            TxtDatabaseMaxSize.XOHighlightOnFocus = False
+            TxtDatabaseMaxSize.XOIsBlank = True
+            TxtDatabaseMaxSize.XOIsMandatory = False
+            TxtDatabaseMaxSize.XOIsPlaceholder = False
+            TxtDatabaseMaxSize.XOIsReplaceEmptyString = False
+            TxtDatabaseMaxSize.XOIsSearch = False
+            TxtDatabaseMaxSize.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtDatabaseMaxSize.XOLinkedButton = Nothing
+            TxtDatabaseMaxSize.XOLinkedLabel = ULblDatabaseMaximumSize
+            TxtDatabaseMaxSize.XOMandatoryBgColor = Color.LightPink
+            TxtDatabaseMaxSize.XOMandatoryBgColorDefault = Color.White
+            TxtDatabaseMaxSize.XOMandatoryMessage = Nothing
+            TxtDatabaseMaxSize.XOPasswordLengthMin = 8
+            TxtDatabaseMaxSize.XOPasswordStrengthCalc = False
+            TxtDatabaseMaxSize.XOPasswordStrengthScore = 0
+            TxtDatabaseMaxSize.XOPasswordStrengthText = Nothing
+            TxtDatabaseMaxSize.XOPlaceholderText = "Type then press Enter"
+            TxtDatabaseMaxSize.XORestriction = CMCv.UI.Control.ControlCodeBase.EnumRestriction.OnlyNumber
+            TxtDatabaseMaxSize.XOSelectOnFocus = True
+            TxtDatabaseMaxSize.XOSqlText = ""
+            ' 
+            ' ULblDatabaseMaximumSize
+            ' 
+            ULblDatabaseMaximumSize.BackColor = Color.Moccasin
+            ULblDatabaseMaximumSize.Location = New Point(11, 62)
+            ULblDatabaseMaximumSize.Margin = New Padding(5, 6, 5, 6)
+            ULblDatabaseMaximumSize.Name = "ULblDatabaseMaximumSize"
+            ULblDatabaseMaximumSize.Size = New Size(250, 39)
+            ULblDatabaseMaximumSize.TabIndex = 0
+            ULblDatabaseMaximumSize.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblDatabaseMaximumSize.XOLinkedText = Nothing
+            ULblDatabaseMaximumSize.XOText = "Maximum Size"
+            ULblDatabaseMaximumSize.XOTextAdjuster = False
+            ULblDatabaseMaximumSize.XOTextBorder = False
+            ' 
+            ' GbxCloudStorageProvider
+            ' 
+            GbxCloudStorageProvider.Controls.Add(ULblCloudStorageBucketName)
+            GbxCloudStorageProvider.Controls.Add(TxtApiBucketName)
+            GbxCloudStorageProvider.Controls.Add(TxtApiServiceUrl)
+            GbxCloudStorageProvider.Controls.Add(ULblCloudStorageApiServiceUrl)
+            GbxCloudStorageProvider.Controls.Add(ULblCloudStorageApiSecret)
+            GbxCloudStorageProvider.Controls.Add(TxtApiSecret)
+            GbxCloudStorageProvider.Controls.Add(TxtApiKey)
+            GbxCloudStorageProvider.Controls.Add(CboStorageProvider)
+            GbxCloudStorageProvider.Controls.Add(ULblCloudStorageApiKey)
+            GbxCloudStorageProvider.Controls.Add(ULblCloudStorageProvider)
+            GbxCloudStorageProvider.Controls.Add(TxtFileDb)
+            GbxCloudStorageProvider.Font = New Font("Segoe UI", 12F)
+            GbxCloudStorageProvider.ForeColor = Color.White
+            GbxCloudStorageProvider.Location = New Point(26, 478)
+            GbxCloudStorageProvider.Name = "GbxCloudStorageProvider"
+            GbxCloudStorageProvider.Size = New Size(683, 377)
+            GbxCloudStorageProvider.TabIndex = 13
+            GbxCloudStorageProvider.TabStop = False
+            GbxCloudStorageProvider.Text = "Cloud Storage Provider"
+            ' 
+            ' ULblCloudStorageBucketName
+            ' 
+            ULblCloudStorageBucketName.BackColor = Color.Moccasin
+            ULblCloudStorageBucketName.Location = New Point(11, 316)
+            ULblCloudStorageBucketName.Margin = New Padding(5, 6, 5, 6)
+            ULblCloudStorageBucketName.Name = "ULblCloudStorageBucketName"
+            ULblCloudStorageBucketName.Size = New Size(250, 39)
+            ULblCloudStorageBucketName.TabIndex = 9
+            ULblCloudStorageBucketName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCloudStorageBucketName.XOLinkedText = Nothing
+            ULblCloudStorageBucketName.XOText = "Bucket Name"
+            ULblCloudStorageBucketName.XOTextAdjuster = False
+            ULblCloudStorageBucketName.XOTextBorder = False
             ' 
             ' TxtApiBucketName
             ' 
@@ -306,7 +393,10 @@ Namespace UI.Canvas
             TxtApiBucketName.XOIsMandatory = False
             TxtApiBucketName.XOIsPlaceholder = False
             TxtApiBucketName.XOIsReplaceEmptyString = False
+            TxtApiBucketName.XOIsSearch = False
             TxtApiBucketName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtApiBucketName.XOLinkedButton = Nothing
+            TxtApiBucketName.XOLinkedLabel = ULblCloudStorageBucketName
             TxtApiBucketName.XOMandatoryBgColor = Color.LightPink
             TxtApiBucketName.XOMandatoryBgColorDefault = Color.White
             TxtApiBucketName.XOMandatoryMessage = Nothing
@@ -335,7 +425,10 @@ Namespace UI.Canvas
             TxtApiServiceUrl.XOIsMandatory = False
             TxtApiServiceUrl.XOIsPlaceholder = False
             TxtApiServiceUrl.XOIsReplaceEmptyString = False
+            TxtApiServiceUrl.XOIsSearch = False
             TxtApiServiceUrl.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtApiServiceUrl.XOLinkedButton = Nothing
+            TxtApiServiceUrl.XOLinkedLabel = ULblCloudStorageApiServiceUrl
             TxtApiServiceUrl.XOMandatoryBgColor = Color.LightPink
             TxtApiServiceUrl.XOMandatoryBgColorDefault = Color.White
             TxtApiServiceUrl.XOMandatoryMessage = Nothing
@@ -348,31 +441,33 @@ Namespace UI.Canvas
             TxtApiServiceUrl.XOSelectOnFocus = False
             TxtApiServiceUrl.XOSqlText = ""
             ' 
-            ' ULblApiServiceUrl
+            ' ULblCloudStorageApiServiceUrl
             ' 
-            ULblApiServiceUrl.BackColor = Color.Moccasin
-            ULblApiServiceUrl.Location = New Point(11, 253)
-            ULblApiServiceUrl.Margin = New Padding(5, 6, 5, 6)
-            ULblApiServiceUrl.Name = "ULblApiServiceUrl"
-            ULblApiServiceUrl.Size = New Size(250, 39)
-            ULblApiServiceUrl.TabIndex = 7
-            ULblApiServiceUrl.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULblApiServiceUrl.XOText = "Service URL"
-            ULblApiServiceUrl.XOTextAdjuster = False
-            ULblApiServiceUrl.XOTextBorder = False
+            ULblCloudStorageApiServiceUrl.BackColor = Color.Moccasin
+            ULblCloudStorageApiServiceUrl.Location = New Point(11, 253)
+            ULblCloudStorageApiServiceUrl.Margin = New Padding(5, 6, 5, 6)
+            ULblCloudStorageApiServiceUrl.Name = "ULblCloudStorageApiServiceUrl"
+            ULblCloudStorageApiServiceUrl.Size = New Size(250, 39)
+            ULblCloudStorageApiServiceUrl.TabIndex = 7
+            ULblCloudStorageApiServiceUrl.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCloudStorageApiServiceUrl.XOLinkedText = Nothing
+            ULblCloudStorageApiServiceUrl.XOText = "Service URL"
+            ULblCloudStorageApiServiceUrl.XOTextAdjuster = False
+            ULblCloudStorageApiServiceUrl.XOTextBorder = False
             ' 
-            ' ULblApiSecret
+            ' ULblCloudStorageApiSecret
             ' 
-            ULblApiSecret.BackColor = Color.Moccasin
-            ULblApiSecret.Location = New Point(11, 190)
-            ULblApiSecret.Margin = New Padding(5, 6, 5, 6)
-            ULblApiSecret.Name = "ULblApiSecret"
-            ULblApiSecret.Size = New Size(250, 39)
-            ULblApiSecret.TabIndex = 5
-            ULblApiSecret.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULblApiSecret.XOText = "API Secret"
-            ULblApiSecret.XOTextAdjuster = False
-            ULblApiSecret.XOTextBorder = False
+            ULblCloudStorageApiSecret.BackColor = Color.Moccasin
+            ULblCloudStorageApiSecret.Location = New Point(11, 190)
+            ULblCloudStorageApiSecret.Margin = New Padding(5, 6, 5, 6)
+            ULblCloudStorageApiSecret.Name = "ULblCloudStorageApiSecret"
+            ULblCloudStorageApiSecret.Size = New Size(250, 39)
+            ULblCloudStorageApiSecret.TabIndex = 5
+            ULblCloudStorageApiSecret.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCloudStorageApiSecret.XOLinkedText = Nothing
+            ULblCloudStorageApiSecret.XOText = "API Secret"
+            ULblCloudStorageApiSecret.XOTextAdjuster = False
+            ULblCloudStorageApiSecret.XOTextBorder = False
             ' 
             ' TxtApiSecret
             ' 
@@ -390,7 +485,10 @@ Namespace UI.Canvas
             TxtApiSecret.XOIsMandatory = False
             TxtApiSecret.XOIsPlaceholder = False
             TxtApiSecret.XOIsReplaceEmptyString = False
+            TxtApiSecret.XOIsSearch = False
             TxtApiSecret.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtApiSecret.XOLinkedButton = Nothing
+            TxtApiSecret.XOLinkedLabel = ULblCloudStorageApiSecret
             TxtApiSecret.XOMandatoryBgColor = Color.LightPink
             TxtApiSecret.XOMandatoryBgColorDefault = Color.White
             TxtApiSecret.XOMandatoryMessage = Nothing
@@ -419,7 +517,10 @@ Namespace UI.Canvas
             TxtApiKey.XOIsMandatory = False
             TxtApiKey.XOIsPlaceholder = False
             TxtApiKey.XOIsReplaceEmptyString = False
+            TxtApiKey.XOIsSearch = False
             TxtApiKey.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtApiKey.XOLinkedButton = Nothing
+            TxtApiKey.XOLinkedLabel = ULblCloudStorageApiKey
             TxtApiKey.XOMandatoryBgColor = Color.LightPink
             TxtApiKey.XOMandatoryBgColorDefault = Color.White
             TxtApiKey.XOMandatoryMessage = Nothing
@@ -432,6 +533,20 @@ Namespace UI.Canvas
             TxtApiKey.XOSelectOnFocus = False
             TxtApiKey.XOSqlText = ""
             ' 
+            ' ULblCloudStorageApiKey
+            ' 
+            ULblCloudStorageApiKey.BackColor = Color.Moccasin
+            ULblCloudStorageApiKey.Location = New Point(11, 128)
+            ULblCloudStorageApiKey.Margin = New Padding(5, 6, 5, 6)
+            ULblCloudStorageApiKey.Name = "ULblCloudStorageApiKey"
+            ULblCloudStorageApiKey.Size = New Size(250, 39)
+            ULblCloudStorageApiKey.TabIndex = 1
+            ULblCloudStorageApiKey.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCloudStorageApiKey.XOLinkedText = Nothing
+            ULblCloudStorageApiKey.XOText = "API Key"
+            ULblCloudStorageApiKey.XOTextAdjuster = False
+            ULblCloudStorageApiKey.XOTextBorder = False
+            ' 
             ' CboStorageProvider
             ' 
             CboStorageProvider.DropDownStyle = ComboBoxStyle.DropDownList
@@ -442,32 +557,21 @@ Namespace UI.Canvas
             CboStorageProvider.Name = "CboStorageProvider"
             CboStorageProvider.Size = New Size(305, 40)
             CboStorageProvider.TabIndex = 2
+            CboStorageProvider.XOLinkedLabel = ULblCloudStorageProvider
             ' 
-            ' ULblApiKey
+            ' ULblCloudStorageProvider
             ' 
-            ULblApiKey.BackColor = Color.Moccasin
-            ULblApiKey.Location = New Point(11, 128)
-            ULblApiKey.Margin = New Padding(5, 6, 5, 6)
-            ULblApiKey.Name = "ULblApiKey"
-            ULblApiKey.Size = New Size(250, 39)
-            ULblApiKey.TabIndex = 1
-            ULblApiKey.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULblApiKey.XOText = "API Key"
-            ULblApiKey.XOTextAdjuster = False
-            ULblApiKey.XOTextBorder = False
-            ' 
-            ' ULbl9
-            ' 
-            ULbl9.BackColor = Color.Moccasin
-            ULbl9.Location = New Point(11, 62)
-            ULbl9.Margin = New Padding(5, 6, 5, 6)
-            ULbl9.Name = "ULbl9"
-            ULbl9.Size = New Size(250, 39)
-            ULbl9.TabIndex = 0
-            ULbl9.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl9.XOText = "Service Provider"
-            ULbl9.XOTextAdjuster = False
-            ULbl9.XOTextBorder = False
+            ULblCloudStorageProvider.BackColor = Color.Moccasin
+            ULblCloudStorageProvider.Location = New Point(11, 62)
+            ULblCloudStorageProvider.Margin = New Padding(5, 6, 5, 6)
+            ULblCloudStorageProvider.Name = "ULblCloudStorageProvider"
+            ULblCloudStorageProvider.Size = New Size(250, 39)
+            ULblCloudStorageProvider.TabIndex = 0
+            ULblCloudStorageProvider.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCloudStorageProvider.XOLinkedText = Nothing
+            ULblCloudStorageProvider.XOText = "Service Provider"
+            ULblCloudStorageProvider.XOTextAdjuster = False
+            ULblCloudStorageProvider.XOTextBorder = False
             ' 
             ' TxtFileDb
             ' 
@@ -485,7 +589,10 @@ Namespace UI.Canvas
             TxtFileDb.XOIsMandatory = False
             TxtFileDb.XOIsPlaceholder = False
             TxtFileDb.XOIsReplaceEmptyString = False
+            TxtFileDb.XOIsSearch = False
             TxtFileDb.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtFileDb.XOLinkedButton = Nothing
+            TxtFileDb.XOLinkedLabel = Nothing
             TxtFileDb.XOMandatoryBgColor = Color.LightPink
             TxtFileDb.XOMandatoryBgColorDefault = Color.White
             TxtFileDb.XOMandatoryMessage = Nothing
@@ -500,11 +607,12 @@ Namespace UI.Canvas
             ' 
             ' GbxWatermark
             ' 
-            GbxWatermark.Controls.Add(ULbl7)
-            GbxWatermark.Controls.Add(ULbl6)
+            GbxWatermark.Controls.Add(ULblWatermarkText)
+            GbxWatermark.Controls.Add(ULblWatermarkShowTo)
             GbxWatermark.Controls.Add(CboWatermark)
             GbxWatermark.Controls.Add(TxtWatermark)
             GbxWatermark.Font = New Font("Segoe UI", 12F)
+            GbxWatermark.ForeColor = Color.White
             GbxWatermark.Location = New Point(26, 248)
             GbxWatermark.Margin = New Padding(6, 5, 6, 5)
             GbxWatermark.Name = "GbxWatermark"
@@ -514,31 +622,33 @@ Namespace UI.Canvas
             GbxWatermark.TabStop = False
             GbxWatermark.Text = "Picture Watermark"
             ' 
-            ' ULbl7
+            ' ULblWatermarkText
             ' 
-            ULbl7.BackColor = Color.Moccasin
-            ULbl7.Location = New Point(11, 125)
-            ULbl7.Margin = New Padding(7, 10, 7, 10)
-            ULbl7.Name = "ULbl7"
-            ULbl7.Size = New Size(250, 39)
-            ULbl7.TabIndex = 15
-            ULbl7.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl7.XOText = "Text"
-            ULbl7.XOTextAdjuster = False
-            ULbl7.XOTextBorder = False
+            ULblWatermarkText.BackColor = Color.Moccasin
+            ULblWatermarkText.Location = New Point(11, 125)
+            ULblWatermarkText.Margin = New Padding(7, 10, 7, 10)
+            ULblWatermarkText.Name = "ULblWatermarkText"
+            ULblWatermarkText.Size = New Size(250, 39)
+            ULblWatermarkText.TabIndex = 15
+            ULblWatermarkText.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblWatermarkText.XOLinkedText = Nothing
+            ULblWatermarkText.XOText = "Text"
+            ULblWatermarkText.XOTextAdjuster = False
+            ULblWatermarkText.XOTextBorder = False
             ' 
-            ' ULbl6
+            ' ULblWatermarkShowTo
             ' 
-            ULbl6.BackColor = Color.Moccasin
-            ULbl6.Location = New Point(11, 58)
-            ULbl6.Margin = New Padding(7, 10, 7, 10)
-            ULbl6.Name = "ULbl6"
-            ULbl6.Size = New Size(250, 39)
-            ULbl6.TabIndex = 14
-            ULbl6.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl6.XOText = "Show To"
-            ULbl6.XOTextAdjuster = False
-            ULbl6.XOTextBorder = False
+            ULblWatermarkShowTo.BackColor = Color.Moccasin
+            ULblWatermarkShowTo.Location = New Point(11, 58)
+            ULblWatermarkShowTo.Margin = New Padding(7, 10, 7, 10)
+            ULblWatermarkShowTo.Name = "ULblWatermarkShowTo"
+            ULblWatermarkShowTo.Size = New Size(250, 39)
+            ULblWatermarkShowTo.TabIndex = 14
+            ULblWatermarkShowTo.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblWatermarkShowTo.XOLinkedText = Nothing
+            ULblWatermarkShowTo.XOText = "Show To"
+            ULblWatermarkShowTo.XOTextAdjuster = False
+            ULblWatermarkShowTo.XOTextBorder = False
             ' 
             ' CboWatermark
             ' 
@@ -551,6 +661,7 @@ Namespace UI.Canvas
             CboWatermark.Name = "CboWatermark"
             CboWatermark.Size = New Size(305, 40)
             CboWatermark.TabIndex = 2
+            CboWatermark.XOLinkedLabel = ULblWatermarkShowTo
             ' 
             ' TxtWatermark
             ' 
@@ -569,7 +680,10 @@ Namespace UI.Canvas
             TxtWatermark.XOIsMandatory = False
             TxtWatermark.XOIsPlaceholder = False
             TxtWatermark.XOIsReplaceEmptyString = False
+            TxtWatermark.XOIsSearch = False
             TxtWatermark.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtWatermark.XOLinkedButton = Nothing
+            TxtWatermark.XOLinkedLabel = ULblWatermarkText
             TxtWatermark.XOMandatoryBgColor = Color.LightPink
             TxtWatermark.XOMandatoryBgColorDefault = Color.White
             TxtWatermark.XOMandatoryMessage = Nothing
@@ -582,49 +696,52 @@ Namespace UI.Canvas
             TxtWatermark.XOSelectOnFocus = False
             TxtWatermark.XOSqlText = ""
             ' 
-            ' Gbx1
+            ' GbxUploadLimit
             ' 
-            Gbx1.Controls.Add(ULbl5)
-            Gbx1.Controls.Add(ULbl4)
-            Gbx1.Controls.Add(Lbl7)
-            Gbx1.Controls.Add(nudUploadPDF)
-            Gbx1.Controls.Add(Lbl6)
-            Gbx1.Controls.Add(nudUploadPhoto)
-            Gbx1.Font = New Font("Segoe UI", 12F)
-            Gbx1.Location = New Point(26, 28)
-            Gbx1.Margin = New Padding(6, 5, 6, 5)
-            Gbx1.Name = "Gbx1"
-            Gbx1.Padding = New Padding(6, 5, 6, 5)
-            Gbx1.Size = New Size(683, 208)
-            Gbx1.TabIndex = 11
-            Gbx1.TabStop = False
-            Gbx1.Text = "Upload Limit"
+            GbxUploadLimit.Controls.Add(ULblUploadLimitPdfSize)
+            GbxUploadLimit.Controls.Add(ULblUploadLimitPhotoSize)
+            GbxUploadLimit.Controls.Add(Lbl7)
+            GbxUploadLimit.Controls.Add(nudUploadPDF)
+            GbxUploadLimit.Controls.Add(Lbl6)
+            GbxUploadLimit.Controls.Add(nudUploadPhoto)
+            GbxUploadLimit.Font = New Font("Segoe UI", 12F)
+            GbxUploadLimit.ForeColor = Color.White
+            GbxUploadLimit.Location = New Point(26, 28)
+            GbxUploadLimit.Margin = New Padding(6, 5, 6, 5)
+            GbxUploadLimit.Name = "GbxUploadLimit"
+            GbxUploadLimit.Padding = New Padding(6, 5, 6, 5)
+            GbxUploadLimit.Size = New Size(683, 208)
+            GbxUploadLimit.TabIndex = 11
+            GbxUploadLimit.TabStop = False
+            GbxUploadLimit.Text = "Upload Limit"
             ' 
-            ' ULbl5
+            ' ULblUploadLimitPdfSize
             ' 
-            ULbl5.BackColor = Color.Moccasin
-            ULbl5.Location = New Point(11, 125)
-            ULbl5.Margin = New Padding(7, 10, 7, 10)
-            ULbl5.Name = "ULbl5"
-            ULbl5.Size = New Size(250, 39)
-            ULbl5.TabIndex = 17
-            ULbl5.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl5.XOText = "PDF"
-            ULbl5.XOTextAdjuster = False
-            ULbl5.XOTextBorder = False
+            ULblUploadLimitPdfSize.BackColor = Color.Moccasin
+            ULblUploadLimitPdfSize.Location = New Point(11, 125)
+            ULblUploadLimitPdfSize.Margin = New Padding(7, 10, 7, 10)
+            ULblUploadLimitPdfSize.Name = "ULblUploadLimitPdfSize"
+            ULblUploadLimitPdfSize.Size = New Size(250, 39)
+            ULblUploadLimitPdfSize.TabIndex = 17
+            ULblUploadLimitPdfSize.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblUploadLimitPdfSize.XOLinkedText = Nothing
+            ULblUploadLimitPdfSize.XOText = "PDF"
+            ULblUploadLimitPdfSize.XOTextAdjuster = False
+            ULblUploadLimitPdfSize.XOTextBorder = False
             ' 
-            ' ULbl4
+            ' ULblUploadLimitPhotoSize
             ' 
-            ULbl4.BackColor = Color.Moccasin
-            ULbl4.Location = New Point(11, 58)
-            ULbl4.Margin = New Padding(7, 10, 7, 10)
-            ULbl4.Name = "ULbl4"
-            ULbl4.Size = New Size(250, 39)
-            ULbl4.TabIndex = 16
-            ULbl4.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl4.XOText = "Photo"
-            ULbl4.XOTextAdjuster = False
-            ULbl4.XOTextBorder = False
+            ULblUploadLimitPhotoSize.BackColor = Color.Moccasin
+            ULblUploadLimitPhotoSize.Location = New Point(11, 58)
+            ULblUploadLimitPhotoSize.Margin = New Padding(7, 10, 7, 10)
+            ULblUploadLimitPhotoSize.Name = "ULblUploadLimitPhotoSize"
+            ULblUploadLimitPhotoSize.Size = New Size(250, 39)
+            ULblUploadLimitPhotoSize.TabIndex = 16
+            ULblUploadLimitPhotoSize.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblUploadLimitPhotoSize.XOLinkedText = Nothing
+            ULblUploadLimitPhotoSize.XOText = "Photo"
+            ULblUploadLimitPhotoSize.XOTextAdjuster = False
+            ULblUploadLimitPhotoSize.XOTextBorder = False
             ' 
             ' Lbl7
             ' 
@@ -676,23 +793,24 @@ Namespace UI.Canvas
             ' 
             ' tbSecurity
             ' 
+            tbSecurity.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             tbSecurity.Controls.Add(Gbx4)
             tbSecurity.Controls.Add(Gbx2)
             tbSecurity.Location = New Point(4, 41)
             tbSecurity.Margin = New Padding(6, 5, 6, 5)
             tbSecurity.Name = "tbSecurity"
-            tbSecurity.Size = New Size(1299, 813)
+            tbSecurity.Size = New Size(1299, 819)
             tbSecurity.TabIndex = 2
             tbSecurity.Text = "SECURITY"
-            tbSecurity.UseVisualStyleBackColor = True
             ' 
             ' Gbx4
             ' 
             Gbx4.Controls.Add(TxtClientName)
             Gbx4.Controls.Add(TxtClientCode)
-            Gbx4.Controls.Add(ULbl11)
-            Gbx4.Controls.Add(ULbl10)
+            Gbx4.Controls.Add(ULblClientName)
+            Gbx4.Controls.Add(ULblClientCode)
             Gbx4.Font = New Font("Segoe UI", 12F)
+            Gbx4.ForeColor = Color.White
             Gbx4.Location = New Point(26, 218)
             Gbx4.Name = "Gbx4"
             Gbx4.Size = New Size(683, 187)
@@ -717,7 +835,10 @@ Namespace UI.Canvas
             TxtClientName.XOIsMandatory = False
             TxtClientName.XOIsPlaceholder = False
             TxtClientName.XOIsReplaceEmptyString = False
+            TxtClientName.XOIsSearch = False
             TxtClientName.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtClientName.XOLinkedButton = Nothing
+            TxtClientName.XOLinkedLabel = ULblClientName
             TxtClientName.XOMandatoryBgColor = Color.LightPink
             TxtClientName.XOMandatoryBgColorDefault = Color.White
             TxtClientName.XOMandatoryMessage = Nothing
@@ -729,6 +850,20 @@ Namespace UI.Canvas
             TxtClientName.XORestriction = CMCv.UI.Control.ControlCodeBase.EnumRestriction.None
             TxtClientName.XOSelectOnFocus = False
             TxtClientName.XOSqlText = ""
+            ' 
+            ' ULblClientName
+            ' 
+            ULblClientName.BackColor = Color.Moccasin
+            ULblClientName.Location = New Point(8, 120)
+            ULblClientName.Margin = New Padding(5, 6, 5, 6)
+            ULblClientName.Name = "ULblClientName"
+            ULblClientName.Size = New Size(250, 39)
+            ULblClientName.TabIndex = 1
+            ULblClientName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblClientName.XOLinkedText = Nothing
+            ULblClientName.XOText = "Client Name"
+            ULblClientName.XOTextAdjuster = False
+            ULblClientName.XOTextBorder = False
             ' 
             ' TxtClientCode
             ' 
@@ -747,7 +882,10 @@ Namespace UI.Canvas
             TxtClientCode.XOIsMandatory = False
             TxtClientCode.XOIsPlaceholder = False
             TxtClientCode.XOIsReplaceEmptyString = False
+            TxtClientCode.XOIsSearch = False
             TxtClientCode.XOLetterCase = CMCv.UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtClientCode.XOLinkedButton = Nothing
+            TxtClientCode.XOLinkedLabel = ULblClientCode
             TxtClientCode.XOMandatoryBgColor = Color.LightPink
             TxtClientCode.XOMandatoryBgColorDefault = Color.White
             TxtClientCode.XOMandatoryMessage = Nothing
@@ -760,37 +898,26 @@ Namespace UI.Canvas
             TxtClientCode.XOSelectOnFocus = False
             TxtClientCode.XOSqlText = ""
             ' 
-            ' ULbl11
+            ' ULblClientCode
             ' 
-            ULbl11.BackColor = Color.Moccasin
-            ULbl11.Location = New Point(8, 120)
-            ULbl11.Margin = New Padding(5, 6, 5, 6)
-            ULbl11.Name = "ULbl11"
-            ULbl11.Size = New Size(250, 39)
-            ULbl11.TabIndex = 1
-            ULbl11.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl11.XOText = "Client Name"
-            ULbl11.XOTextAdjuster = False
-            ULbl11.XOTextBorder = False
-            ' 
-            ' ULbl10
-            ' 
-            ULbl10.BackColor = Color.Moccasin
-            ULbl10.Location = New Point(11, 57)
-            ULbl10.Margin = New Padding(5, 6, 5, 6)
-            ULbl10.Name = "ULbl10"
-            ULbl10.Size = New Size(250, 39)
-            ULbl10.TabIndex = 0
-            ULbl10.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl10.XOText = "Client Code"
-            ULbl10.XOTextAdjuster = False
-            ULbl10.XOTextBorder = False
+            ULblClientCode.BackColor = Color.Moccasin
+            ULblClientCode.Location = New Point(11, 57)
+            ULblClientCode.Margin = New Padding(5, 6, 5, 6)
+            ULblClientCode.Name = "ULblClientCode"
+            ULblClientCode.Size = New Size(250, 39)
+            ULblClientCode.TabIndex = 0
+            ULblClientCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblClientCode.XOLinkedText = Nothing
+            ULblClientCode.XOText = "Client Code"
+            ULblClientCode.XOTextAdjuster = False
+            ULblClientCode.XOTextBorder = False
             ' 
             ' Gbx2
             ' 
-            Gbx2.Controls.Add(ULbl8)
+            Gbx2.Controls.Add(ULblPasswordMinimumLength)
             Gbx2.Controls.Add(nudMinPassword)
             Gbx2.Font = New Font("Segoe UI", 12F)
+            Gbx2.ForeColor = Color.White
             Gbx2.Location = New Point(26, 28)
             Gbx2.Margin = New Padding(6, 5, 6, 5)
             Gbx2.Name = "Gbx2"
@@ -800,18 +927,19 @@ Namespace UI.Canvas
             Gbx2.TabStop = False
             Gbx2.Text = "Password"
             ' 
-            ' ULbl8
+            ' ULblPasswordMinimumLength
             ' 
-            ULbl8.BackColor = Color.Moccasin
-            ULbl8.Location = New Point(11, 58)
-            ULbl8.Margin = New Padding(7, 10, 7, 10)
-            ULbl8.Name = "ULbl8"
-            ULbl8.Size = New Size(250, 39)
-            ULbl8.TabIndex = 2
-            ULbl8.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl8.XOText = "Minimum Length"
-            ULbl8.XOTextAdjuster = False
-            ULbl8.XOTextBorder = False
+            ULblPasswordMinimumLength.BackColor = Color.Moccasin
+            ULblPasswordMinimumLength.Location = New Point(11, 58)
+            ULblPasswordMinimumLength.Margin = New Padding(7, 10, 7, 10)
+            ULblPasswordMinimumLength.Name = "ULblPasswordMinimumLength"
+            ULblPasswordMinimumLength.Size = New Size(250, 39)
+            ULblPasswordMinimumLength.TabIndex = 2
+            ULblPasswordMinimumLength.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblPasswordMinimumLength.XOLinkedText = Nothing
+            ULblPasswordMinimumLength.XOText = "Minimum Length"
+            ULblPasswordMinimumLength.XOTextAdjuster = False
+            ULblPasswordMinimumLength.XOTextBorder = False
             ' 
             ' nudMinPassword
             ' 
@@ -881,7 +1009,6 @@ Namespace UI.Canvas
             PnlFind.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
             CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
@@ -889,12 +1016,14 @@ Namespace UI.Canvas
             tbInterface.ResumeLayout(False)
             GbxPanels.ResumeLayout(False)
             tbStorage.ResumeLayout(False)
-            Gbx3.ResumeLayout(False)
-            Gbx3.PerformLayout()
+            GbxDatabase.ResumeLayout(False)
+            GbxDatabase.PerformLayout()
+            GbxCloudStorageProvider.ResumeLayout(False)
+            GbxCloudStorageProvider.PerformLayout()
             GbxWatermark.ResumeLayout(False)
             GbxWatermark.PerformLayout()
-            Gbx1.ResumeLayout(False)
-            Gbx1.PerformLayout()
+            GbxUploadLimit.ResumeLayout(False)
+            GbxUploadLimit.PerformLayout()
             CType(nudUploadPDF, ComponentModel.ISupportInitialize).EndInit()
             CType(nudUploadPhoto, ComponentModel.ISupportInitialize).EndInit()
             tbSecurity.ResumeLayout(False)
@@ -912,7 +1041,7 @@ Namespace UI.Canvas
         Friend WithEvents tbSecurity As TabPage
         Friend WithEvents CboNewsTicker As CMCv.UI.Control.Cbo
         Friend WithEvents CboStorage As CMCv.UI.Control.Cbo
-        Friend WithEvents Gbx1 As CMCv.UI.Control.Gbx
+        Friend WithEvents GbxUploadLimit As CMCv.UI.Control.Gbx
         Friend WithEvents Lbl7 As CMCv.UI.Control.Lbl
         Friend WithEvents nudUploadPDF As NumericUpDown
         Friend WithEvents Lbl6 As CMCv.UI.Control.Lbl
@@ -923,32 +1052,36 @@ Namespace UI.Canvas
         Friend WithEvents Gbx2 As CMCv.UI.Control.Gbx
         Friend WithEvents nudMinPassword As NumericUpDown
         Friend WithEvents CboWatermark As CMCv.UI.Control.Cbo
-        Friend WithEvents ULbl3 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl2 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl1 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl7 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl6 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl5 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl4 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl8 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblVisibilityShowNewsTicker As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblVisibilityShowStorage As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblVisibilityShowProfile As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblWatermarkText As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblWatermarkShowTo As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblUploadLimitPdfSize As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblUploadLimitPhotoSize As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblPasswordMinimumLength As CMCv.UI.Control.ULbl
         Friend WithEvents BtnClose As CMCv.UI.Control.Btn
         Friend WithEvents BtnSave As CMCv.UI.Control.Btn
-        Friend WithEvents Gbx3 As CMCv.UI.Control.Gbx
-        Friend WithEvents ULbl9 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULblApiKey As CMCv.UI.Control.ULbl
+        Friend WithEvents GbxCloudStorageProvider As CMCv.UI.Control.Gbx
+        Friend WithEvents ULblCloudStorageProvider As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCloudStorageApiKey As CMCv.UI.Control.ULbl
         Friend WithEvents TxtApiKey As CMCv.UI.Control.Txt
         Friend WithEvents CboStorageProvider As CMCv.UI.Control.Cbo
         Friend WithEvents TxtApiSecret As CMCv.UI.Control.Txt
-        Friend WithEvents ULblApiSecret As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCloudStorageApiSecret As CMCv.UI.Control.ULbl
         Friend WithEvents TxtFileDb As CMCv.UI.Control.Txt
-        Friend WithEvents ULblApiServiceUrl As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCloudStorageApiServiceUrl As CMCv.UI.Control.ULbl
         Friend WithEvents TxtApiServiceUrl As CMCv.UI.Control.Txt
         Friend WithEvents Gbx4 As CMCv.UI.Control.Gbx
-        Friend WithEvents ULbl10 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblClientCode As CMCv.UI.Control.ULbl
         Friend WithEvents TxtClientName As CMCv.UI.Control.Txt
         Friend WithEvents TxtClientCode As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl11 As CMCv.UI.Control.ULbl
-        Friend WithEvents ULbl12 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblClientName As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblCloudStorageBucketName As CMCv.UI.Control.ULbl
         Friend WithEvents TxtApiBucketName As CMCv.UI.Control.Txt
+        Friend WithEvents GbxDatabase As CMCv.UI.Control.Gbx
+        Friend WithEvents ULblDatabaseMaximumSize As CMCv.UI.Control.ULbl
+        Friend WithEvents LblDbSize As CMCv.UI.Control.Lbl
+        Friend WithEvents TxtDatabaseMaxSize As CMCv.UI.Control.Txt
     End Class
 End Namespace

@@ -17,6 +17,7 @@
         ReadOnly Property C_SettingsApiSecret As String = "settings_apisecret"
         ReadOnly Property C_SettingsApiBucketName As String = "settings_apibucketname"
         ReadOnly Property C_SettingsApiServiceUrl As String = "settings_apiserviceurl"
+        ReadOnly Property C_SettingsDatabaseMaxSize As String = "settings_databasemaxsize"
         ReadOnly Property C_SettingsStorageDb As String = "settings_storagedb"
         ReadOnly Property C_SettingsClient As String = "settings_client"
         ReadOnly Property P_SettingsId As String = "@SettingsId"
@@ -34,6 +35,7 @@
         ReadOnly Property P_SettingsApiSecret As String = "@SettingsApiSecret"
         ReadOnly Property P_SettingsApiBucketName As String = "@SettingsApiBucketName"
         ReadOnly Property P_SettingsApiServiceUrl As String = "@SettingsApiServiceUrl"
+        ReadOnly Property P_SettingsDatabaseMaxSize As String = "@SettingsDatabaseMaxSize"
         ReadOnly Property P_SettingsStorageDb As String = "@SettingsStorageDb"
         ReadOnly Property P_SettingsClient As String = "@SettingsClient"
     End Class

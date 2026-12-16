@@ -1095,18 +1095,20 @@ Namespace UI.Canvas
                 End If
 
                 PnlStorage.Visible = IsPanelVisible(CInt(.Rows(0).Item(tSettings.C_SettingsShowStorage)), CBool(varDataProperties.AllParameters(tIngrid.P_UserIsRoot)))
-                PnlStorage.Height = 158
+                PnlStorage.Height = CMCv.DpiHelper.PixelScale(Me, 170)
                 If (PnlStorage.Visible) Then
-                    varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
-                    pgDataStorage.Maximum = varFreespace
-                    varDatacurrentsize = CInt(LibSQL.CMDapp.StorageSense.DataCurrentSize(varDataProperties.ConnectionDatabaseName))
-                    pgDataStorage.Value = varDatacurrentsize
-                    lblDataStorage.Text = String.Format("{0} / {1}", IIf(varDatacurrentsize < 1024, varDatacurrentsize & " MB", Math.Round((varDatacurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
-                    varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
-                    pgFileStorage.Maximum = varFreespace
-                    varFilecurrentsize = CInt(LibSQL.CMDapp.StorageSense.FileCurrentSize(varDataProperties))
-                    pgFileStorage.Value = varFilecurrentsize
-                    lblFileStorage.Text = String.Format("{0} / {1}", IIf(varFilecurrentsize < 1024, varFilecurrentsize & " MB", Math.Round((varFilecurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
+                    With varDatasetIngrid.Tables(dtSettings)
+                        varFreespace = (CInt(.Rows(0).Item(tSettings.C_SettingsDatabaseMaxSize)) * 1024 * 1024) ' Convert GB to MB for progress bar maximum
+                        pgDataStorage.Maximum = varFreespace
+                        varDatacurrentsize = CInt(LibSQL.CMDapp.StorageSense.DataCurrentSize(varDataProperties))
+                        pgDataStorage.Value = varDatacurrentsize
+                        lblDataStorage.Text = String.Format("{0} / {1}", IIf(varDatacurrentsize < 1024, varDatacurrentsize & " MB", Math.Round((varDatacurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024 / 1024), 2) & " GB")
+                    End With
+                    'varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
+                    'pgFileStorage.Maximum = varFreespace
+                    'varFilecurrentsize = CInt(LibSQL.CMDapp.StorageSense.FileCurrentSize(varDataProperties))
+                    'pgFileStorage.Value = varFilecurrentsize
+                    'lblFileStorage.Text = String.Format("{0} / {1}", IIf(varFilecurrentsize < 1024, varFilecurrentsize & " MB", Math.Round((varFilecurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
                 End If
             End With
         End Sub
