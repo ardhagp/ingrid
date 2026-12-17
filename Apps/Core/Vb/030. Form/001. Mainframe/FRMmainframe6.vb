@@ -663,19 +663,24 @@ Namespace UI.Canvas
             .ImageSize = New Size(CMCv.DpiHelper.PixelScale(form, scale), CMCv.DpiHelper.PixelScale(form, scale))
             }
 
-            img.Images.Add("for_treeview_box_256.png", My.Resources.ImageResource.for_treeview_box_256)
-            img.Images.Add("for_treeview_folder_512.png", My.Resources.ImageResource.for_treeview_folder_512)
-            img.Images.Add("for_treeview_record_blue_512.png", My.Resources.ImageResource.for_treeview_record_blue_512)
-            img.Images.Add("for_treeview_record_grayred_512.png", My.Resources.ImageResource.for_treeview_record_grayred_512)
-            img.Images.Add("for_treeview_account_settings_512.png", My.Resources.ImageResource.for_treeview_account_settings_512)
-            img.Images.Add("for_treeview_folder_paper_512.png", My.Resources.ImageResource.for_treeview_folder_paper_512)
-            img.Images.Add("for_treeview_coin_512.png", My.Resources.ImageResource.for_treeview_coin_512)
-            img.Images.Add("for_treeview_online-shop_512.png", My.Resources.ImageResource.for_treeview_online_shop_512)
-            img.Images.Add("for_treeview_delivery_truck_512.png", My.Resources.ImageResource.for_treeview_delivery_truck_512)
-            img.Images.Add("for_treeview_puzzle_512.png", My.Resources.ImageResource.for_treeview_puzzle_512)
-            img.Images.Add("for_treeview_idcard_512.png", My.Resources.ImageResource.for_treeview_idcard_512)
-            img.Images.Add("for_treeview_settings-default_512.png", My.Resources.ImageResource.for_treeview_settings_default_512)
-            img.Images.Add("for_treeview_pie_chart_512.png", My.Resources.ImageResource.for_treeview_pie_chart_512)
+            With img.Images
+                .Add(tTreeview.ImageLogistics, My.Resources.ImageResource.for_treeview_box_256)
+                .Add(tTreeview.ImageLogisticsSelected, My.Resources.ImageResource.for_treeview_box_256)
+                .Add(tTreeview.ImageFolder, My.Resources.ImageResource.for_treeview_folder_512)
+                .Add(tTreeview.ImageFolderSelected, My.Resources.ImageResource.for_treeview_folder_512)
+                .Add(tTreeview.ImageFile, My.Resources.ImageResource.for_treeview_record_blue_512)
+                .Add(tTreeview.ImageFileSelected, My.Resources.ImageResource.for_treeview_record_grayred_512)
+                .Add(tTreeview.ImageManagement, My.Resources.ImageResource.for_treeview_account_settings_512)
+                .Add(tTreeview.ImageAdministration, My.Resources.ImageResource.for_treeview_folder_paper_512)
+                .Add(tTreeview.ImageAccounting, My.Resources.ImageResource.for_treeview_coin_512)
+                .Add(tTreeview.ImageProcurement, My.Resources.ImageResource.for_treeview_online_shop_512)
+                .Add(tTreeview.ImageTransportation, My.Resources.ImageResource.for_treeview_delivery_truck_512)
+                .Add(tTreeview.ImageCustom, My.Resources.ImageResource.for_treeview_puzzle_512)
+                .Add(tTreeview.ImageMyFolder, My.Resources.ImageResource.for_treeview_idcard_512)
+                .Add(tTreeview.ImageSystemSettings, My.Resources.ImageResource.for_treeview_settings_default_512)
+                .Add(tTreeview.ImageDashboard, My.Resources.ImageResource.for_treeview_pie_chart_512)
+            End With
+
             Return img
         End Function
 
@@ -683,24 +688,24 @@ Namespace UI.Canvas
         Private Sub SetTreeViewImageList()
             With Tv_mainframe
                 .ImageList = CreateTreeViewImageList(Me, 24)
-                .Nodes("nd_folder_logistics").ImageKey = "for_treeview_box_256.png"
-                .Nodes("nd_folder_logistics").SelectedImageKey = "for_treeview_box_256.png"
-                .Nodes("nd_folder_administration").ImageKey = "for_treeview_folder_paper_512.png"
-                .Nodes("nd_folder_administration").SelectedImageKey = "for_treeview_folder_paper_512.png"
-                .Nodes("nd_folder_accounting").ImageKey = "for_treeview_coin_512.png"
-                .Nodes("nd_folder_accounting").SelectedImageKey = "for_treeview_coin_512.png"
-                .Nodes("nd_folder_management").ImageKey = "for_treeview_account_settings_512.png"
-                .Nodes("nd_folder_management").SelectedImageKey = "for_treeview_account_settings_512.png"
-                .Nodes("nd_folder_procurement").ImageKey = "for_treeview_online-shop_512.png"
-                .Nodes("nd_folder_procurement").SelectedImageKey = "for_treeview_online-shop_512.png"
-                .Nodes("nd_folder_transportation").ImageKey = "for_treeview_delivery_truck_512.png"
-                .Nodes("nd_folder_transportation").SelectedImageKey = "for_treeview_delivery_truck_512.png"
-                .Nodes("nd_folder_custom").ImageKey = "for_treeview_puzzle_512.png"
-                .Nodes("nd_folder_custom").SelectedImageKey = "for_treeview_puzzle_512.png"
-                .Nodes("nd_folder_myfolder").ImageKey = "for_treeview_idcard_512.png"
-                .Nodes("nd_folder_myfolder").SelectedImageKey = "for_treeview_idcard_512.png"
-                .Nodes("nd_folder_systemsettings").ImageKey = "for_treeview_settings-default_512.png"
-                .Nodes("nd_folder_systemsettings").SelectedImageKey = "for_treeview_settings-default_512.png"
+                .Nodes(tTreeview.NodeLogistics).ImageKey = tTreeview.ImageLogistics
+                .Nodes(tTreeview.NodeLogistics).SelectedImageKey = tTreeview.ImageLogisticsSelected
+                .Nodes(tTreeview.NodeAdministration).ImageKey = tTreeview.ImageAdministration
+                .Nodes(tTreeview.NodeAdministration).SelectedImageKey = tTreeview.ImageAdministrationSelected
+                .Nodes(tTreeview.NodeAccounting).ImageKey = tTreeview.ImageAccounting
+                .Nodes(tTreeview.NodeAccounting).SelectedImageKey = tTreeview.ImageAccountingSelected
+                .Nodes(tTreeview.NodeManagement).ImageKey = tTreeview.ImageManagement
+                .Nodes(tTreeview.NodeManagement).SelectedImageKey = tTreeview.ImageManagementSelected
+                .Nodes(tTreeview.NodeProcurement).ImageKey = tTreeview.ImageProcurement
+                .Nodes(tTreeview.NodeProcurement).SelectedImageKey = tTreeview.ImageProcurementSelected
+                .Nodes(tTreeview.NodeTransportation).ImageKey = tTreeview.ImageTransportation
+                .Nodes(tTreeview.NodeTransportation).SelectedImageKey = tTreeview.ImageTransportationSelected
+                .Nodes(tTreeview.NodeCustom).ImageKey = tTreeview.ImageCustom
+                .Nodes(tTreeview.NodeCustom).SelectedImageKey = tTreeview.ImageCustomSelected
+                .Nodes(tTreeview.NodeMyFolder).ImageKey = tTreeview.ImageMyFolder
+                .Nodes(tTreeview.NodeMyFolder).SelectedImageKey = tTreeview.ImageMyFolderSelected
+                .Nodes(tTreeview.NodeSystemSettings).ImageKey = tTreeview.ImageSystemSettings
+                .Nodes(tTreeview.NodeSystemSettings).SelectedImageKey = tTreeview.ImageSystemSettingsSelected
 
                 ApplyNodeIcons(.Nodes) ' Apply icons to child nodes recursively
 
@@ -712,15 +717,15 @@ Namespace UI.Canvas
         Private Sub ApplyNodeIcons(nodes As System.Windows.Forms.TreeNodeCollection)
             For Each node As System.Windows.Forms.TreeNode In nodes
                 Select Case node.Name
-                    Case "nd_folder_dashboard"
-                        node.ImageKey = "for_treeview_pie_chart_512.png"
-                        node.SelectedImageKey = "for_treeview_pie_chart_512.png"
-                    Case "nd_folder"
-                        node.ImageKey = "for_treeview_folder_512.png"
-                        node.SelectedImageKey = "for_treeview_folder_512.png"
-                    Case "nd_file"
-                        node.ImageKey = "for_treeview_record_blue_512.png"
-                        node.SelectedImageKey = "for_treeview_record_grayred_512.png"
+                    Case tTreeview.NodeFolderDashboard
+                        node.ImageKey = tTreeview.ImageDashboard
+                        node.SelectedImageKey = tTreeview.ImageDashboardSelected
+                    Case tTreeview.NodeFolder
+                        node.ImageKey = tTreeview.ImageFolder
+                        node.SelectedImageKey = tTreeview.ImageFolderSelected
+                    Case tTreeview.NodeFile
+                        node.ImageKey = tTreeview.ImageFile
+                        node.SelectedImageKey = tTreeview.ImageFileSelected
                 End Select
 
                 ApplyNodeIcons(node.Nodes) ' Recursively apply icons to child nodes

@@ -38,7 +38,10 @@
 
         Public varDataProperties As New LibApp.Ingrid.Global.Properties
 
-        'Dataset Tables
+        ' Components
+        Public tTreeview As New LibApp.Components.Treeview
+
+        ' Dataset Tables
         Public varDatasetIngrid As New Ingrid.UI.Dataset.ADSglobal
         Public dstTableName As New LibApp.Table.Dataset.Name
 
@@ -46,7 +49,7 @@
         Public Const dtModule As String = "SysModule"
         Public Const dtUserData As String = "UserData"
 
-        'Database Tables
+        ' Database Tables
         Public tIngrid As New LibApp.Table.Application.Ingrid
         Public tCompany As New LibApp.Table.Man.Company
         Public tDepartment As New LibApp.Table.Man.Department
