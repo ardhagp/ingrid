@@ -60,7 +60,14 @@ Namespace UI.Canvas
         Private Sub EventDataEdit() Handles Com_mms_Menu.EventDataEdit
             Call GetRowID()
             If varDataProperties.DepartmentIsNew Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 Frm_cdin_Editor = New FRMcdinEditor
                 With varDataProperties
@@ -82,8 +89,21 @@ Namespace UI.Canvas
         Private Sub EventDataDelete() Handles Com_mms_Menu.EventDataDelete
             Call GetRowID()
             If varDataProperties.DepartmentIsNew Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
                 With DgnCDIN.CurrentRow
                     Dim varMessage As New System.Text.StringBuilder()
                     varMessage.AppendLine("Do you want to delete this record?")
@@ -97,8 +117,9 @@ Namespace UI.Canvas
                         "Description : " & .Cells("department_description").Value.ToString)
 
                     varMessage.AppendLine(varLine)
+                    varDataProperties.IngridDecisionMessage = Convert.ToString(varMessage)
 
-                    If Decision(My.Application.Info.AssemblyName.ToUpper, Convert.ToString(varMessage), LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso (LibSQL.CMDcdin.View.DeleteData(varDataProperties, varDatasetIngrid)) Then
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso (LibSQL.CMDcdin.View.DeleteData(varDataProperties, varDatasetIngrid)) Then
                         Call GetData(True)
                         UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
                     Else

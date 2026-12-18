@@ -67,7 +67,14 @@
             Dim clsLog As New Ladybug.Log.Events
 
             If (TxtUsername.XOSqlText = String.Empty) OrElse (TxtPassword.XOSqlText = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Please fill in all fields.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Please fill in all fields."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 

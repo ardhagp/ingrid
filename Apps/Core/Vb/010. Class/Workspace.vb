@@ -169,6 +169,8 @@ Namespace UI
                 varDataProperties.IngridFormSubtitle = caption
                 varDataProperties.IngridFormImage = CType(icon, Image)
                 varDataProperties.IngridFormIsDialog = isModal
+                varDataProperties.IngridFormWidth = CMCv.DpiHelper.PixelScale(parent, 1329)
+                varDataProperties.IngridFormHeight = CMCv.DpiHelper.PixelScale(parent, 1134)
                 Display(formcode, parent, varDataProperties)
                 formcode.Focus()
             Else

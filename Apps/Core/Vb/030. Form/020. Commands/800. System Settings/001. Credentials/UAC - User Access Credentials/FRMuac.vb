@@ -37,8 +37,11 @@ Namespace UI.Canvas
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Add
                 .AllParameters.Remove(pCommand)
                 .AllParameters.Add(pCommand, "UAC")
+                .IngridDecisionMessage = "You are not authorized to : Add new record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Add new record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -61,8 +64,12 @@ Namespace UI.Canvas
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
                 .AllParameters.Remove(pCommand)
                 .AllParameters.Add(pCommand, "UAC")
+                .IngridDecisionMessage = "You are not authorized to : Modify existing record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                .IngridDecisionSubtitle = String.Empty
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Modify existing record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -70,8 +77,11 @@ Namespace UI.Canvas
 
                 .UserAccessIsChangePasswordForm = False
 
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+
                 If .UserAccessIsNew Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     Frm_uac_Editor = New FRMuacEditor
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
@@ -86,28 +96,38 @@ Namespace UI.Canvas
 
         <SupportedOSPlatform("windows")>
         Private Sub EventDataDelete() Handles Com_mms_Menu.EventDataDelete
-            varDataProperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
-            varDataProperties.AllParameters.Remove(pCommand)
-            varDataProperties.AllParameters.Add(pCommand, "UAC")
-            If Not (varUserAccess.User(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Delete record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            End If
+            With varDataProperties
+                .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
+                .AllParameters.Remove(pCommand)
+                .AllParameters.Add(pCommand, "UAC")
+                .IngridDecisionSubtitle = String.Empty
 
-            Call GetRowID()
+                If Not (varUserAccess.User(varDataProperties)) Then
+                    .IngridDecisionMessage = "You are not authorized to : Delete record"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
 
-            If varDataProperties.UserAccessIsNew Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-            Else
-                If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to delete this record?", LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
-                    If (CMDuac.View.DeleteData(varDataProperties, Convert.ToString(varDataProperties.UserAccessId))) Then
-                        Call GetData(True)
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-                    Else
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Delete failed"
+                Call GetRowID()
+
+                If varDataProperties.UserAccessIsNew Then
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Else
+                    .IngridDecisionMessage = "Do you want to delete this record?"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                        If (CMDuac.View.DeleteData(varDataProperties, Convert.ToString(varDataProperties.UserAccessId))) Then
+                            Call GetData(True)
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                        Else
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Delete failed"
+                        End If
                     End If
                 End If
-            End If
+            End With
         End Sub
 
         <SupportedOSPlatform("windows")>

@@ -38,16 +38,24 @@ Namespace UI.Canvas
                 .PlantDescription = TxtDescription.XOSqlText
                 .PlantAddress = TxtAddress.XOSqlText
                 .PlantPostalCode = TxtPostalCode.XOSqlText
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
             End With
 
             If (CboCompany.Items.Count = 0) AndAlso (varDataProperties.PlantCode = String.Empty) AndAlso (varDataProperties.PlantName = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Make sure you have Company selected, Plant Code and Plant Name are properly filled.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                                          "Make sure you have Company selected, Plant Code and Plant Name are properly filled."
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             ElseIf (varDataProperties.PlantIsNew) AndAlso (CMDplnt.Editor.IsDuplicate(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Plant Code is already registered.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine & "This Plant Code is already registered."
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             ElseIf Not (varDataProperties.PlantIsNew) AndAlso (CMDplnt.Editor.IsDuplicate(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "The Plant Code cannot be used because it is already assigned to another plant.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                                          "The Plant Code cannot be used because it is already assigned to another plant."
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 

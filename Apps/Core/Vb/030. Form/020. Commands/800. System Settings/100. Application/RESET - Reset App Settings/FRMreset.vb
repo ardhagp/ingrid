@@ -9,16 +9,26 @@ Namespace UI.Canvas
 
         <SupportedOSPlatform("windows")>
         Private Sub BtnRun_Click(sender As Object, e As EventArgs) Handles BtnRun.Click
-            If Txt_Confirmation.Text.Trim = "Confirm" Then
-                'reset db settings
-                If (Decision(My.Application.Info.AssemblyName.ToUpper, "Last Warning, do you want to reset application settings?", LibApp.Ingrid.Global.PopupType.ConfirmationBeforeReset, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes) AndAlso (CMDreset.Editor.PushData(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You have successfully resetting application settings", LibApp.Ingrid.Global.PopupType.Information, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    Me.Close()
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+
+                If Txt_Confirmation.Text.Trim = "Confirm" Then
+                    ' Reset db settings
+                    .IngridDecisionMessage = "Last Warning, do you want to reset application settings?"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.ConfirmationBeforeReset
+                    If (Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes) AndAlso (CMDreset.Editor.PushData(varDataProperties)) Then
+                        .IngridDecisionMessage = "You have successfully resetting application settings"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Information
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Me.Close()
+                    End If
+                Else
+                    ' Display warning
+                    .IngridDecisionMessage = "Confirmation text is different from instruction."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.WrongInstructionSet
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 End If
-            Else
-                'display warning
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Confirmation text is different from instruction.", LibApp.Ingrid.Global.PopupType.WrongInstructionSet, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-            End If
+            End With
         End Sub
 
         <SupportedOSPlatform("windows")>

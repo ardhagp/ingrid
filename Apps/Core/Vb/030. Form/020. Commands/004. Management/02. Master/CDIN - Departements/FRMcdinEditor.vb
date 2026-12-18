@@ -73,7 +73,14 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ComponentMainframeMenu_EventFileUndo() Handles ComponentMainframeMenu.EventFileUndoAll
             ' Prompt the user with a decision dialog asking if they want to undo all changes. If the user confirms, check whether the department is new or existing. If it's new, clear the input fields for department code, name, and description. If it's an existing department, reload the data to revert any changes made.
-            If Decision(My.Application.Info.AssemblyName, "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.UndoChanges, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.UndoChanges
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If (varDataProperties.DepartmentIsNew) Then
                     TxtDeptCode.Clear()
                     TxtDeptName.Clear()
@@ -183,49 +190,63 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
             ' Check for invalid input in the department code and name fields
-            If CheckInvalidInput() Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable to save your record." & Environment.NewLine & "Please verify that both the Department Code and Department Name fields have been entered correctly.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Unable to save your record." & Environment.NewLine &
+                                         "Please verify that both the Department Code and Department Name fields have been entered correctly."
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+
+                If CheckInvalidInput() Then
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
                 SetValue(.AllParameters, tCompany.P_CompanyId, CLng(CboCompany.SelectedValue))
                 SetValue(.AllParameters, tDepartment.P_DepartmentCode, IIf(TxtDeptCode.XOSqlText = String.Empty OrElse TxtDeptCode.XOSqlText = "", DBNull.Value, TxtDeptCode.XOSqlText))
                 SetValue(.AllParameters, tDepartment.P_DepartmentName, IIf(TxtDeptName.XOSqlText = String.Empty OrElse TxtDeptName.XOSqlText = "", DBNull.Value, TxtDeptName.XOSqlText))
                 SetValue(.AllParameters, tDepartment.P_DepartmentDescription, IIf(TxtDescription.XOSqlText = String.Empty OrElse TxtDescription.XOSqlText = "", DBNull.Value, TxtDescription.XOSqlText))
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+
+                ' Check if the company combo box is empty or if the department code or name fields are empty
+                If (CboCompany.Items.Count = 0) AndAlso (varDataProperties.AllParameters("@DepartmentCode").ToString = String.Empty) OrElse (varDataProperties.AllParameters("@DepartmentName").ToString = String.Empty) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                             "Ensure that the Company Code is selected and that both the Department Code and Department Name are properly filled in."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf (varDataProperties.DepartmentIsNew) AndAlso (CMDcdin.Editor.IsDuplicate(varDataProperties)) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                             "This Department Code is already registered."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf (Not (varDataProperties.DepartmentIsNew) AndAlso (CMDcdin.Editor.IsDuplicate(varDataProperties))) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                             "This Department Code cannot be used because it is already assigned to another company."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
+                ' Attempt to save the department data and raise an event if successful
+                If (CMDcdin.Editor.PushData(varDataProperties)) Then
+                    RaiseEvent EventRecordSaved()
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
+
+                ' If the "Add New" checkbox is checked, clear the form for a new entry; otherwise, close the form
+                If ChkAddNew.Checked Then
+                    CboCompany.SelectedIndex = 0
+                    TxtDeptCode.Clear()
+                    TxtDeptName.Clear()
+                    TxtDescription.Clear()
+                    CboCompany.Focus()
+                Else
+                    Me.Close()
+                End If
             End With
 
-            ' Check if the company combo box is empty or if the department code or name fields are empty
-            If (CboCompany.Items.Count = 0) AndAlso (varDataProperties.AllParameters("@DepartmentCode").ToString = String.Empty) OrElse (varDataProperties.AllParameters("@DepartmentName").ToString = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Ensure that the Company Code is selected and that both the Department Code and Department Name are properly filled in.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            ElseIf (varDataProperties.DepartmentIsNew) AndAlso (CMDcdin.Editor.IsDuplicate(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Department Code is already registered.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            ElseIf (Not (varDataProperties.DepartmentIsNew) AndAlso (CMDcdin.Editor.IsDuplicate(varDataProperties))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Department Code cannot be used because it is already assigned to another company.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
-            ' Attempt to save the department data and raise an event if successful
-            If (CMDcdin.Editor.PushData(varDataProperties)) Then
-                RaiseEvent EventRecordSaved()
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
-
-            ' If the "Add New" checkbox is checked, clear the form for a new entry; otherwise, close the form
-            If ChkAddNew.Checked Then
-                CboCompany.SelectedIndex = 0
-                TxtDeptCode.Clear()
-                TxtDeptName.Clear()
-                TxtDescription.Clear()
-                CboCompany.Focus()
-            Else
-                Me.Close()
-            End If
         End Sub
 
         ''' <summary>

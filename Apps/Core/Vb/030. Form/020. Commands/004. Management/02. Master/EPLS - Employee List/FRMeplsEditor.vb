@@ -105,58 +105,68 @@
         ''' <param name="e"></param>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowsePhoto_Click(sender As Object, e As EventArgs) Handles BtnBrowsePhoto.Click
-            ' Check if photo upload is disabled in the application settings. If it is, display an alert message and exit the subroutine.
-            If varDatasetIngrid.Tables(dtSettings).Rows(0).Item(tSettings.C_SettingsStorageProvider).ToString = "Disabled" Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Photo upload is disabled. Please contact your system administrator.", LibApp.Ingrid.Global.PopupType.Alert, "Cloud storage is disabled", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
 
-            ' Open a file dialog for the user to select a photo file.
-            OfdPhoto.Title = "INGRID - Select Photo"
-            OfdPhoto.FileName = ""
-            OfdPhoto.Filter = "Photo File|*.Jpg;*.Jpeg"
-
-            ' If the user selects a file and clicks "OK," validate the file format and size. If the file is valid, process it and update the employee's photo properties. If the user cancels the dialog or selects an invalid file, handle accordingly.
-            If OfdPhoto.ShowDialog = DialogResult.OK Then
-                Dim result = LibAPI.Api.Magika.Validate(OfdPhoto.FileName, {"jpg", "jpeg"})
-
-                ' If the selected file is not a valid JPG or JPEG format, display an alert message and exit the subroutine.
-                If Not result.IsValid Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, result.Reason & Environment.NewLine & "Please select a JPG or JPEG file.", LibApp.Ingrid.Global.PopupType.Alert, "Invalid Photo Format", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                ' Check if photo upload is disabled in the application settings. If it is, display an alert message and exit the subroutine.
+                If varDatasetIngrid.Tables(dtSettings).Rows(0).Item(tSettings.C_SettingsStorageProvider).ToString = "Disabled" Then
+                    .IngridDecisionMessage = "Photo upload is disabled. Please contact your system administrator."
+                    .IngridDecisionSubtitle = "Cloud storage is disabled"
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
-                ' Update the employee's photo properties with the selected file's name and extension.
-                SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentFileNameOriginal, IO.Path.GetFileName(OfdPhoto.FileName))
-                Dim ext As String = IO.Path.GetExtension(OfdPhoto.FileName).ToLower()
+                ' Open a file dialog for the user to select a photo file.
+                OfdPhoto.Title = "INGRID - Select Photo"
+                OfdPhoto.FileName = ""
+                OfdPhoto.Filter = "Photo File|*.Jpg;*.Jpeg"
 
-                ' If the selected file is a valid JPG or JPEG format and its size is within the allowed limit, process the image, update the picture box with the new photo, and set the appropriate flags for the employee's photo status. If the file size exceeds the allowed limit, display an alert message.
-                If (CMCv.OperatingSystem.File.Upload.IsAllowedSize(OfdPhoto.FileName, varMaxUploadSizePhoto, True)) Then
-                    varDataProperties.EmployeePhoto = CMCv.ImageEditor.Proccessor.Compress.OutputAsImage(OfdPhoto.FileName)
-                    pctbxPhoto.Image = varDataProperties.EmployeePhoto
+                ' If the user selects a file and clicks "OK," validate the file format and size. If the file is valid, process it and update the employee's photo properties. If the user cancels the dialog or selects an invalid file, handle accordingly.
+                If OfdPhoto.ShowDialog = DialogResult.OK Then
+                    Dim result = LibAPI.Api.Magika.Validate(OfdPhoto.FileName, {"jpg", "jpeg"})
 
-                    ' If the employee already has a photo, set the flags to indicate that the photo should be changed; otherwise, set the flags to indicate that a new photo is being added. Enable the "Remove Photo" button and update the attachment extension parameter with the selected file's extension.
-                    If varDataProperties.EmployeeIsHavePhoto Then
-                        varDataProperties.EmployeeIsForceChangePhoto = True
-                        varDataProperties.EmployeeIsNewPhoto = False
-                    Else
-                        varDataProperties.EmployeeIsForceChangePhoto = False
-                        varDataProperties.EmployeeIsNewPhoto = True
+                    ' If the selected file is not a valid JPG or JPEG format, display an alert message and exit the subroutine.
+                    If Not result.IsValid Then
+                        .IngridDecisionMessage = result.Reason & Environment.NewLine &
+                                                 "Please select a JPG or JPEG file."
+                        .IngridDecisionSubtitle = "Invalid Photo Format"
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
                     End If
 
-                    BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
-                    BtnRemovePhoto.Enabled = True
-                    SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentExtension, ext)
-                End If
-            Else
-                ' If the user cancels the file selection dialog and the employee does not have an existing photo, reset the photo properties to indicate that there is no photo.
-                If varDataProperties.EmployeeIsHavePhoto Then
-                    Return
-                End If
+                    ' Update the employee's photo properties with the selected file's name and extension.
+                    SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentFileNameOriginal, IO.Path.GetFileName(OfdPhoto.FileName))
+                    Dim ext As String = IO.Path.GetExtension(OfdPhoto.FileName).ToLower()
 
-                varDataProperties.EmployeeIsForceChangePhoto = False
-                varDataProperties.EmployeeIsNewPhoto = False
-            End If
+                    ' If the selected file is a valid JPG or JPEG format and its size is within the allowed limit, process the image, update the picture box with the new photo, and set the appropriate flags for the employee's photo status. If the file size exceeds the allowed limit, display an alert message.
+                    If (CMCv.OperatingSystem.File.Upload.IsAllowedSize(OfdPhoto.FileName, varMaxUploadSizePhoto, True)) Then
+                        .EmployeePhoto = CMCv.ImageEditor.Proccessor.Compress.OutputAsImage(OfdPhoto.FileName)
+                        pctbxPhoto.Image = .EmployeePhoto
+
+                        ' If the employee already has a photo, set the flags to indicate that the photo should be changed; otherwise, set the flags to indicate that a new photo is being added. Enable the "Remove Photo" button and update the attachment extension parameter with the selected file's extension.
+                        If .EmployeeIsHavePhoto Then
+                            .EmployeeIsForceChangePhoto = True
+                            .EmployeeIsNewPhoto = False
+                        Else
+                            .EmployeeIsForceChangePhoto = False
+                            .EmployeeIsNewPhoto = True
+                        End If
+
+                        BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
+                        BtnRemovePhoto.Enabled = True
+                        SetValue(.AllParameters, tAttachment.P_AttachmentExtension, ext)
+                    End If
+                Else
+                    ' If the user cancels the file selection dialog and the employee does not have an existing photo, reset the photo properties to indicate that there is no photo.
+                    If varDataProperties.EmployeeIsHavePhoto Then
+                        Return
+                    End If
+
+                    varDataProperties.EmployeeIsForceChangePhoto = False
+                    varDataProperties.EmployeeIsNewPhoto = False
+                End If
+            End With
         End Sub
 
         ''' <summary>
@@ -206,7 +216,14 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ComponentMainframeMenu_EventFileUndo() Handles ComponentMainframeMenu.EventFileUndoAll
-            If Decision(My.Application.Info.AssemblyName, "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.UndoChanges, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.UndoChanges
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 ' If the employee is new, clear the input fields for personal ID, full name, gender, birth date, birth place, address, company, department, position, employment type, employee number, nickname, active status, username, and company email. If the employee is existing, reload the data to revert any changes made.
                 If (varDataProperties.EmployeeIsNew) Then
                     TxtPersonalID.Clear()
@@ -293,7 +310,13 @@
                     TxtEmployeeNickname.Text = String.Concat(TxtFullName.Text.Trim.Split(" "c).Select(Function(w) w(0))).ToUpper()
                 End If
             Catch ex As Exception
-                Decision(My.Application.Info.AssemblyName.ToUpper, "An error occurred while generating the nickname: " & ex.Message, LibApp.Ingrid.Global.PopupType.Alert, "Please do a correction to your input.", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "An error occurred while generating the nickname: " & ex.Message
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                    .IngridDecisionSubtitle = "Please do a correction to your input."
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
 
@@ -542,13 +565,19 @@
             varInvalidScore += CheckDuplicateEmployeeNumber()
             varInvalidScore += CheckEmployeeNoPhoto()
 
-            ' If any invalid inputs are found (i.e., the invalid score is greater than 0), display an error message indicating that certain fields have not been entered correctly and prompt the user to ensure that all required items are checked. The message includes a title and a list of the specific issues found. After displaying the message, the method returns without proceeding to save the data.
-            If varInvalidScore > 0 Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varCannotSaveMessageTitle & Environment.NewLine & "Please ensure that the following item(s) have been checked:" & Environment.NewLine & varCannotSaveMessage, LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = varCannotSaveMessageTitle & Environment.NewLine & "Please ensure that the following item(s) have been checked:" & Environment.NewLine &
+                                         varCannotSaveMessage
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+
+                ' If any invalid inputs are found (i.e., the invalid score is greater than 0), display an error message indicating that certain fields have not been entered correctly and prompt the user to ensure that all required items are checked. The message includes a title and a list of the specific issues found. After displaying the message, the method returns without proceeding to save the data.
+                If varInvalidScore > 0 Then
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
                 SetValue(.AllParameters, tEmployee.P_EmployeePersonalIdNumber, IIf(TxtPersonalID.XOSqlText = String.Empty OrElse TxtPersonalID.XOSqlText = "", DBNull.Value, TxtPersonalID.XOSqlText))
                 SetValue(.AllParameters, tEmployee.P_EmployeeFullName, IIf(TxtFullName.XOSqlText = String.Empty OrElse TxtFullName.XOSqlText = "", DBNull.Value, TxtFullName.XOSqlText))
                 SetValue(.AllParameters, tEmployee.P_EmployeeBirthPlace, IIf(TxtBirthPlace.XOSqlText = String.Empty OrElse TxtBirthPlace.XOSqlText = "", DBNull.Value, TxtBirthPlace.XOSqlText))

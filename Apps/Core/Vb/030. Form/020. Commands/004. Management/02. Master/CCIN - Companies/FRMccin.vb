@@ -124,20 +124,22 @@
         Private Sub EventDataAddNew() Handles Com_mms_Menu.EventDataAddNew
             With varDataProperties
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Add
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "You are not authorized to : Add new record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Add new record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
-                .CompanyIsNew = True
                 Frm_ccin_Editor = New FRMccinEditor
-                With varDataProperties
-                    .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
-                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-                    .IngridFormTitle = "Add New Record"
-                    .IngridFormSubtitle = "Add new company data"
-                    .IngridFormIsDialog = True
-                End With
+                .CompanyIsNew = True
+                .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
+                .IngridFormTitle = "Add New Record"
+                .IngridFormSubtitle = "Add new company data"
+                .IngridFormIsDialog = True
+
                 Display(Frm_ccin_Editor,, varDataProperties)
             End With
         End Sub
@@ -147,28 +149,38 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataEdit() Handles Com_mms_Menu.EventDataEdit
-            varDataProperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
+                .IngridDecisionMessage = "You are not authorized to : Modify existing record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+            End With
+
             If Not (varUserAccess.User(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Modify existing record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 
             ' Get the selected record's ID
             Call GetRowID()
 
-            If varDataProperties.CompanyIsNew Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-            Else
-                Frm_ccin_Editor = New FRMccinEditor
-                With varDataProperties
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+
+                If varDataProperties.CompanyIsNew Then
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Else
+                    Frm_ccin_Editor = New FRMccinEditor
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
-                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your company data"
                     .IngridFormIsDialog = True
-                End With
-                Display(Frm_ccin_Editor,, varDataProperties)
-            End If
+                    Display(Frm_ccin_Editor,, varDataProperties)
+                End If
+            End With
 
             UI.Canvas.FRMmainframe6.Ts_status.Text = String.Empty
         End Sub
@@ -178,17 +190,26 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataDelete() Handles Com_mms_Menu.EventDataDelete
-            varDataProperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
-            If Not (varUserAccess.User(varDataProperties)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Delete record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
+                .IngridDecisionMessage = "You are not authorized to : Delete record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                .IngridDecisionSubtitle = String.Empty
 
-            ' Get the selected record's ID
-            Call GetRowID()
+                If Not (varUserAccess.User(varDataProperties)) Then
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
+                ' Get the selected record's ID
+                Call GetRowID()
+            End With
 
             If varDataProperties.CompanyIsNew Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                varDataProperties.IngridDecisionMessage = "No record selected"
+                varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 With DgnCCIN.CurrentRow
                     Dim varMessage As New System.Text.StringBuilder()
@@ -205,7 +226,16 @@
 
                     varMessage.AppendLine(varLine)
 
-                    If Decision(My.Application.Info.AssemblyName.ToUpper, Convert.ToString(varMessage), LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso LibSQL.CMDccin.View.DeleteData(varDataProperties, varDatasetIngrid) Then
+                    With varDataProperties
+                        .IngridDecisionMessage = Convert.ToString(varMessage)
+                        .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 0)
+                        .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 0)
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+
+
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso LibSQL.CMDccin.View.DeleteData(varDataProperties, varDatasetIngrid) Then
                         Call GetData(True)
                         UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
                     Else

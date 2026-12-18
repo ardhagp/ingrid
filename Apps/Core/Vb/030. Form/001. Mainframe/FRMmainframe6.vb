@@ -142,7 +142,13 @@ Namespace UI.Canvas
                         SetValue(varDataProperties.AllParameters, tIngrid.P_ClientCode, .Item("CLIENT").ToString)
                     End With
                 Else
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Database properties not found.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "Database properties not found."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -165,7 +171,15 @@ Namespace UI.Canvas
                     CMDsyss.View.GetSettingsProperties(varDataProperties, varDataProperties.AllParameters, varDatasetIngrid)
                 Else
                     Ts_connection.Text = "Disconnected"
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot connect to server." & Environment.NewLine & "Please check your settings in APP -> Connection." & Environment.NewLine & "Restart Ingrid after you made any changes!", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "Cannot connect to server." & Environment.NewLine &
+                                                 "Please check your settings in APP -> Connection." & Environment.NewLine &
+                                                 "Restart Ingrid after you made any changes!"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
                 SetValue(varDataProperties.AllParameters, tIngrid.P_ClientId, IIf(CInt(varDataProperties.AllParameters(tIngrid.P_ClientId)) = 0, DBNull.Value, varDataProperties.AllParameters(tIngrid.P_ClientId)))
@@ -879,7 +893,15 @@ Namespace UI.Canvas
                 ElseIf CBool(.Rows(0).Item("module_ismaintenance")) Then
                     St_mainframe.Items(0).Text = "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator."
                     Bridge.Writelog.Sendlog("""message"" : """ & varDataProperties.EmployeeFirstName & " trying to open Under Maintenance Module " & commandcode.ToUpper.Trim & """,", "Warning")
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator.", LibApp.Ingrid.Global.PopupType.ModuleUnderMaintenance, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.ModuleUnderMaintenance
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     System.Media.SystemSounds.Beep.Play()
                     Return
                 ElseIf Not (varUserAccess.User(varDataProperties, St_mainframe)) Then ''' Check User Access
@@ -909,6 +931,8 @@ Namespace UI.Canvas
                 varDataProperties.IngridFormTitle = "Sign In"
                 varDataProperties.IngridFormSubtitle = "Please enter your credentials to access the application"
                 varDataProperties.IngridFormIsDialog = True
+                varDataProperties.IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 400)
+                varDataProperties.IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 350)
                 Display(Frm_login,, varDataProperties)
             End If
 
@@ -928,7 +952,14 @@ Namespace UI.Canvas
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LogoutClicked()
-            If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to end your session now?", LibApp.Ingrid.Global.PopupType.Logout, "Please confirm your action", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to end your session now?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Logout
+                .IngridDecisionSubtitle = "Please confirm your action"
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 Bridge.Writelog.Sendlog("""message"" : " & varDataProperties.EmployeeFirstName & " is logout."",", "Information")
                 ' Call SystemLogout to update the UI and clear data for logout
                 Call SystemLogout()

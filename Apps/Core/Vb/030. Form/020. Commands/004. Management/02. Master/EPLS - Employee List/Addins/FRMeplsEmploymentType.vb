@@ -33,8 +33,15 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub SelectData()
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If DgnAddinEmploymentType.RowCount = 0 Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 With DgnAddinEmploymentType.CurrentRow
                     SetValue(varDataProperties.AllParameters, tEmploymentType.P_EmploymentTypeId, CLng(.Cells(tEmploymentType.C_EmploymentTypeId).Value))

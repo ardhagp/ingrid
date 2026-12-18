@@ -92,43 +92,53 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+
                 SetValue(.AllParameters, tCompany.P_CompanyId, CLng(CboCompany.SelectedValue))
                 SetValue(.AllParameters, tDepartment.P_DepartmentId, CLng(CboDepartement.SelectedValue))
                 SetValue(.AllParameters, tPosition.P_PositionCode, TxtPositionCode.XOSqlText)
                 SetValue(.AllParameters, tPosition.P_PositionName, TxtPositionName.XOSqlText)
                 SetValue(.AllParameters, tPosition.P_PositionDescription, IIf(TxtPositionDescription.XOSqlText = String.Empty OrElse TxtPositionDescription.XOSqlText = "", DBNull.Value, TxtPositionDescription.XOSqlText))
+
+                ' Validate input fields
+                If (CboDepartement.Items.Count = 0) OrElse (varDataProperties.AllParameters(tPosition.P_PositionCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tPosition.P_PositionName).ToString = String.Empty) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                             "Make sure you have Department selected, Postition Code and Position Description are properly filled."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf ((varDataProperties.EmployeePositionIsNew) AndAlso (CMDpost.Editor.IsDuplicate(varDataProperties))) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                             "This Posititon Code already used."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf (Not (varDataProperties.EmployeePositionIsNew) AndAlso (CMDpost.Editor.IsDuplicate(varDataProperties))) Then
+                    .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                        "This Posititon Code already used."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
+                ' Push data to database
+                If (CMDpost.Editor.PushData(varDataProperties)) Then
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                    RaiseEvent EventRecordSaved()
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
+
+                ' If the "Add New" checkbox is checked, clear the input fields for a new entry; otherwise, close the form.
+                If (ChkAddNew.Checked) Then
+                    TxtPositionCode.Clear()
+                    TxtPositionName.Clear()
+                    TxtPositionDescription.Clear()
+                    TxtPositionCode.Focus()
+                Else
+                    Me.Close()
+                End If
             End With
-
-            ' Validate input fields
-            If (CboDepartement.Items.Count = 0) OrElse (varDataProperties.AllParameters(tPosition.P_PositionCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tPosition.P_PositionName).ToString = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Make sure you have Department selected, Postition Code and Position Description are properly filled.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            ElseIf ((varDataProperties.EmployeePositionIsNew) AndAlso (CMDpost.Editor.IsDuplicate(varDataProperties))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Posititon Code already used.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            ElseIf (Not (varDataProperties.EmployeePositionIsNew) AndAlso (CMDpost.Editor.IsDuplicate(varDataProperties))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Posititon Code already used.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
-            ' Push data to database
-            If (CMDpost.Editor.PushData(varDataProperties)) Then
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-                RaiseEvent EventRecordSaved()
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
-
-            ' If the "Add New" checkbox is checked, clear the input fields for a new entry; otherwise, close the form.
-            If (ChkAddNew.Checked) Then
-                TxtPositionCode.Clear()
-                TxtPositionName.Clear()
-                TxtPositionDescription.Clear()
-                TxtPositionCode.Focus()
-            Else
-                Me.Close()
-            End If
         End Sub
 
 
@@ -180,17 +190,24 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ComponentMainframeMenu_EventFileUndoAll() Handles ComponentMainframeMenu.EventFileUndoAll
-            If Decision(My.Application.Info.AssemblyName, "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.UndoChanges, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
-                If (varDataProperties.EmployeePositionIsNew) Then
-                    CboCompany.SelectedIndex = -1
-                    CboDepartement.SelectedIndex = -1
-                    TxtPositionCode.Clear()
-                    TxtPositionName.Clear()
-                    TxtPositionDescription.Clear()
-                Else
-                    Call LoadData()
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.UndoChanges
+                .IngridDecisionSubtitle = String.Empty
+
+                If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+                    If (varDataProperties.EmployeePositionIsNew) Then
+                        CboCompany.SelectedIndex = -1
+                        CboDepartement.SelectedIndex = -1
+                        TxtPositionCode.Clear()
+                        TxtPositionName.Clear()
+                        TxtPositionDescription.Clear()
+                    Else
+                        Call LoadData()
+                    End If
                 End If
-            End If
+            End With
         End Sub
     End Class
 End Namespace

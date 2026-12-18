@@ -161,7 +161,12 @@
         Property IngridFormImage As System.Drawing.Image
         Property IngridWindowName As String
         Property IngridFormTitle As String
+        Property IngridFormWidth As Integer
+        Property IngridFormHeight As Integer
         Property IngridFormSubtitle As String
+        Property IngridDecisionTitle As LibApp.Ingrid.Global.PopupType
+        Property IngridDecisionSubtitle As String
+        Property IngridDecisionMessage As String
         Property IngridFormIsDialog As Boolean = False
     End Class
 End Namespace
