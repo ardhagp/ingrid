@@ -208,6 +208,8 @@ Namespace UI.Canvas
 
                         varDataProperties.IngridDecisionMessage = Convert.ToString(varMessage)
                         varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                        varDataProperties.IngridFormWidth = 1137
+                        varDataProperties.IngridFormHeight = 664
                         If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso (LibSQL.CMDpost.View.DeleteData(varDataProperties, varDatasetIngrid)) Then
                             Call GetData(True)
                             UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"

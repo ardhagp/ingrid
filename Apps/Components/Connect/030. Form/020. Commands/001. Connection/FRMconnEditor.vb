@@ -110,12 +110,18 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
-            If CheckInvalidInput() Then
-                Decision("INGRID - CONNECTION SETTINGS", "Unable to save your record." & Environment.NewLine & "Make sure the Connection Name, Address, Port, Username, Password, and Database Name are filled in correctly.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Unable to save your record." & Environment.NewLine &
+                                         "Make sure the Connection Name, Address, Port, Username, Password, and Database Name are filled in correctly."
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
+
+                If CheckInvalidInput() Then
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
                 .ConnectionName = TxtConnectionName.Text.Trim
                 .ConnectionDatabaseEngine = CboDBEngine.Text
                 .ConnectionServerAddress = TxtAddress.Text.Trim
@@ -225,7 +231,14 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ComponentMainframeMenu_EventFileUndoAll() Handles ComponentMainframeMenu.EventFileUndoAll
-            If Decision("INGRID - CONNECTION SETTINGS", "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.UndoChanges, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.UndoChanges
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If (varDataProperties.ConnectionIsNew) Then
                     TxtConnectionName.Clear()
                     TxtAddress.Clear()
@@ -355,9 +368,16 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnTest_Click(sender As Object, e As EventArgs) Handles Btn_Test.Click
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Unable to test your connection." & Environment.NewLine & "Make sure the Connection Name, Address, Port, Username, Password, and Database Name are filled in correctly."
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If CheckInvalidInput() Then
                 ' Run if invalid input is detected
-                Decision("Test Failed", "Unable to test your connection." & Environment.NewLine & "Make sure the Connection Name, Address, Port, Username, Password, and Database Name are filled in correctly.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 

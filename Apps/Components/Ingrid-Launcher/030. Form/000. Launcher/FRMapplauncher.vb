@@ -95,13 +95,23 @@
         ''' </summary>
         ''' <returns></returns>
         Private Async Function LaunchApp() As Task
-            If CboApplication.Text = varItemLocalDB Then
-                If Decision("Confirmation", $"Do you want to download and replace current configuration file with new configuration file format?", LibApp.Ingrid.Global.PopupType.Confirmation, "Update your existing configuration file format", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
-                    Await DownloadCatalogAsync()
+            Dim varDataProperties As New LibApp.Ingrid.Global.Properties
+
+            With varDataProperties
+                If CboApplication.Text = varItemLocalDB Then
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = $"Do you want to download and replace current configuration file with new configuration file format?"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Confirmation
+                    .IngridDecisionSubtitle = "Update your existing configuration file format"
+
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+                        Await DownloadCatalogAsync()
+                    End If
+                Else
+                    Call OpenApp(CboApplication.SelectedIndex)
                 End If
-            Else
-                Call OpenApp(CboApplication.SelectedIndex)
-            End If
+            End With
+            varDataProperties = Nothing
         End Function
 
         ''' <summary>
@@ -216,17 +226,26 @@
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) & "\ardhagp\Ingrid .NET\Resources",
                     "catalog.db"
                 )
+                    Dim varDataProperties As New LibApp.Ingrid.Global.Properties
+
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = $"Failed to download catalog.db. The file does not exist at the specified URL: {url}"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
 
                     ' Send HEAD request first to check if file exists
                     Dim headResponse = Await client.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead) '(headRequest)
 
                     If Not headResponse.IsSuccessStatusCode Then
-                        Decision("Error", $"Failed to download catalog.db. The file does not exist at the specified URL: {url}", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                         Return
                     End If
 
                     Dim data As Byte() = Await client.GetByteArrayAsync(url)
                     IO.File.WriteAllBytes(savePath, data)
+                    varDataProperties = Nothing
                 Catch ex As Exception
                     With proLog
                         .AppVersion = $"{My.Application.Info.Version.Major}.{My.Application.Info.Version.Minor}.{My.Application.Info.Version.Build}.{My.Application.Info.Version.Revision}"

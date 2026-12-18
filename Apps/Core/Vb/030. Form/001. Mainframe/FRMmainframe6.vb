@@ -931,7 +931,7 @@ Namespace UI.Canvas
                 varDataProperties.IngridFormTitle = "Sign In"
                 varDataProperties.IngridFormSubtitle = "Please enter your credentials to access the application"
                 varDataProperties.IngridFormIsDialog = True
-                varDataProperties.IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 400)
+                varDataProperties.IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 420)
                 varDataProperties.IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 350)
                 Display(Frm_login,, varDataProperties)
             End If

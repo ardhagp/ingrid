@@ -391,7 +391,7 @@ Namespace UI
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon, buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As DialogResult
             With dataproperties
-                FRMmsg = New CMCv.UI.Canvas.FRMdialogBox(.IngridWindowName, .IngridDecisionMessage, .IngridDecisionTitle, .IngridDecisionSubtitle, messageicon, buttontype)
+                FRMmsg = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
             End With
 
             Dim result As System.Windows.Forms.DialogResult = FRMmsg.ShowDialog()

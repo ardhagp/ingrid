@@ -28,11 +28,10 @@ Module [Global]
     ''' <param name="messageicon"></param>
     ''' <param name="buttontype"></param>
     ''' <returns></returns>
-    Public Function Decision(windowtitle As String, message As String, title As LibApp.Ingrid.Global.PopupType,
-                             subtitle As String, messageicon As CMCv.UI.Canvas.FRMdialogbox.MessageIcon,
-                             buttontype As CMCv.UI.Canvas.FRMdialogbox.MessageTypes) As _
+    Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon,
+                             buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As _
                              System.Windows.Forms.DialogResult
-        MSG = New CMCv.UI.Canvas.FRMdialogbox(windowtitle, message, title, subtitle, messageicon, buttontype)
+        MSG = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
         Dim result As System.Windows.Forms.DialogResult = MSG.ShowDialog()
         MSG.Dispose()
         Return result

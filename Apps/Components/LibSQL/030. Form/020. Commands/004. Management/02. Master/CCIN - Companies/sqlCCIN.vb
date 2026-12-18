@@ -56,31 +56,40 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function CheckGranularity(dataproperties As LibApp.Ingrid.Global.Properties, datasetname As System.Data.DataSet) As Boolean
-            Dim varHasChild As Boolean = True
             Try
-                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                    varQuery = $"select now() as `timestamp`, " &
-                               $"(select count(*) from " &
-                               $"v_ccin_granularity_cdin " &
-                               $"where " &
-                               $"department_company = {tCompany.P_CompanyId} limit 0,1) as `relation1`, " &
-                               $"(select count(*) " &
-                               $"from v_ccin_granularity_plnt " &
-                               $"where plant_company = {tCompany.P_CompanyId} limit 0,1) as `relation2`;"
-                    datasetname = varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varQuery, datasetname, consTableName, dataproperties.AllParameters)
-                End If
+                Dim varHasChild As Boolean = True
+                With dataproperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionSubtitle = String.Empty
 
-                If datasetname.Tables(consTableName).Rows.Count > 0 Then
-                    If Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1")) > 0 Then
-                        Decision(My.Application.Info.AssemblyName.ToUpper, $"The company has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1"))} related record(s) in [CDIN] Department module.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                        varHasChild = True
-                    ElseIf Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation2")) > 0 Then
-                        Decision(My.Application.Info.AssemblyName.ToUpper, $"The company has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation2"))} related record(s) in [PLNT] Plant module.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                        varHasChild = True
-                    Else
-                        varHasChild = False
+                    If .ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                        varQuery = $"select now() as `timestamp`, " &
+                                   $"(select count(*) from " &
+                                   $"v_ccin_granularity_cdin " &
+                                   $"where " &
+                                   $"department_company = {tCompany.P_CompanyId} limit 0,1) as `relation1`, " &
+                                   $"(select count(*) " &
+                                   $"from v_ccin_granularity_plnt " &
+                                   $"where plant_company = {tCompany.P_CompanyId} limit 0,1) as `relation2`;"
+                        datasetname = varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varQuery, datasetname, consTableName, .AllParameters)
                     End If
-                End If
+
+                    If datasetname.Tables(consTableName).Rows.Count > 0 Then
+                        If Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1")) > 0 Then
+                            .IngridDecisionMessage = $"The company has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1"))} related record(s) in [CDIN] Department module."
+                            .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                            Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                            varHasChild = True
+                        ElseIf Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation2")) > 0 Then
+                            .IngridDecisionMessage = $"The company has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation2"))} related record(s) in [PLNT] Plant module."
+                            .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                            Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                            varHasChild = True
+                        Else
+                            varHasChild = False
+                        End If
+                    End If
+                End With
                 Return varHasChild
             Catch ex As Exception
                 Return True

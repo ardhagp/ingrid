@@ -27,7 +27,7 @@ Namespace UI.Canvas
         ''' <param name="ButtonType">Type of buttons to be used.</param>
         ''' <remarks></remarks>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Sub New(windowtitle As String, message As String, title As LibApp.Ingrid.Global.PopupType, subtitle As String, messageicon As MessageIcon, buttontype As MessageTypes)
+        Public Sub New(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As MessageIcon, buttontype As MessageTypes)
 
             ' This call is required by the designer.
             InitializeComponent()
@@ -35,6 +35,9 @@ Namespace UI.Canvas
             ' --- Message icon (choose image + backcolor once) ---
             Dim logoImg = CType(Nothing, System.Drawing.Image)
             Dim logoColor = System.Drawing.Color.Transparent
+
+            Me.Width = If(dataproperties.IngridFormWidth > 0, dataproperties.IngridFormWidth, Me.Width)
+            Me.Height = If(dataproperties.IngridFormHeight > 0, dataproperties.IngridFormHeight, Me.Height)
 
             Select Case messageicon
                 Case MessageIcon.Alert
@@ -55,11 +58,11 @@ Namespace UI.Canvas
             Me.SLFLogo.BackColor = logoColor
 
             ' --- Title and subtitle (compute once, avoid repeated trims and checks) ---
-            Dim trimmedSubtitle = If(subtitle, String.Empty).Trim()
+            Dim trimmedSubtitle = If(dataproperties.IngridDecisionSubtitle, String.Empty).Trim()
             Dim headerText As String = String.Empty
             Dim defaultSubtitle As String = String.Empty
 
-            Select Case title
+            Select Case dataproperties.IngridDecisionTitle
                 Case LibApp.Ingrid.Global.PopupType.Alert
                     headerText = "Alert"
                     defaultSubtitle = "Please verify the parameters provided."
@@ -125,8 +128,8 @@ Namespace UI.Canvas
                     ' Keep default designer visibility if unknown
             End Select
 
-            TxtMessage.Text = message
-            Me.Text = windowtitle
+            TxtMessage.Text = dataproperties.IngridDecisionMessage
+            Me.Text = dataproperties.IngridWindowName
         End Sub
 #End Region
 
