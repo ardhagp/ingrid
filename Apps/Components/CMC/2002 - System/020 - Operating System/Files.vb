@@ -63,7 +63,7 @@
             End While
 
             If varOriginalPhotoLength > varMaximumPhotoLength Then
-                Dim varDataProperties As LibApp.Ingrid.Global.Properties = New LibApp.Ingrid.Global.Properties With {
+                Dim varDataProperties As New LibApp.Ingrid.Global.Properties With {
                     .IngridDecisionMessage = "Your file size is : " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varPhotoLength, size(varOrder)) & ", above the size that we can tolerate." & vbCrLf & "Please pick your file size under " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varMaximumPhotoLengthDisplay, size(varMaximumOrder)) & " and then try again.",
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.LimitExceeded,
                     .IngridDecisionSubtitle = "",

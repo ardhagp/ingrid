@@ -10,12 +10,10 @@ Namespace UI.Canvas
         ''' <remarks></remarks>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New()
-
             ' This call is required by the designer.
             InitializeComponent()
 
             ' Add any initialization after the InitializeComponent() call.
-
         End Sub
 
         ''' <summary>
@@ -28,7 +26,6 @@ Namespace UI.Canvas
         ''' <remarks></remarks>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As MessageIcon, buttontype As MessageTypes)
-
             ' This call is required by the designer.
             InitializeComponent()
 
@@ -36,17 +33,20 @@ Namespace UI.Canvas
             Dim logoImg = CType(Nothing, System.Drawing.Image)
             Dim logoColor = System.Drawing.Color.Transparent
 
+            ' Form size
             Me.Width = If(dataproperties.IngridFormWidth > 0, dataproperties.IngridFormWidth, Me.Width)
             Me.Height = If(dataproperties.IngridFormHeight > 0, dataproperties.IngridFormHeight, Me.Height)
+
+            ' Button size
             BtnYes.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnYes.Height)
             BtnNo.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnNo.Height)
             BtnOk.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOk.Height)
             BtnCancel.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnCancel.Height)
             BtnOkOnly.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOkOnly.Height)
 
-            Dim varPanelHeightScale = DpiHelper.PixelScale(Me, 64)
-            PnlBottomButtonOkOnly.Height = varPanelHeightScale
-            PnlBottomButtonYesNo.Height = varPanelHeightScale
+            ' Panel size
+            PnlBottomButtonOkOnly.Height = DpiHelper.PixelScale(Me, 64)
+            PnlBottomButtonYesNo.Height = DpiHelper.PixelScale(Me, 64)
 
             Select Case messageicon
                 Case MessageIcon.Alert

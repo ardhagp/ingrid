@@ -31,6 +31,9 @@ Module [Global]
     Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon,
                              buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As _
                              System.Windows.Forms.DialogResult
+        With dataproperties
+            .IngridButtonHeight = If(.IngridButtonHeight > 0, .IngridButtonHeight, 52)
+        End With
         MSG = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
         Dim result As System.Windows.Forms.DialogResult = MSG.ShowDialog()
         MSG.Dispose()

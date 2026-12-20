@@ -391,6 +391,7 @@ Namespace UI
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon, buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As DialogResult
             With dataproperties
+                .IngridButtonHeight = If(.IngridButtonHeight > 0, .IngridButtonHeight, 52)
                 FRMmsg = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
             End With
 
