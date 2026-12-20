@@ -4,6 +4,17 @@
         Public Event EventRecordSaved()
         Private WithEvents ComponentMainframeMenu As New CMCv.UI.View.MenuStrip
 
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            InitializeComponent()
+
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Function CheckInvalidInput() As Boolean

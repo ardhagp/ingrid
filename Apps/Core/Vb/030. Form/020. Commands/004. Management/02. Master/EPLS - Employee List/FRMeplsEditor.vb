@@ -6,8 +6,8 @@
         Public Event EventRecordSaved()
         Private WithEvents ComponentMainframeMenu As New CMCv.UI.View.MenuStrip
 
-        Private WithEvents Frm_epls_AddinPosition As New UI.Canvas.FRMeplsPosition
-        Private WithEvents Frm_epls_AddinEmploymentType As New UI.Canvas.FRMeplsEmploymentType
+        Private WithEvents Frm_epls_AddinPosition As UI.Canvas.FRMeplsPosition
+        Private WithEvents Frm_epls_AddinEmploymentType As UI.Canvas.FRMeplsEmploymentType
 
         Private varThisModuleId As Long = 0
         Private Const varThisModuleCode As String = "EPLS"
@@ -19,6 +19,21 @@
         ' ----------------------------------------------------------
         ' Form Events Handlers
         ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+
+            ' This call is required by the designer.
+            InitializeComponent()
+
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
         ''' <summary>
         ''' This subroutine is an event handler for the form's Activated event. It sets the active module identifier to the current module code and ID, ensuring that the application recognizes the current context as the Employee List module. This is important for managing user permissions and interactions within the application. The method is marked with the SupportedOSPlatform attribute, indicating that it is intended to run on Windows platforms.
         ''' </summary>
@@ -187,15 +202,15 @@
         ''' <param name="e"></param>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowsePosition_Click(sender As Object, e As EventArgs) Handles BtnBrowsePosition.Click
-            Frm_epls_AddinPosition = New UI.Canvas.FRMeplsPosition
             With varDataProperties
                 .IngridFormImage = ImageDb.Main.ImageLibrary.SEARCH_ICON
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Find Position"
                 .IngridFormSubtitle = "Browse for position data"
                 .IngridFormIsDialog = True
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
             End With
-
+            Frm_epls_AddinPosition = New UI.Canvas.FRMeplsPosition
             ' Display the FRMeplsPosition form as a dialog, passing the varDataProperties object to it. This allows the user to browse and select a position for the employee being edited or created.
             Display(Frm_epls_AddinPosition,, varDataProperties)
         End Sub
@@ -328,14 +343,15 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowseEmploymentType_Click(sender As Object, e As EventArgs) Handles BtnBrowseEmploymentType.Click
             ' Create a new instance of the FRMeplsEmploymentType form.
-            Frm_epls_AddinEmploymentType = New UI.Canvas.FRMeplsEmploymentType
             With varDataProperties
                 .IngridFormImage = ImageDb.Main.ImageLibrary.SEARCH_ICON
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Find Employment Type"
                 .IngridFormSubtitle = "Browse for Employment Type data"
                 .IngridFormIsDialog = True
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
             End With
+            Frm_epls_AddinEmploymentType = New UI.Canvas.FRMeplsEmploymentType(varDataProperties)
             Display(Frm_epls_AddinEmploymentType,, varDataProperties)
         End Sub
 

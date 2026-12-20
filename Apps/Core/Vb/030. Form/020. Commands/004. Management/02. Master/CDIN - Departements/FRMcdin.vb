@@ -41,15 +41,18 @@ Namespace UI.Canvas
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataAddNew() Handles Com_mms_Menu.EventDataAddNew
-            varDataProperties.DepartmentIsNew = True
-            Frm_cdin_Editor = New FRMcdinEditor
             With varDataProperties
+                .DepartmentIsNew = True
                 .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new departement data"
                 .IngridFormIsDialog = True
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 580)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
             End With
+            Frm_cdin_Editor = New FRMcdinEditor(varDataProperties)
             Display(Frm_cdin_Editor,, varDataProperties)
         End Sub
 
@@ -59,26 +62,27 @@ Namespace UI.Canvas
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataEdit() Handles Com_mms_Menu.EventDataEdit
             Call GetRowID()
-            If varDataProperties.DepartmentIsNew Then
-                With varDataProperties
+            With varDataProperties
+                If .DepartmentIsNew Then
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridDecisionMessage = "No record selected"
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                     .IngridDecisionSubtitle = String.Empty
-                End With
-
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-            Else
-                Frm_cdin_Editor = New FRMcdinEditor
-                With varDataProperties
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Else
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your departement data"
                     .IngridFormIsDialog = True
-                End With
-                Display(Frm_cdin_Editor,, varDataProperties)
-            End If
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 580)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                    Frm_cdin_Editor = New FRMcdinEditor(varDataProperties)
+                    Display(Frm_cdin_Editor,, varDataProperties)
+                End If
+            End With
+
             UI.Canvas.FRMmainframe6.Ts_status.Text = String.Empty
         End Sub
 

@@ -6,7 +6,7 @@
         ' ----------------------------------------------------------
         '  Variables
         ' ----------------------------------------------------------
-        Private WithEvents Frm_ccin_Editor As New FRMccinEditor
+        Private WithEvents Frm_ccin_Editor As FRMccinEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
 
 
@@ -127,19 +127,22 @@
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridDecisionMessage = "You are not authorized to : Add new record"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                .IngridButtonHeight = DpiHelper.PixelScale(Me, 52)
 
                 If Not (varUserAccess.User(varDataProperties)) Then
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
-                Frm_ccin_Editor = New FRMccinEditor
                 .CompanyIsNew = True
                 .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new company data"
                 .IngridFormIsDialog = True
-
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 780)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                Frm_ccin_Editor = New FRMccinEditor(varDataProperties)
                 Display(Frm_ccin_Editor,, varDataProperties)
             End With
         End Sub
@@ -154,9 +157,8 @@
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
                 .IngridDecisionMessage = "You are not authorized to : Modify existing record"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
-            End With
 
-            If Not (varUserAccess.User(varDataProperties)) Then
+                If Not (varUserAccess.User(varDataProperties)) Then
                 Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
@@ -164,7 +166,6 @@
             ' Get the selected record's ID
             Call GetRowID()
 
-            With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
 
                 If varDataProperties.CompanyIsNew Then
@@ -173,11 +174,14 @@
                     .IngridDecisionSubtitle = String.Empty
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
-                    Frm_ccin_Editor = New FRMccinEditor
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your company data"
                     .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 780)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                    Frm_ccin_Editor = New FRMccinEditor(varDataProperties)
                     Display(Frm_ccin_Editor,, varDataProperties)
                 End If
             End With

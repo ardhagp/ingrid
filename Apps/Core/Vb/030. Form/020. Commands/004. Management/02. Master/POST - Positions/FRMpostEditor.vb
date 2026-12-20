@@ -12,6 +12,18 @@
         ' ----------------------------------------------------------
         ' Form Events Handlers
         ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            ' This call is required by the designer.
+            InitializeComponent()
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If Not IsNothing(dataproperties) Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
         ''' <summary>
         ''' Handles the Activated event of the FRMpostEditor form. This event is triggered when the form becomes active, and it sets the active module identifier to the current module's code and ID for user parameters management.
         ''' </summary>

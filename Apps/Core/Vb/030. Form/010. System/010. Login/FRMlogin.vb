@@ -22,10 +22,12 @@ Namespace UI.Canvas
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
             InitializeComponent()
-            If dataproperties IsNot Nothing Then
-                BtnLogin.Height = dataproperties.IngridButtonHeight
-                BtnCancel.Height = dataproperties.IngridButtonHeight
-            End If
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnLogin.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnLogin.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
         End Sub
 
         ''' <summary>

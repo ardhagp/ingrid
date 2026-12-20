@@ -6,7 +6,7 @@
         ' ----------------------------------------------------------
         '  Variables
         ' ----------------------------------------------------------
-        Private WithEvents Frm_epls_Editor As New FRMeplsEditor
+        Private WithEvents Frm_epls_Editor As FRMeplsEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
 
         ' This Module Identifier
@@ -130,11 +130,12 @@
                 End If
 
                 .EmployeeIsNew = True
-                Frm_epls_Editor = New FRMeplsEditor
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new employee data"
                 .IngridFormIsDialog = True
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                Frm_epls_Editor = New FRMeplsEditor(varDataProperties)
                 Display(Frm_epls_Editor,, varDataProperties)
             End With
         End Sub

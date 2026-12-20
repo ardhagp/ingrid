@@ -14,6 +14,18 @@
         ' Forms Events Handlers
         ' ----------------------------------------------------------
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            InitializeComponent()
+
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnOk.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnOk.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMeplsPosition_Load(sender As Object, e As EventArgs) Handles MyBase.Load
             CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_FIND, XOLogo,, 512, 512, True, "Module")
 

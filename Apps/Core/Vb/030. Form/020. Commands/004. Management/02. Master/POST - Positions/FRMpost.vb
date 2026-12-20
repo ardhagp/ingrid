@@ -5,7 +5,7 @@ Namespace UI.Canvas
         ' ----------------------------------------------------------
         '  Variables
         ' ----------------------------------------------------------
-        Private WithEvents Frm_post_Editor As New FRMpostEditor
+        Private WithEvents Frm_post_Editor As FRMpostEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
 
 
@@ -120,12 +120,13 @@ Namespace UI.Canvas
                 End If
 
                 .EmployeePositionIsNew = True
-                Frm_post_Editor = New FRMpostEditor
                 .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new job position data"
                 .IngridFormIsDialog = True
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                Frm_post_Editor = New FRMpostEditor(varDataProperties)
                 Display(Frm_post_Editor,, varDataProperties)
             End With
         End Sub
@@ -155,12 +156,13 @@ Namespace UI.Canvas
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
-                    Frm_post_Editor = New FRMpostEditor
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your position data"
                     .IngridFormIsDialog = True
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                    Frm_post_Editor = New FRMpostEditor
                     Display(Frm_post_Editor,, varDataProperties)
                 End If
                 UI.Canvas.FRMmainframe6.Ts_status.Text = String.Empty

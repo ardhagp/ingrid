@@ -6,6 +6,21 @@
         Private varThisModuleId As Long = 0
         Private Const varThisModuleCode As String = "POST"
 
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+
+            ' This call is required by the designer.
+            InitializeComponent()
+
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnOk.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnOk.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
         ''' <summary>
         ''' 
         ''' </summary>

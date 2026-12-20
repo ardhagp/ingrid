@@ -14,6 +14,20 @@
         ' ----------------------------------------------------------
         ' Form Events Handlers
         ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            ' This call is required by the designer.
+            InitializeComponent()
+
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
         ''' <summary>
         ''' This subroutine is an event handler for the form's Activated event. It sets the active module identifier to the current module code and ID, ensuring that the application recognizes the current context as the Department module. This is important for managing user permissions and interactions within the application. The method is marked with the SupportedOSPlatform attribute, indicating that it is intended to run on Windows platforms.
         ''' </summary>
