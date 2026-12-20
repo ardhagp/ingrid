@@ -1,4 +1,6 @@
-﻿Namespace UI.Canvas
+﻿Imports CMCv.UI.Control
+
+Namespace UI.Canvas
     ''' <summary>
     ''' FRMlogin is a Windows Forms class that handles user login functionality. It provides a user interface for entering a username and password, validates the input, checks credentials against a database, and manages login attempts and cooldowns. The class raises events for successful or failed logins and logs relevant information for auditing purposes.
     ''' </summary>
@@ -17,6 +19,15 @@
         ' ----------------------------------------------------------
         ' Form Events Handlers
         ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            InitializeComponent()
+            If dataproperties IsNot Nothing Then
+                BtnLogin.Height = dataproperties.IngridButtonHeight
+                BtnCancel.Height = dataproperties.IngridButtonHeight
+            End If
+        End Sub
+
         ''' <summary>
         ''' This event handler is triggered when the FRMlogin form is loaded. It initializes the login form by loading the logo image from a specified URL, resetting the wrong login attempt counter and cooldown timer, clearing the username and password fields, and setting focus to the username input field. This prepares the form for user interaction and ensures that the login process starts with a clean state.
         ''' </summary>

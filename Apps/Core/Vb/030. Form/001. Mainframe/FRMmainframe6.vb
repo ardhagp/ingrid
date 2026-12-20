@@ -925,14 +925,17 @@ Namespace UI.Canvas
         Private Function LoginClicked() As Boolean
             ' Check if user data is available. If no user data is found, it indicates that the user is not logged in, and the login form is displayed to prompt the user for credentials. The login form is configured with appropriate properties such as form image, window name, title, subtitle, and dialog behavior. The Display function is called to show the login form to the user.
             If varDatasetIngrid.Tables(dtUserData).Rows.Count = 0 Then
-                Frm_login = New UI.Canvas.FRMlogin
-                varDataProperties.IngridFormImage = ImageDb.Main.ImageLibrary.LOGIN_ICON
-                varDataProperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-                varDataProperties.IngridFormTitle = "Sign In"
-                varDataProperties.IngridFormSubtitle = "Please enter your credentials to access the application"
-                varDataProperties.IngridFormIsDialog = True
-                varDataProperties.IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 420)
-                varDataProperties.IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 350)
+                With varDataProperties
+                    .IngridFormImage = ImageDb.Main.ImageLibrary.LOGIN_ICON
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridFormTitle = "Sign In"
+                    .IngridFormSubtitle = "Please enter your credentials to access the application"
+                    .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 420)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 350)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                End With
+                Frm_login = New UI.Canvas.FRMlogin(varDataProperties)
                 Display(Frm_login,, varDataProperties)
             End If
 
@@ -957,6 +960,9 @@ Namespace UI.Canvas
                 .IngridDecisionMessage = "Do you want to end your session now?"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Logout
                 .IngridDecisionSubtitle = "Please confirm your action"
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
             End With
 
             If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then

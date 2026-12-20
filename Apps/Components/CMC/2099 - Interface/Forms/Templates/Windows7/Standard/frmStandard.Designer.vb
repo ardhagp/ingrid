@@ -22,8 +22,8 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMstandard))
-            Dim MySettings3 As My.MySettings = New My.MySettings()
-            Dim MySettings4 As My.MySettings = New My.MySettings()
+            Dim MySettings1 As My.MySettings = New My.MySettings()
+            Dim MySettings2 As My.MySettings = New My.MySettings()
             pnl_ = New UI.Control.Pnl(components)
             BtnHelp = New UI.Control.Btn(components)
             XOLogo = New UI.Control.Pbx(components)
@@ -99,11 +99,11 @@
             ' SLFLogo
             ' 
             SLFLogo.BackColor = Drawing.Color.Black
-            MySettings3.CameraDeviceId = 0
-            MySettings3.MRUFiles = CType(resources.GetObject("MySettings3.MRUFiles"), Specialized.StringCollection)
-            MySettings3.SettingsKey = ""
-            MySettings3.SLFBackground = Drawing.Color.Black
-            SLFLogo.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings3, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
+            MySettings1.CameraDeviceId = 0
+            MySettings1.MRUFiles = CType(resources.GetObject("MySettings1.MRUFiles"), Specialized.StringCollection)
+            MySettings1.SettingsKey = ""
+            MySettings1.SLFBackground = Drawing.Color.Black
+            SLFLogo.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings1, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
             SLFLogo.ErrorImage = CType(resources.GetObject("SLFLogo.ErrorImage"), Drawing.Image)
             SLFLogo.Image = CType(resources.GetObject("SLFLogo.Image"), Drawing.Image)
             SLFLogo.InitialImage = CType(resources.GetObject("SLFLogo.InitialImage"), Drawing.Image)
@@ -121,11 +121,11 @@
             ' XOLogoBackground
             ' 
             XOLogoBackground.BackColor = Drawing.Color.Black
-            MySettings4.CameraDeviceId = 0
-            MySettings4.MRUFiles = CType(resources.GetObject("MySettings4.MRUFiles"), Specialized.StringCollection)
-            MySettings4.SettingsKey = ""
-            MySettings4.SLFBackground = Drawing.Color.Black
-            XOLogoBackground.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings4, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
+            MySettings2.CameraDeviceId = 0
+            MySettings2.MRUFiles = CType(resources.GetObject("MySettings2.MRUFiles"), Specialized.StringCollection)
+            MySettings2.SettingsKey = ""
+            MySettings2.SLFBackground = Drawing.Color.Black
+            XOLogoBackground.DataBindings.Add(New System.Windows.Forms.Binding("BackColor", MySettings2, "SLFBackground", True, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged))
             XOLogoBackground.ErrorImage = CType(resources.GetObject("XOLogoBackground.ErrorImage"), Drawing.Image)
             XOLogoBackground.InitialImage = CType(resources.GetObject("XOLogoBackground.InitialImage"), Drawing.Image)
             XOLogoBackground.Location = New System.Drawing.Point(3, 6)
@@ -155,7 +155,7 @@
             ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Anchor = System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
+            XOSubtitle.Anchor = System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left Or System.Windows.Forms.AnchorStyles.Right
             XOSubtitle.BackColor = Drawing.Color.Transparent
             XOSubtitle.Font = New System.Drawing.Font("Segoe UI", 9F)
             XOSubtitle.ForeColor = Drawing.Color.White

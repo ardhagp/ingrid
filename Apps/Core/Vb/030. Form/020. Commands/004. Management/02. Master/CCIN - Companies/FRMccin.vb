@@ -228,12 +228,11 @@
 
                     With varDataProperties
                         .IngridDecisionMessage = Convert.ToString(varMessage)
-                        .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 0)
-                        .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 0)
+                        .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                        .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                         .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
                         .IngridDecisionSubtitle = String.Empty
                     End With
-
 
                     If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso LibSQL.CMDccin.View.DeleteData(varDataProperties, varDatasetIngrid) Then
                         Call GetData(True)

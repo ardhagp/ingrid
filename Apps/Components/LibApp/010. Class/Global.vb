@@ -163,6 +163,8 @@
         Property IngridFormTitle As String
         Property IngridFormWidth As Integer
         Property IngridFormHeight As Integer
+        Property IngridButtonWidth As Integer
+        Property IngridButtonHeight As Integer
         Property IngridFormSubtitle As String
         Property IngridDecisionTitle As LibApp.Ingrid.Global.PopupType
         Property IngridDecisionSubtitle As String

@@ -4,11 +4,11 @@ Namespace UI.Canvas
     Public Class FRMdialogBox
         Inherits UI.Canvas.FRMstandardFooter
 
-#Region "Initialize"
         ''' <summary>
         ''' Custom Message Box
         ''' </summary>
         ''' <remarks></remarks>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New()
 
             ' This call is required by the designer.
@@ -38,6 +38,15 @@ Namespace UI.Canvas
 
             Me.Width = If(dataproperties.IngridFormWidth > 0, dataproperties.IngridFormWidth, Me.Width)
             Me.Height = If(dataproperties.IngridFormHeight > 0, dataproperties.IngridFormHeight, Me.Height)
+            BtnYes.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnYes.Height)
+            BtnNo.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnNo.Height)
+            BtnOk.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOk.Height)
+            BtnCancel.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnCancel.Height)
+            BtnOkOnly.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOkOnly.Height)
+
+            Dim varPanelHeightScale = DpiHelper.PixelScale(Me, 64)
+            PnlBottomButtonOkOnly.Height = varPanelHeightScale
+            PnlBottomButtonYesNo.Height = varPanelHeightScale
 
             Select Case messageicon
                 Case MessageIcon.Alert
@@ -131,7 +140,6 @@ Namespace UI.Canvas
             TxtMessage.Text = dataproperties.IngridDecisionMessage
             Me.Text = dataproperties.IngridWindowName
         End Sub
-#End Region
 
         Public Enum MessageTypes
             YesNo = 1
