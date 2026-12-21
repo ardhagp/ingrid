@@ -24,12 +24,12 @@
             BtnSave = New CMCv.UI.Control.Btn(components)
             BtnCancel = New CMCv.UI.Control.Btn(components)
             TxtDeptCode = New CMCv.UI.Control.Txt(components)
-            CboCompany = New CMCv.UI.Control.Cbo(components)
-            TxtDeptName = New CMCv.UI.Control.Txt(components)
-            TxtDescription = New CMCv.UI.Control.Txt(components)
-            ULblCompany = New CMCv.UI.Control.ULbl()
             ULblDepartmentCode = New CMCv.UI.Control.ULbl()
+            CboCompany = New CMCv.UI.Control.Cbo(components)
+            ULblCompany = New CMCv.UI.Control.ULbl()
+            TxtDeptName = New CMCv.UI.Control.Txt(components)
             ULblDepartmentName = New CMCv.UI.Control.ULbl()
+            TxtDescription = New CMCv.UI.Control.Txt(components)
             ULblDescription = New CMCv.UI.Control.ULbl()
             ChkAddNew = New CMCv.UI.Control.Chk(components)
             TbxDepartment = New CMCv.UI.Control.Tbx(components)
@@ -58,12 +58,11 @@
             ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Location = New Point(117, 60)
+            XOSubtitle.Location = New Point(117, 62)
             XOSubtitle.Size = New Size(693, 25)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.Location = New Point(88, 12)
             XOFormTitle.Size = New Size(722, 48)
             ' 
             ' pnl_
@@ -158,6 +157,20 @@
             TxtDeptCode.XOSelectOnFocus = True
             TxtDeptCode.XOSqlText = ""
             ' 
+            ' ULblDepartmentCode
+            ' 
+            ULblDepartmentCode.BackColor = Color.MistyRose
+            ULblDepartmentCode.Location = New Point(16, 108)
+            ULblDepartmentCode.Margin = New Padding(9, 6, 9, 6)
+            ULblDepartmentCode.Name = "ULblDepartmentCode"
+            ULblDepartmentCode.Size = New Size(272, 39)
+            ULblDepartmentCode.TabIndex = 1005
+            ULblDepartmentCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartmentCode.XOLinkedText = Nothing
+            ULblDepartmentCode.XOText = "Dept. Code"
+            ULblDepartmentCode.XOTextAdjuster = False
+            ULblDepartmentCode.XOTextBorder = False
+            ' 
             ' CboCompany
             ' 
             CboCompany.DropDownStyle = ComboBoxStyle.DropDownList
@@ -171,6 +184,20 @@
             CboCompany.Size = New Size(425, 40)
             CboCompany.TabIndex = 0
             CboCompany.XOLinkedLabel = ULblCompany
+            ' 
+            ' ULblCompany
+            ' 
+            ULblCompany.BackColor = Color.AliceBlue
+            ULblCompany.Location = New Point(16, 38)
+            ULblCompany.Margin = New Padding(9, 6, 9, 6)
+            ULblCompany.Name = "ULblCompany"
+            ULblCompany.Size = New Size(272, 39)
+            ULblCompany.TabIndex = 1004
+            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
+            ULblCompany.XOLinkedText = Nothing
+            ULblCompany.XOText = "Company"
+            ULblCompany.XOTextAdjuster = False
+            ULblCompany.XOTextBorder = False
             ' 
             ' TxtDeptName
             ' 
@@ -204,6 +231,20 @@
             TxtDeptName.XORestriction = CMCv.UI.Control.ControlCodeBase.EnumRestriction.TextNumberAndSpace
             TxtDeptName.XOSelectOnFocus = False
             TxtDeptName.XOSqlText = ""
+            ' 
+            ' ULblDepartmentName
+            ' 
+            ULblDepartmentName.BackColor = Color.MistyRose
+            ULblDepartmentName.Location = New Point(16, 178)
+            ULblDepartmentName.Margin = New Padding(9, 6, 9, 6)
+            ULblDepartmentName.Name = "ULblDepartmentName"
+            ULblDepartmentName.Size = New Size(272, 39)
+            ULblDepartmentName.TabIndex = 1006
+            ULblDepartmentName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartmentName.XOLinkedText = Nothing
+            ULblDepartmentName.XOText = "Dept. Name"
+            ULblDepartmentName.XOTextAdjuster = False
+            ULblDepartmentName.XOTextBorder = False
             ' 
             ' TxtDescription
             ' 
@@ -239,57 +280,15 @@
             TxtDescription.XOSelectOnFocus = False
             TxtDescription.XOSqlText = ""
             ' 
-            ' ULblCompany
-            ' 
-            ULblCompany.BackColor = Color.MistyRose
-            ULblCompany.Location = New Point(16, 38)
-            ULblCompany.Margin = New Padding(9, 6, 9, 6)
-            ULblCompany.Name = "ULblCompany"
-            ULblCompany.Size = New Size(272, 39)
-            ULblCompany.TabIndex = 1004
-            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULblCompany.XOLinkedText = Nothing
-            ULblCompany.XOText = "Company"
-            ULblCompany.XOTextAdjuster = False
-            ULblCompany.XOTextBorder = False
-            ' 
-            ' ULblDepartmentCode
-            ' 
-            ULblDepartmentCode.BackColor = Color.MistyRose
-            ULblDepartmentCode.Location = New Point(16, 108)
-            ULblDepartmentCode.Margin = New Padding(9, 6, 9, 6)
-            ULblDepartmentCode.Name = "ULblDepartmentCode"
-            ULblDepartmentCode.Size = New Size(272, 39)
-            ULblDepartmentCode.TabIndex = 1005
-            ULblDepartmentCode.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULblDepartmentCode.XOLinkedText = Nothing
-            ULblDepartmentCode.XOText = "Dept. Code"
-            ULblDepartmentCode.XOTextAdjuster = False
-            ULblDepartmentCode.XOTextBorder = False
-            ' 
-            ' ULblDepartmentName
-            ' 
-            ULblDepartmentName.BackColor = Color.MistyRose
-            ULblDepartmentName.Location = New Point(16, 178)
-            ULblDepartmentName.Margin = New Padding(9, 6, 9, 6)
-            ULblDepartmentName.Name = "ULblDepartmentName"
-            ULblDepartmentName.Size = New Size(272, 39)
-            ULblDepartmentName.TabIndex = 1006
-            ULblDepartmentName.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
-            ULblDepartmentName.XOLinkedText = Nothing
-            ULblDepartmentName.XOText = "Dept. Name"
-            ULblDepartmentName.XOTextAdjuster = False
-            ULblDepartmentName.XOTextBorder = False
-            ' 
             ' ULblDescription
             ' 
-            ULblDescription.BackColor = Color.Moccasin
+            ULblDescription.BackColor = Color.AliceBlue
             ULblDescription.Location = New Point(16, 247)
             ULblDescription.Margin = New Padding(9, 6, 9, 6)
             ULblDescription.Name = "ULblDescription"
             ULblDescription.Size = New Size(272, 254)
             ULblDescription.TabIndex = 1007
-            ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblDescription.XOLinkedText = Nothing
             ULblDescription.XOText = "Description"
             ULblDescription.XOTextAdjuster = False

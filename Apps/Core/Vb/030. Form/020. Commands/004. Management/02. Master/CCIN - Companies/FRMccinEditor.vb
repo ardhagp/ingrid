@@ -133,20 +133,20 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
-            If CheckInvalidInput() Then
-                With varDataProperties
+            With varDataProperties
+                If CheckInvalidInput() Then
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridDecisionMessage = "Unable to save your record." & Environment.NewLine &
-                                             "Please verify that the Company Code, Company Name, Search Term1 and Search Term2 fields have been entered correctly."
+                                                 "Please verify that the Company Code, Company Name, Search Term1 and Search Term2 fields have been entered correctly."
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                     .IngridDecisionSubtitle = String.Empty
-                End With
 
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
 
-            With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
                 .IngridDecisionSubtitle = String.Empty
@@ -155,46 +155,46 @@
                 SetValue(.AllParameters, tCompany.P_CompanySearchTerm1, IIf(TxtSearchTerm1.XOSqlText = String.Empty OrElse TxtSearchTerm1.XOSqlText = "", DBNull.Value, TxtSearchTerm1.XOSqlText))
                 SetValue(.AllParameters, tCompany.P_CompanySearchTerm2, IIf(TxtSearchTerm2.XOSqlText = String.Empty OrElse TxtSearchTerm2.XOSqlText = "", DBNull.Value, TxtSearchTerm2.XOSqlText))
                 SetValue(.AllParameters, tCompany.P_CompanyDescription, IIf(TxtDescription.XOSqlText = String.Empty OrElse TxtDescription.XOSqlText = "", DBNull.Value, TxtDescription.XOSqlText))
-            End With
 
-            If (varDataProperties.AllParameters(tCompany.P_CompanyCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tCompany.P_CompanyName).ToString = String.Empty) Then
-                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                If (varDataProperties.AllParameters(tCompany.P_CompanyCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tCompany.P_CompanyName).ToString = String.Empty) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
                                                           "Ensure that the Company Code and Company Name fields are properly filled in."
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            ElseIf ((varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
-                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                ElseIf ((varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
                                                           "This Company Code is already registered."
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            ElseIf (Not (varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
-                varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine & "The Company Code cannot be used because it is already assigned to another company."
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            End If
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                ElseIf (Not (varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine & "The Company Code cannot be used because it is already assigned to another company."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                End If
 
-            If CMDccin.Editor.PushData(varDataProperties) Then
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-                RaiseEvent EventRecordSaved()
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
+                If CMDccin.Editor.PushData(varDataProperties) Then
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                    RaiseEvent EventRecordSaved()
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
 
-            If ChkAddNew.Checked Then
-                TxtCode.Clear()
-                TxtName.Clear()
-                TxtSearchTerm1.Clear()
-                TxtSearchTerm2.Clear()
-                TxtDescription.Clear()
-                TxtCode.Focus()
-            Else
-                Call ClearParameters()
-                Me.Close()
-            End If
+                If ChkAddNew.Checked Then
+                    TxtCode.Clear()
+                    TxtName.Clear()
+                    TxtSearchTerm1.Clear()
+                    TxtSearchTerm2.Clear()
+                    TxtDescription.Clear()
+                    TxtCode.Focus()
+                Else
+                    Call ClearParameters()
+                    Me.Close()
+                End If
+            End With
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>

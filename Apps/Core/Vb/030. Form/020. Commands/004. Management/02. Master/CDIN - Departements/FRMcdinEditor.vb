@@ -210,6 +210,8 @@
                                          "Please verify that both the Department Code and Department Name fields have been entered correctly."
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                 If CheckInvalidInput() Then
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
@@ -260,7 +262,6 @@
                     Me.Close()
                 End If
             End With
-
         End Sub
 
         ''' <summary>

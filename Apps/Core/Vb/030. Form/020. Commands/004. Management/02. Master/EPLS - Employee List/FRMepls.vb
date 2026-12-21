@@ -134,6 +134,8 @@
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new employee data"
                 .IngridFormIsDialog = True
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 800)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
                 .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                 Frm_epls_Editor = New FRMeplsEditor(varDataProperties)
                 Display(Frm_epls_Editor,, varDataProperties)
@@ -169,6 +171,9 @@
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your employee data"
                     .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 800)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                     Display(Frm_epls_Editor,, varDataProperties)
                 End If
 

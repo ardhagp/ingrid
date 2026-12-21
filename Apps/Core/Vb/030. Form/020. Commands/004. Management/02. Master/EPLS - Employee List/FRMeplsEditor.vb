@@ -21,7 +21,6 @@
         ' ----------------------------------------------------------
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
-
             ' This call is required by the designer.
             InitializeComponent()
 
@@ -95,6 +94,15 @@
                     SetValue(.AllParameters, tEmployee.P_EmployeeToken, CMCv.Security.Encryption.MD5())
                     SetValue(.AllParameters, tPosition.P_PositionId, DBNull.Value)
                     SetValue(.AllParameters, tEmploymentType.P_EmploymentTypeId, DBNull.Value)
+
+                    BtnRemovePhoto.Location = BtnBrowsePhoto.Location
+                    BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
+                    BtnBrowsePhoto.Enabled = True
+                    BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Disabled
+                    BtnRemovePhoto.Enabled = False
+                    BtnBrowsePhoto.Visible = True
+                    BtnRemovePhoto.Visible = False
+
                 End With
             Else
                 ChkAddNew.Visible = False
@@ -163,9 +171,13 @@
                         If .EmployeeIsHavePhoto Then
                             .EmployeeIsForceChangePhoto = True
                             .EmployeeIsNewPhoto = False
+                            BtnRemovePhoto.Visible = True
+                            BtnBrowsePhoto.Visible = False
                         Else
                             .EmployeeIsForceChangePhoto = False
                             .EmployeeIsNewPhoto = True
+                            BtnRemovePhoto.Visible = False
+                            BtnBrowsePhoto.Visible = True
                         End If
 
                         BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
@@ -398,11 +410,21 @@
                     SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentId, CLng(.Item(tAttachment.C_AttachmentId)))
                     SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentToken, .Item(tAttachment.C_AttachmentToken).ToString)
                     CMCv.ImageEditor.File.GetImage.GetImageFromUrlAsync(.Item(tAttachment.C_AttachmentUrl).ToString, pctbxPhoto)
+                    BtnRemovePhoto.Location = BtnBrowsePhoto.Location
+                    BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Disabled
+                    BtnBrowsePhoto.Enabled = False
                     BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
                     BtnRemovePhoto.Enabled = True
+                    BtnBrowsePhoto.Visible = False
+                    BtnRemovePhoto.Visible = True
                 Else
+                    BtnRemovePhoto.Location = BtnBrowsePhoto.Location
+                    BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
+                    BtnBrowsePhoto.Enabled = True
                     BtnRemovePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Disabled
                     BtnRemovePhoto.Enabled = False
+                    BtnBrowsePhoto.Visible = True
+                    BtnRemovePhoto.Visible = False
                 End If
             End With
         End Sub
@@ -432,11 +454,11 @@
                 varInvalidScore += 1
             End If
 
-            TxtBirthPlace.Focus()
-            ' Check if the Birth Place field is empty. If it is, increment the invalid score counter.
-            If TxtBirthPlace.XOSqlText = String.Empty Then
-                varInvalidScore += 1
-            End If
+            'TxtBirthPlace.Focus()
+            '' Check if the Birth Place field is empty. If it is, increment the invalid score counter.
+            'If TxtBirthPlace.XOSqlText = String.Empty Then
+            '    varInvalidScore += 1
+            'End If
 
             TxtPosition.Focus()
             ' Check if the Position field is empty. If it is, increment the invalid score counter.
@@ -451,7 +473,12 @@
 
             ' If any of the required fields are invalid (i.e., the invalid score is greater than 0), append a message to the cannot save message string indicating that certain fields have not been entered correctly.
             If varInvalidScore > 0 Then
-                varCannotSaveMessage += "• National ID Card, Employee Code, Employee Name, Birth Place, Employee Position and Employment Type fields have been entered correctly" & Environment.NewLine
+                varCannotSaveMessage += $"• National ID Card" & Environment.NewLine &
+                                        $"• Employee Code" & Environment.NewLine &
+                                        $"• Employee Name" & Environment.NewLine &
+                                        $"• Employee Position" & Environment.NewLine &
+                                        $"• Employment Type " & Environment.NewLine &
+                                        $"fields have been entered correctly" & Environment.NewLine
             End If
             Return varInvalidScore
         End Function
@@ -587,6 +614,8 @@
                                          varCannotSaveMessage
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                 ' If any invalid inputs are found (i.e., the invalid score is greater than 0), display an error message indicating that certain fields have not been entered correctly and prompt the user to ensure that all required items are checked. The message includes a title and a list of the specific issues found. After displaying the message, the method returns without proceeding to save the data.
                 If varInvalidScore > 0 Then
