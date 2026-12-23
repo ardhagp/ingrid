@@ -63,7 +63,14 @@
             End While
 
             If varOriginalPhotoLength > varMaximumPhotoLength Then
-                Dim varErrorBox As New UI.Canvas.FRMdialogbox(My.Application.Info.AssemblyName, "Your file size is : " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varPhotoLength, size(varOrder)) & ", above the size that we can tolerate." & vbCrLf & "Please pick your file size under " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varMaximumPhotoLengthDisplay, size(varMaximumOrder)) & " and then try again.", LibApp.Ingrid.Global.PopupType.LimitExceeded, "", UI.Canvas.FRMdialogbox.MessageIcon.Error, UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Dim varDataProperties As New LibApp.Ingrid.Global.Properties With {
+                    .IngridDecisionMessage = "Your file size is : " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varPhotoLength, size(varOrder)) & ", above the size that we can tolerate." & vbCrLf & "Please pick your file size under " & String.Format(Globalization.CultureInfo.InvariantCulture, "{0:0.##} {1}", varMaximumPhotoLengthDisplay, size(varMaximumOrder)) & " and then try again.",
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.LimitExceeded,
+                    .IngridDecisionSubtitle = "",
+                    .IngridFormWidth = 1137,
+                    .IngridFormHeight = 664
+                }
+                Dim varErrorBox As New UI.Canvas.FRMdialogBox(varDataProperties, UI.Canvas.FRMdialogBox.MessageIcon.Error, UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 If (shownativedialog) Then
                     varErrorBox.ShowDialog()
                     varErrorBox.Dispose()

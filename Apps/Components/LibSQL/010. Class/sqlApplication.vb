@@ -15,67 +15,72 @@
         ''' <returns></returns>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Function User(dataproperties As LibApp.Ingrid.Global.Properties, parametername As Dictionary(Of String, Object)) As Boolean
-            Dim varView As Integer
-            Dim varTypeOfAccess As String = String.Empty
-
-            Select Case dataproperties.SystemTypeOfAccess
-                Case LibApp.Ingrid.Global.TypeOfAccess.View
-                    varTypeOfAccess = "uac.useraccess_view"
-                Case LibApp.Ingrid.Global.TypeOfAccess.Add
-                    varTypeOfAccess = "uac.useraccess_add"
-                Case LibApp.Ingrid.Global.TypeOfAccess.Edit
-                    varTypeOfAccess = "uac.useraccess_edit"
-                Case LibApp.Ingrid.Global.TypeOfAccess.Delete
-                    varTypeOfAccess = "uac.useraccess_delete"
-                Case LibApp.Ingrid.Global.TypeOfAccess.Report
-                    varTypeOfAccess = "uac.useraccess_reports"
-            End Select
-
             Try
-                Dim varIsAdmin As Boolean = False
+                Dim varView As Integer
+                Dim varTypeOfAccess As String = String.Empty
 
-                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
-                    varDatabaseRequestMssql2008(1).Query = String.Format("select count(usr.user_id) from dbo.sys_user usr where (usr.user_id = '{0}') and (usr.user_root = 1)", dataproperties.AllParameters("@UserId"))
-                    varIsAdmin = CBool(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query))
-                ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                    varDatabaseRequestMysql(1).Query = $"select count({tUser.S}.{tUser.C_UserId}) " &
-                                                       $"from {tUser.TableName} {tUser.S} " &
-                                                       $"where ({tUser.S}.{tUser.C_UserId} = {tIngrid.P_UserId}) " &
-                                                       $"And ({tUser.S}.{tUser.C_UserIsRoot} = 1)"
-                    varIsAdmin = CBool(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, parametername))
-                End If
+                With dataproperties
+                    Select Case .SystemTypeOfAccess
+                        Case LibApp.Ingrid.Global.TypeOfAccess.View
+                            varTypeOfAccess = "uac.useraccess_view"
+                        Case LibApp.Ingrid.Global.TypeOfAccess.Add
+                            varTypeOfAccess = "uac.useraccess_add"
+                        Case LibApp.Ingrid.Global.TypeOfAccess.Edit
+                            varTypeOfAccess = "uac.useraccess_edit"
+                        Case LibApp.Ingrid.Global.TypeOfAccess.Delete
+                            varTypeOfAccess = "uac.useraccess_delete"
+                        Case LibApp.Ingrid.Global.TypeOfAccess.Report
+                            varTypeOfAccess = "uac.useraccess_reports"
+                    End Select
 
-                If varIsAdmin Then
-                    Return True
-                Else
-                    If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
-                        varDatabaseRequestMssql2008(1).Query = String.Format("select count(uac.useraccess_id) as [useraccess_id] from dbo.[[sys]]useraccess] uac " &
+                    Dim varIsAdmin As Boolean = False
+
+                    If .ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
+                        varDatabaseRequestMssql2008(1).Query = String.Format("select count(usr.user_id) from dbo.sys_user usr where (usr.user_id = '{0}') and (usr.user_root = 1)", dataproperties.AllParameters("@UserId"))
+                        varIsAdmin = CBool(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query))
+                    ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                        varDatabaseRequestMysql(1).Query = $"select count({tUser.S}.{tUser.C_UserId}) " &
+                                                           $"from {tUser.TableName} {tUser.S} " &
+                                                           $"where ({tUser.S}.{tUser.C_UserId} = {tIngrid.P_UserId}) " &
+                                                           $"And ({tUser.S}.{tUser.C_UserIsRoot} = 1)"
+                        varIsAdmin = CBool(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, parametername))
+                    End If
+
+                    If varIsAdmin Then
+                        Return True
+                    Else
+                        If .ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
+                            varDatabaseRequestMssql2008(1).Query = String.Format("select count(uac.useraccess_id) as [useraccess_id] from dbo.[[sys]]useraccess] uac " &
                                                                          "inner join dbo.sys_module mo on mo.module_id = uac.useraccess_module " &
                                                                          "where (mo.module_code = '{0}') and (uac.useraccess_user = '{1}') and ({2} = 1)", Command, dataproperties.AllParameters("@UserId"), varTypeOfAccess)
-                        varView = CType(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query), Integer)
-                    ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                        varDatabaseRequestMysql(1).Query = $"select count({tUserAccess.S}.{tUserAccess.C_UserAccessId}) as `useraccess_id` " &
+                            varView = CType(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query), Integer)
+                        ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                            varDatabaseRequestMysql(1).Query = $"select count({tUserAccess.S}.{tUserAccess.C_UserAccessId}) as `useraccess_id` " &
                                                            $"from {tUserAccess.TableName} {tUserAccess.S} " &
                                                            $"inner join {tModule.TableName} {tModule.S} " &
                                                            $"on {tModule.S}.{tModule.C_ModuleId} = {tUserAccess.S}.{tUserAccess.C_UserAccessModule} " &
                                                            $"where ({tModule.S}.{tModule.C_ModuleCode} = {tIngrid.P_ModuleCode}) " &
                                                            $"And ({tUserAccess.S}.{tUserAccess.C_UserAccessUser} = {tIngrid.P_UserId}) " &
                                                            $"And ({varTypeOfAccess} = 1)"
-                        varView = CInt(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, parametername))
-                    End If
+                            varView = CInt(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, parametername))
+                        End If
 
-                    If varView = 0 Then
-                        System.Media.SystemSounds.Exclamation.Play()
-                        Decision(My.Application.Info.AssemblyName.ToUpper, $"You are Not authorized to : " & IIf(dataproperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Report, "View ", "").ToString & "{typeofaccess}" & IIf(dataproperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Report, "", " record(s)").ToString, LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                        Return False
-                    Else
-                        Return True
+                        If varView = 0 Then
+                            System.Media.SystemSounds.Exclamation.Play()
+                            .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                            .IngridDecisionMessage = "You are Not authorized to : " & IIf(dataproperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Report, "View ", "").ToString & "{typeofaccess}" & IIf(dataproperties.SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Report, "", " record(s)").ToString
+                            .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                            .IngridDecisionSubtitle = String.Empty
+                            Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                            Return False
+                        Else
+                            Return True
+                        End If
                     End If
-                End If
+                End With
             Catch ex As Exception
                 Return False
             End Try
-
         End Function
     End Class
 
@@ -391,12 +396,23 @@
         ''' <param name="databasename"></param>
         ''' <returns></returns>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function DataCurrentSize(databasename As String) As Double
+        Public Shared Function DataCurrentSize(dataproperties As LibApp.Ingrid.Global.Properties) As Double
             Dim varSize As Double
 
             Try
-                varDatabaseRequestMssql2008(0).Query = String.Format("SELECT (size*8)/1024 AS SizeMB FROM sys.database_files where name='db_universe_erp'")
-                varSize = CType(varDatabaseEngineMssql2008.GetValue(databasename, varDatabaseRequestMssql2008(0).Query), Double)
+                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
+                    varDatabaseRequestMssql2008(0).Query = String.Format("SELECT (size*8)/1024 AS SizeMB FROM sys.database_files where name='db_universe_erp'")
+                    varSize = CType(varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(0).Query), Double)
+                End If
+
+                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                    SetValue(dataproperties.AllParameters, tIngrid.P_DatabaseName, dataproperties.ConnectionDatabaseName)
+                    varDatabaseRequestMysql(0).Query = $"select round(sum(data_length + index_length) / 1024 / 1024, 2) AS SizeMB " &
+                                                       $"from information_schema.TABLES " &
+                                                       $"where table_schema = {tIngrid.P_DatabaseName} " &
+                                                       $"group by table_schema;"
+                    varSize = CType(varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0).Query, dataproperties.AllParameters), Double)
+                End If
 
                 Return varSize
             Catch ex As Exception

@@ -27,7 +27,13 @@
                     varDatabaseEngineMysql.PushData(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0), parametername)
                 End If
             Catch ex As Exception
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable create log", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Unable to create log for failed login attempt."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
 
@@ -55,7 +61,13 @@
                     varDatabaseEngineMysql.PushData(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0), parametername)
                 End If
             Catch ex As Exception
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable create log", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Unable to create log for failed login attempt."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
 
@@ -83,7 +95,13 @@
                     varDatabaseEngineMysql.PushData(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0), parametername)
                 End If
             Catch ex As Exception
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable create log", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Unable to create log for logout attempt."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
     End Class
@@ -116,7 +134,13 @@
                     varDatabaseEngineMysql.PushData(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseReader(0), parametername)
                 End If
             Catch ex As Exception
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable create log", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Unable to create log for application run."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
     End Class

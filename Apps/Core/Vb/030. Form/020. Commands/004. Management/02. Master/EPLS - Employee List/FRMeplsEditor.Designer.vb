@@ -22,14 +22,11 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMeplsEditor))
-            Dim DataGridViewCellStyle10 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle11 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle12 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
             ChkAddNew = New CMCv.UI.Control.Chk(components)
-            BtnSave = New CMCv.UI.Control.Btn(components)
-            BtnCancel = New CMCv.UI.Control.Btn(components)
             pctbxPhoto = New CMCv.UI.Control.Pbx(components)
-            BtnBrowsePhoto = New CMCv.UI.Control.Btn(components)
             OfdPhoto = New OpenFileDialog()
             pcbxFrame = New CMCv.UI.Control.Pbx(components)
             tpPermissions = New TabPage()
@@ -80,8 +77,11 @@
             CboGender = New CMCv.UI.Control.Cbo(components)
             TxtFullName = New CMCv.UI.Control.Txt(components)
             TbctlEmployee = New CMCv.UI.Control.Tbx(components)
-            ULbl8 = New CMCv.UI.Control.ULbl()
+            ULblPhoto = New CMCv.UI.Control.ULbl()
+            BtnBrowsePhoto = New CMCv.UI.Control.Btn(components)
             BtnRemovePhoto = New CMCv.UI.Control.Btn(components)
+            BtnSave = New CMCv.UI.Control.Btn(components)
+            BtnCancel = New CMCv.UI.Control.Btn(components)
             PnlBottomButton.SuspendLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).BeginInit()
             pnl_.SuspendLayout()
@@ -113,12 +113,11 @@
             ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Location = New Point(117, 60)
+            XOSubtitle.Location = New Point(117, 62)
             XOSubtitle.Size = New Size(1050, 25)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.Location = New Point(88, 12)
             XOFormTitle.Size = New Size(1079, 48)
             ' 
             ' pnl_
@@ -130,7 +129,7 @@
             ' 
             XOPanel.AutoScroll = True
             XOPanel.Controls.Add(BtnRemovePhoto)
-            XOPanel.Controls.Add(ULbl8)
+            XOPanel.Controls.Add(ULblPhoto)
             XOPanel.Controls.Add(TbctlEmployee)
             XOPanel.Controls.Add(BtnBrowsePhoto)
             XOPanel.Controls.Add(pctbxPhoto)
@@ -142,7 +141,7 @@
             XOPanel.Controls.SetChildIndex(BtnBrowsePhoto, 0)
             XOPanel.Controls.SetChildIndex(TbctlEmployee, 0)
             XOPanel.Controls.SetChildIndex(PnlBottomButton, 0)
-            XOPanel.Controls.SetChildIndex(ULbl8, 0)
+            XOPanel.Controls.SetChildIndex(ULblPhoto, 0)
             XOPanel.Controls.SetChildIndex(BtnRemovePhoto, 0)
             ' 
             ' ChkAddNew
@@ -162,52 +161,6 @@
             ChkAddNew.UseVisualStyleBackColor = False
             ChkAddNew.XOCheckColor = Color.White
             ' 
-            ' BtnSave
-            ' 
-            BtnSave.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-            BtnSave.BackColor = Color.LimeGreen
-            BtnSave.Cursor = Cursors.Hand
-            BtnSave.FlatAppearance.BorderColor = Color.FromArgb(CByte(50), CByte(145), CByte(50))
-            BtnSave.FlatAppearance.BorderSize = 2
-            BtnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(70), CByte(225), CByte(70))
-            BtnSave.FlatStyle = FlatStyle.Flat
-            BtnSave.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-            BtnSave.ForeColor = Color.White
-            BtnSave.Location = New Point(817, 13)
-            BtnSave.Margin = New Padding(6, 5, 6, 5)
-            BtnSave.Name = "BtnSave"
-            BtnSave.Size = New Size(167, 77)
-            BtnSave.TabIndex = 801
-            BtnSave.Text = "&Save"
-            BtnSave.UseVisualStyleBackColor = False
-            BtnSave.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Yes
-            BtnSave.XOShowBorderOnFocus = False
-            BtnSave.XOValidateAllInput = False
-            BtnSave.XOValidateAllInputTag = Nothing
-            ' 
-            ' BtnCancel
-            ' 
-            BtnCancel.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-            BtnCancel.BackColor = Color.Red
-            BtnCancel.Cursor = Cursors.Hand
-            BtnCancel.FlatAppearance.BorderColor = Color.FromArgb(CByte(195), CByte(0), CByte(0))
-            BtnCancel.FlatAppearance.BorderSize = 2
-            BtnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(20), CByte(20))
-            BtnCancel.FlatStyle = FlatStyle.Flat
-            BtnCancel.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-            BtnCancel.ForeColor = Color.White
-            BtnCancel.Location = New Point(994, 13)
-            BtnCancel.Margin = New Padding(6, 5, 6, 5)
-            BtnCancel.Name = "BtnCancel"
-            BtnCancel.Size = New Size(167, 77)
-            BtnCancel.TabIndex = 802
-            BtnCancel.Text = "&Close"
-            BtnCancel.UseVisualStyleBackColor = False
-            BtnCancel.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
-            BtnCancel.XOShowBorderOnFocus = False
-            BtnCancel.XOValidateAllInput = False
-            BtnCancel.XOValidateAllInputTag = Nothing
-            ' 
             ' pctbxPhoto
             ' 
             pctbxPhoto.Anchor = AnchorStyles.Top Or AnchorStyles.Right
@@ -225,28 +178,6 @@
             pctbxPhoto.TabStop = False
             pctbxPhoto.XOBorderColor = Color.Transparent
             pctbxPhoto.XOShowBorder = False
-            ' 
-            ' BtnBrowsePhoto
-            ' 
-            BtnBrowsePhoto.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-            BtnBrowsePhoto.BackColor = Color.RoyalBlue
-            BtnBrowsePhoto.Cursor = Cursors.Hand
-            BtnBrowsePhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(5), CByte(45), CByte(165))
-            BtnBrowsePhoto.FlatAppearance.BorderSize = 2
-            BtnBrowsePhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(85), CByte(125), CByte(245))
-            BtnBrowsePhoto.FlatStyle = FlatStyle.Flat
-            BtnBrowsePhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-            BtnBrowsePhoto.ForeColor = Color.White
-            BtnBrowsePhoto.Location = New Point(923, 428)
-            BtnBrowsePhoto.Name = "BtnBrowsePhoto"
-            BtnBrowsePhoto.Size = New Size(179, 80)
-            BtnBrowsePhoto.TabIndex = 800
-            BtnBrowsePhoto.Text = "Browse"
-            BtnBrowsePhoto.UseVisualStyleBackColor = False
-            BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
-            BtnBrowsePhoto.XOShowBorderOnFocus = False
-            BtnBrowsePhoto.XOValidateAllInput = False
-            BtnBrowsePhoto.XOValidateAllInputTag = Nothing
             ' 
             ' OfdPhoto
             ' 
@@ -300,13 +231,13 @@
             ' 
             ' ULblUsername
             ' 
-            ULblUsername.BackColor = Color.Moccasin
+            ULblUsername.BackColor = Color.AliceBlue
             ULblUsername.Location = New Point(11, 54)
             ULblUsername.Margin = New Padding(7, 10, 7, 10)
             ULblUsername.Name = "ULblUsername"
             ULblUsername.Size = New Size(250, 39)
             ULblUsername.TabIndex = 301
-            ULblUsername.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblUsername.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblUsername.XOLinkedText = Nothing
             ULblUsername.XOText = "Username"
             ULblUsername.XOTextAdjuster = True
@@ -367,20 +298,20 @@
             ' 
             DgnModulesRoles.AllowUserToAddRows = False
             DgnModulesRoles.AllowUserToDeleteRows = False
-            DataGridViewCellStyle10.BackColor = Color.FromArgb(CByte(209), CByte(207), CByte(163))
-            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle10
+            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(238), CByte(226), CByte(181))
+            DgnModulesRoles.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
             DgnModulesRoles.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnModulesRoles.BorderStyle = BorderStyle.None
             DgnModulesRoles.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnModulesRoles.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle11.BackColor = Color.YellowGreen
-            DataGridViewCellStyle11.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle11.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle11.SelectionBackColor = Color.YellowGreen
-            DataGridViewCellStyle11.SelectionForeColor = Color.Black
-            DataGridViewCellStyle11.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
+            DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle2.BackColor = Color.YellowGreen
+            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
+            DataGridViewCellStyle2.SelectionForeColor = Color.Black
+            DataGridViewCellStyle2.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
             DgnModulesRoles.ColumnHeadersHeight = 43
             DgnModulesRoles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
             DgnModulesRoles.Columns.AddRange(New DataGridViewColumn() {modulegroup_name, module_code, useraccess_view, useraccess_add, useraccess_edit, useraccess_delete, useraccess_reports, empty, useraccess_id, module_id})
@@ -392,14 +323,14 @@
             DgnModulesRoles.Name = "DgnModulesRoles"
             DgnModulesRoles.ReadOnly = True
             DgnModulesRoles.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle12.BackColor = Color.YellowGreen
-            DataGridViewCellStyle12.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle12.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle12.SelectionBackColor = Color.Yellow
-            DataGridViewCellStyle12.SelectionForeColor = Color.Black
-            DataGridViewCellStyle12.WrapMode = DataGridViewTriState.True
-            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle12
+            DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle3.BackColor = Color.YellowGreen
+            DataGridViewCellStyle3.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle3.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle3.SelectionBackColor = Color.Yellow
+            DataGridViewCellStyle3.SelectionForeColor = Color.Black
+            DataGridViewCellStyle3.WrapMode = DataGridViewTriState.True
+            DgnModulesRoles.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
             DgnModulesRoles.RowHeadersWidth = 62
             DgnModulesRoles.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
             DgnModulesRoles.Size = New Size(786, 466)
@@ -547,13 +478,13 @@
             ' 
             ' ULblCompanyEmail
             ' 
-            ULblCompanyEmail.BackColor = Color.Moccasin
+            ULblCompanyEmail.BackColor = Color.AliceBlue
             ULblCompanyEmail.Location = New Point(16, 379)
             ULblCompanyEmail.Margin = New Padding(5, 6, 5, 6)
             ULblCompanyEmail.Name = "ULblCompanyEmail"
             ULblCompanyEmail.Size = New Size(272, 39)
             ULblCompanyEmail.TabIndex = 1062
-            ULblCompanyEmail.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblCompanyEmail.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblCompanyEmail.XOLinkedText = Nothing
             ULblCompanyEmail.XOText = "Company Email"
             ULblCompanyEmail.XOTextAdjuster = False
@@ -613,13 +544,13 @@
             ' 
             ' ULblEmployeeInitial
             ' 
-            ULblEmployeeInitial.BackColor = Color.Moccasin
+            ULblEmployeeInitial.BackColor = Color.AliceBlue
             ULblEmployeeInitial.Location = New Point(16, 445)
             ULblEmployeeInitial.Margin = New Padding(12, 17, 12, 17)
             ULblEmployeeInitial.Name = "ULblEmployeeInitial"
             ULblEmployeeInitial.Size = New Size(272, 39)
             ULblEmployeeInitial.TabIndex = 1061
-            ULblEmployeeInitial.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeInitial.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblEmployeeInitial.XOLinkedText = Nothing
             ULblEmployeeInitial.XOText = "Initial"
             ULblEmployeeInitial.XOTextAdjuster = True
@@ -669,13 +600,13 @@
             ' 
             ' ULblDepartment
             ' 
-            ULblDepartment.BackColor = Color.MistyRose
+            ULblDepartment.BackColor = Color.AliceBlue
             ULblDepartment.Location = New Point(16, 108)
             ULblDepartment.Margin = New Padding(12, 17, 12, 17)
             ULblDepartment.Name = "ULblDepartment"
             ULblDepartment.Size = New Size(272, 39)
             ULblDepartment.TabIndex = 1056
-            ULblDepartment.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblDepartment.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblDepartment.XOLinkedText = Nothing
             ULblDepartment.XOText = "Department"
             ULblDepartment.XOTextAdjuster = True
@@ -683,13 +614,13 @@
             ' 
             ' ULblCompany
             ' 
-            ULblCompany.BackColor = Color.MistyRose
+            ULblCompany.BackColor = Color.AliceBlue
             ULblCompany.Location = New Point(16, 38)
             ULblCompany.Margin = New Padding(12, 17, 12, 17)
             ULblCompany.Name = "ULblCompany"
             ULblCompany.Size = New Size(272, 39)
             ULblCompany.TabIndex = 1055
-            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblCompany.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblCompany.XOLinkedText = Nothing
             ULblCompany.XOText = "Company"
             ULblCompany.XOTextAdjuster = True
@@ -980,13 +911,13 @@
             ' 
             ' ULblEmployeeAddress
             ' 
-            ULblEmployeeAddress.BackColor = Color.Moccasin
+            ULblEmployeeAddress.BackColor = Color.AliceBlue
             ULblEmployeeAddress.Location = New Point(16, 379)
             ULblEmployeeAddress.Margin = New Padding(9, 13, 9, 13)
             ULblEmployeeAddress.Name = "ULblEmployeeAddress"
             ULblEmployeeAddress.Size = New Size(272, 254)
             ULblEmployeeAddress.TabIndex = 1055
-            ULblEmployeeAddress.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblEmployeeAddress.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblEmployeeAddress.XOLinkedText = Nothing
             ULblEmployeeAddress.XOText = "Address"
             ULblEmployeeAddress.XOTextAdjuster = True
@@ -994,13 +925,13 @@
             ' 
             ' ULblEmployeeGender
             ' 
-            ULblEmployeeGender.BackColor = Color.MistyRose
+            ULblEmployeeGender.BackColor = Color.AliceBlue
             ULblEmployeeGender.Location = New Point(16, 313)
             ULblEmployeeGender.Margin = New Padding(9, 13, 9, 13)
             ULblEmployeeGender.Name = "ULblEmployeeGender"
             ULblEmployeeGender.Size = New Size(272, 39)
             ULblEmployeeGender.TabIndex = 1054
-            ULblEmployeeGender.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeGender.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblEmployeeGender.XOLinkedText = Nothing
             ULblEmployeeGender.XOText = "Gender"
             ULblEmployeeGender.XOTextAdjuster = True
@@ -1008,13 +939,13 @@
             ' 
             ' ULblEmployeeBirthPlace
             ' 
-            ULblEmployeeBirthPlace.BackColor = Color.MistyRose
+            ULblEmployeeBirthPlace.BackColor = Color.AliceBlue
             ULblEmployeeBirthPlace.Location = New Point(16, 247)
             ULblEmployeeBirthPlace.Margin = New Padding(9, 13, 9, 13)
             ULblEmployeeBirthPlace.Name = "ULblEmployeeBirthPlace"
             ULblEmployeeBirthPlace.Size = New Size(272, 39)
             ULblEmployeeBirthPlace.TabIndex = 1053
-            ULblEmployeeBirthPlace.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeBirthPlace.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblEmployeeBirthPlace.XOLinkedText = Nothing
             ULblEmployeeBirthPlace.XOText = "Birth Place"
             ULblEmployeeBirthPlace.XOTextAdjuster = True
@@ -1022,13 +953,13 @@
             ' 
             ' ULblEmployeeDateOfBirth
             ' 
-            ULblEmployeeDateOfBirth.BackColor = Color.MistyRose
+            ULblEmployeeDateOfBirth.BackColor = Color.AliceBlue
             ULblEmployeeDateOfBirth.Location = New Point(16, 178)
             ULblEmployeeDateOfBirth.Margin = New Padding(9, 13, 9, 13)
             ULblEmployeeDateOfBirth.Name = "ULblEmployeeDateOfBirth"
             ULblEmployeeDateOfBirth.Size = New Size(272, 39)
             ULblEmployeeDateOfBirth.TabIndex = 1052
-            ULblEmployeeDateOfBirth.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Red
+            ULblEmployeeDateOfBirth.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblEmployeeDateOfBirth.XOLinkedText = Nothing
             ULblEmployeeDateOfBirth.XOText = "Date of Birth"
             ULblEmployeeDateOfBirth.XOTextAdjuster = True
@@ -1099,7 +1030,7 @@
             TxtBirthPlace.XOHighlightColor = Color.LightYellow
             TxtBirthPlace.XOHighlightOnFocus = True
             TxtBirthPlace.XOIsBlank = False
-            TxtBirthPlace.XOIsMandatory = True
+            TxtBirthPlace.XOIsMandatory = False
             TxtBirthPlace.XOIsPlaceholder = False
             TxtBirthPlace.XOIsReplaceEmptyString = False
             TxtBirthPlace.XOIsSearch = False
@@ -1227,20 +1158,42 @@
             TbctlEmployee.Size = New Size(830, 700)
             TbctlEmployee.TabIndex = 1039
             ' 
-            ' ULbl8
+            ' ULblPhoto
             ' 
-            ULbl8.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-            ULbl8.BackColor = Color.Moccasin
-            ULbl8.Location = New Point(887, 83)
-            ULbl8.Margin = New Padding(7, 5, 7, 5)
-            ULbl8.Name = "ULbl8"
-            ULbl8.Size = New Size(250, 39)
-            ULbl8.TabIndex = 1041
-            ULbl8.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
-            ULbl8.XOLinkedText = TxtPersonalID
-            ULbl8.XOText = "Photo"
-            ULbl8.XOTextAdjuster = False
-            ULbl8.XOTextBorder = False
+            ULblPhoto.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+            ULblPhoto.BackColor = Color.Moccasin
+            ULblPhoto.Location = New Point(887, 83)
+            ULblPhoto.Margin = New Padding(7, 5, 7, 5)
+            ULblPhoto.Name = "ULblPhoto"
+            ULblPhoto.Size = New Size(250, 39)
+            ULblPhoto.TabIndex = 1041
+            ULblPhoto.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblPhoto.XOLinkedText = TxtPersonalID
+            ULblPhoto.XOText = "Photo"
+            ULblPhoto.XOTextAdjuster = False
+            ULblPhoto.XOTextBorder = False
+            ' 
+            ' BtnBrowsePhoto
+            ' 
+            BtnBrowsePhoto.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+            BtnBrowsePhoto.BackColor = Color.RoyalBlue
+            BtnBrowsePhoto.Cursor = Cursors.Hand
+            BtnBrowsePhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(5), CByte(45), CByte(165))
+            BtnBrowsePhoto.FlatAppearance.BorderSize = 2
+            BtnBrowsePhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(85), CByte(125), CByte(245))
+            BtnBrowsePhoto.FlatStyle = FlatStyle.Flat
+            BtnBrowsePhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+            BtnBrowsePhoto.ForeColor = Color.White
+            BtnBrowsePhoto.Location = New Point(923, 428)
+            BtnBrowsePhoto.Name = "BtnBrowsePhoto"
+            BtnBrowsePhoto.Size = New Size(179, 80)
+            BtnBrowsePhoto.TabIndex = 800
+            BtnBrowsePhoto.Text = "Browse"
+            BtnBrowsePhoto.UseVisualStyleBackColor = False
+            BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
+            BtnBrowsePhoto.XOShowBorderOnFocus = False
+            BtnBrowsePhoto.XOValidateAllInput = False
+            BtnBrowsePhoto.XOValidateAllInputTag = Nothing
             ' 
             ' BtnRemovePhoto
             ' 
@@ -1262,6 +1215,52 @@
             BtnRemovePhoto.XOShowBorderOnFocus = False
             BtnRemovePhoto.XOValidateAllInput = False
             BtnRemovePhoto.XOValidateAllInputTag = Nothing
+            ' 
+            ' BtnSave
+            ' 
+            BtnSave.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+            BtnSave.BackColor = Color.LimeGreen
+            BtnSave.Cursor = Cursors.Hand
+            BtnSave.FlatAppearance.BorderColor = Color.FromArgb(CByte(50), CByte(145), CByte(50))
+            BtnSave.FlatAppearance.BorderSize = 2
+            BtnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(70), CByte(225), CByte(70))
+            BtnSave.FlatStyle = FlatStyle.Flat
+            BtnSave.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+            BtnSave.ForeColor = Color.White
+            BtnSave.Location = New Point(817, 13)
+            BtnSave.Margin = New Padding(6, 5, 6, 5)
+            BtnSave.Name = "BtnSave"
+            BtnSave.Size = New Size(167, 77)
+            BtnSave.TabIndex = 801
+            BtnSave.Text = "&Save"
+            BtnSave.UseVisualStyleBackColor = False
+            BtnSave.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Yes
+            BtnSave.XOShowBorderOnFocus = False
+            BtnSave.XOValidateAllInput = False
+            BtnSave.XOValidateAllInputTag = Nothing
+            ' 
+            ' BtnCancel
+            ' 
+            BtnCancel.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+            BtnCancel.BackColor = Color.Red
+            BtnCancel.Cursor = Cursors.Hand
+            BtnCancel.FlatAppearance.BorderColor = Color.FromArgb(CByte(195), CByte(0), CByte(0))
+            BtnCancel.FlatAppearance.BorderSize = 2
+            BtnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(20), CByte(20))
+            BtnCancel.FlatStyle = FlatStyle.Flat
+            BtnCancel.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+            BtnCancel.ForeColor = Color.White
+            BtnCancel.Location = New Point(994, 13)
+            BtnCancel.Margin = New Padding(6, 5, 6, 5)
+            BtnCancel.Name = "BtnCancel"
+            BtnCancel.Size = New Size(167, 77)
+            BtnCancel.TabIndex = 802
+            BtnCancel.Text = "&Close"
+            BtnCancel.UseVisualStyleBackColor = False
+            BtnCancel.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.No
+            BtnCancel.XOShowBorderOnFocus = False
+            BtnCancel.XOValidateAllInput = False
+            BtnCancel.XOValidateAllInputTag = Nothing
             ' 
             ' FRMeplsEditor
             ' 
@@ -1320,7 +1319,7 @@
         Friend WithEvents TxtAddress As CMCv.UI.Control.Txt
         Friend WithEvents GbxCredetials As CMCv.UI.Control.Gbx
         Friend WithEvents TxtUsername As CMCv.UI.Control.Txt
-        Friend WithEvents ULbl8 As CMCv.UI.Control.ULbl
+        Friend WithEvents ULblPhoto As CMCv.UI.Control.ULbl
         Friend WithEvents ULblEmployeeAddress As CMCv.UI.Control.ULbl
         Friend WithEvents ULblEmployeeGender As CMCv.UI.Control.ULbl
         Friend WithEvents ULblEmployeeBirthPlace As CMCv.UI.Control.ULbl

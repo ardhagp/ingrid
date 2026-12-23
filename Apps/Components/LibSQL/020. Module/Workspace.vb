@@ -22,7 +22,13 @@ Namespace UI
                     varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0).Query, datasetname, tSysModule, parametername)
                 End If
             Catch ex As Exception
-                Decision("Error", $"Failed to retrieve module properties.{Environment.NewLine}Error Message: {ex.Message}", LibApp.Ingrid.Global.PopupType.Error, "GetModuleProperties", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = $"Failed to retrieve module properties.{Environment.NewLine}Error Message: {ex.Message}"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = "GetModuleProperties"
+                End With
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             End Try
         End Sub
 

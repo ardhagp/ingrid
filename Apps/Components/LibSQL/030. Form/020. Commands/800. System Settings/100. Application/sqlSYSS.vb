@@ -25,6 +25,7 @@ Namespace CMDsyss
                                                        $"{tSettings.S}.{tSettings.C_SettingsApiSecret}, " &
                                                        $"{tSettings.S}.{tSettings.C_SettingsApiBucketName}, " &
                                                        $"{tSettings.S}.{tSettings.C_SettingsApiServiceUrl}, " &
+                                                       $"{tSettings.S}.{tSettings.C_SettingsDatabaseMaxSize}, " &
                                                        $"{tSettings.S}.{tSettings.C_SettingsStorageDb}, " &
                                                        $"{tSettings.S}.{tSettings.C_SettingsClient}, " &
                                                        $"{tClient.S}.{tClient.C_ClientName}, " &

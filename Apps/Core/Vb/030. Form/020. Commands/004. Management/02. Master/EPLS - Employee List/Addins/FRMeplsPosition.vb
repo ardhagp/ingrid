@@ -6,6 +6,21 @@
         Private varThisModuleId As Long = 0
         Private Const varThisModuleCode As String = "POST"
 
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+
+            ' This call is required by the designer.
+            InitializeComponent()
+
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnOk.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnOk.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
         ''' <summary>
         ''' 
         ''' </summary>
@@ -29,8 +44,15 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub SelectData()
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If DgnAddinPosition.RowCount = 0 Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 With DgnAddinPosition.CurrentRow
                     SetValue(varDataProperties.AllParameters, tCompany.P_CompanyName, .Cells(tCompany.C_CompanyName).Value.ToString)

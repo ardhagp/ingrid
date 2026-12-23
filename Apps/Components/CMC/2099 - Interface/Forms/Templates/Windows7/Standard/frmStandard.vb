@@ -39,6 +39,12 @@ Namespace UI.Canvas
         ' ----------------------------------------------------------
         ' Forms Events Handlers
         ' ----------------------------------------------------------
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New()
+            InitializeComponent()
+            pnl_.Height = DpiHelper.PixelScale(Me, 60)
+        End Sub
+
         ''' <summary>
         ''' This event is triggered when the form is activated. It checks if the form is an MDI child and if the XOWindowAlwaysMaximized property is set to True. If both conditions are met, it maximizes the window state of the form.
         ''' </summary>

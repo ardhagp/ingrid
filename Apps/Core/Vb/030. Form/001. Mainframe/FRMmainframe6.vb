@@ -142,7 +142,13 @@ Namespace UI.Canvas
                         SetValue(varDataProperties.AllParameters, tIngrid.P_ClientCode, .Item("CLIENT").ToString)
                     End With
                 Else
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Database properties not found.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "Database properties not found."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -165,7 +171,15 @@ Namespace UI.Canvas
                     CMDsyss.View.GetSettingsProperties(varDataProperties, varDataProperties.AllParameters, varDatasetIngrid)
                 Else
                     Ts_connection.Text = "Disconnected"
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot connect to server." & Environment.NewLine & "Please check your settings in APP -> Connection." & Environment.NewLine & "Restart Ingrid after you made any changes!", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "Cannot connect to server." & Environment.NewLine &
+                                                 "Please check your settings in APP -> Connection." & Environment.NewLine &
+                                                 "Restart Ingrid after you made any changes!"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
                 SetValue(varDataProperties.AllParameters, tIngrid.P_ClientId, IIf(CInt(varDataProperties.AllParameters(tIngrid.P_ClientId)) = 0, DBNull.Value, varDataProperties.AllParameters(tIngrid.P_ClientId)))
@@ -663,18 +677,23 @@ Namespace UI.Canvas
             .ImageSize = New Size(CMCv.DpiHelper.PixelScale(form, scale), CMCv.DpiHelper.PixelScale(form, scale))
             }
 
-            img.Images.Add("for_treeview_box_256.png", My.Resources.ImageResource.for_treeview_box_256)
-            img.Images.Add("for_treeview_folder_512.png", My.Resources.ImageResource.for_treeview_folder_512)
-            img.Images.Add("for_treeview_record_blue_512.png", My.Resources.ImageResource.for_treeview_record_blue_512)
-            img.Images.Add("for_treeview_record_grayred_512.png", My.Resources.ImageResource.for_treeview_record_grayred_512)
-            img.Images.Add("for_treeview_account_settings_512.png", My.Resources.ImageResource.for_treeview_account_settings_512)
-            img.Images.Add("for_treeview_folder_paper_512.png", My.Resources.ImageResource.for_treeview_folder_paper_512)
-            img.Images.Add("for_treeview_coin_512.png", My.Resources.ImageResource.for_treeview_coin_512)
-            img.Images.Add("for_treeview_online-shop_512.png", My.Resources.ImageResource.for_treeview_online_shop_512)
-            img.Images.Add("for_treeview_delivery_truck_512.png", My.Resources.ImageResource.for_treeview_delivery_truck_512)
-            img.Images.Add("for_treeview_puzzle_512.png", My.Resources.ImageResource.for_treeview_puzzle_512)
-            img.Images.Add("for_treeview_idcard_512.png", My.Resources.ImageResource.for_treeview_idcard_512)
-            img.Images.Add("for_treeview_settings-default_512.png", My.Resources.ImageResource.for_treeview_settings_default_512)
+            With img.Images
+                .Add(tTreeview.ImageLogistics, My.Resources.ImageResource.for_treeview_box_256)
+                .Add(tTreeview.ImageLogisticsSelected, My.Resources.ImageResource.for_treeview_box_256)
+                .Add(tTreeview.ImageFolder, My.Resources.ImageResource.for_treeview_folder_512)
+                .Add(tTreeview.ImageFolderSelected, My.Resources.ImageResource.for_treeview_folder_512)
+                .Add(tTreeview.ImageFile, My.Resources.ImageResource.for_treeview_record_blue_512)
+                .Add(tTreeview.ImageFileSelected, My.Resources.ImageResource.for_treeview_record_grayred_512)
+                .Add(tTreeview.ImageManagement, My.Resources.ImageResource.for_treeview_account_settings_512)
+                .Add(tTreeview.ImageAdministration, My.Resources.ImageResource.for_treeview_folder_paper_512)
+                .Add(tTreeview.ImageAccounting, My.Resources.ImageResource.for_treeview_coin_512)
+                .Add(tTreeview.ImageProcurement, My.Resources.ImageResource.for_treeview_online_shop_512)
+                .Add(tTreeview.ImageTransportation, My.Resources.ImageResource.for_treeview_delivery_truck_512)
+                .Add(tTreeview.ImageCustom, My.Resources.ImageResource.for_treeview_puzzle_512)
+                .Add(tTreeview.ImageMyFolder, My.Resources.ImageResource.for_treeview_idcard_512)
+                .Add(tTreeview.ImageSystemSettings, My.Resources.ImageResource.for_treeview_settings_default_512)
+                .Add(tTreeview.ImageDashboard, My.Resources.ImageResource.for_treeview_pie_chart_512)
+            End With
 
             Return img
         End Function
@@ -683,24 +702,24 @@ Namespace UI.Canvas
         Private Sub SetTreeViewImageList()
             With Tv_mainframe
                 .ImageList = CreateTreeViewImageList(Me, 24)
-                .Nodes("nd_folder_logistics").ImageKey = "for_treeview_box_256.png"
-                .Nodes("nd_folder_logistics").SelectedImageKey = "for_treeview_box_256.png"
-                .Nodes("nd_folder_administration").ImageKey = "for_treeview_folder_paper_512.png"
-                .Nodes("nd_folder_administration").SelectedImageKey = "for_treeview_folder_paper_512.png"
-                .Nodes("nd_folder_accounting").ImageKey = "for_treeview_coin_512.png"
-                .Nodes("nd_folder_accounting").SelectedImageKey = "for_treeview_coin_512.png"
-                .Nodes("nd_folder_management").ImageKey = "for_treeview_account_settings_512.png"
-                .Nodes("nd_folder_management").SelectedImageKey = "for_treeview_account_settings_512.png"
-                .Nodes("nd_folder_procurement").ImageKey = "for_treeview_online-shop_512.png"
-                .Nodes("nd_folder_procurement").SelectedImageKey = "for_treeview_online-shop_512.png"
-                .Nodes("nd_folder_transportation").ImageKey = "for_treeview_delivery_truck_512.png"
-                .Nodes("nd_folder_transportation").SelectedImageKey = "for_treeview_delivery_truck_512.png"
-                .Nodes("nd_folder_custom").ImageKey = "for_treeview_puzzle_512.png"
-                .Nodes("nd_folder_custom").SelectedImageKey = "for_treeview_puzzle_512.png"
-                .Nodes("nd_folder_myfolder").ImageKey = "for_treeview_idcard_512.png"
-                .Nodes("nd_folder_myfolder").SelectedImageKey = "for_treeview_idcard_512.png"
-                .Nodes("nd_folder_systemsettings").ImageKey = "for_treeview_settings-default_512.png"
-                .Nodes("nd_folder_systemsettings").SelectedImageKey = "for_treeview_settings-default_512.png"
+                .Nodes(tTreeview.NodeLogistics).ImageKey = tTreeview.ImageLogistics
+                .Nodes(tTreeview.NodeLogistics).SelectedImageKey = tTreeview.ImageLogisticsSelected
+                .Nodes(tTreeview.NodeAdministration).ImageKey = tTreeview.ImageAdministration
+                .Nodes(tTreeview.NodeAdministration).SelectedImageKey = tTreeview.ImageAdministrationSelected
+                .Nodes(tTreeview.NodeAccounting).ImageKey = tTreeview.ImageAccounting
+                .Nodes(tTreeview.NodeAccounting).SelectedImageKey = tTreeview.ImageAccountingSelected
+                .Nodes(tTreeview.NodeManagement).ImageKey = tTreeview.ImageManagement
+                .Nodes(tTreeview.NodeManagement).SelectedImageKey = tTreeview.ImageManagementSelected
+                .Nodes(tTreeview.NodeProcurement).ImageKey = tTreeview.ImageProcurement
+                .Nodes(tTreeview.NodeProcurement).SelectedImageKey = tTreeview.ImageProcurementSelected
+                .Nodes(tTreeview.NodeTransportation).ImageKey = tTreeview.ImageTransportation
+                .Nodes(tTreeview.NodeTransportation).SelectedImageKey = tTreeview.ImageTransportationSelected
+                .Nodes(tTreeview.NodeCustom).ImageKey = tTreeview.ImageCustom
+                .Nodes(tTreeview.NodeCustom).SelectedImageKey = tTreeview.ImageCustomSelected
+                .Nodes(tTreeview.NodeMyFolder).ImageKey = tTreeview.ImageMyFolder
+                .Nodes(tTreeview.NodeMyFolder).SelectedImageKey = tTreeview.ImageMyFolderSelected
+                .Nodes(tTreeview.NodeSystemSettings).ImageKey = tTreeview.ImageSystemSettings
+                .Nodes(tTreeview.NodeSystemSettings).SelectedImageKey = tTreeview.ImageSystemSettingsSelected
 
                 ApplyNodeIcons(.Nodes) ' Apply icons to child nodes recursively
 
@@ -712,12 +731,15 @@ Namespace UI.Canvas
         Private Sub ApplyNodeIcons(nodes As System.Windows.Forms.TreeNodeCollection)
             For Each node As System.Windows.Forms.TreeNode In nodes
                 Select Case node.Name
-                    Case "nd_folder"
-                        node.ImageKey = "for_treeview_folder_512.png"
-                        node.SelectedImageKey = "for_treeview_folder_512.png"
-                    Case "nd_file"
-                        node.ImageKey = "for_treeview_record_blue_512.png"
-                        node.SelectedImageKey = "for_treeview_record_grayred_512.png"
+                    Case tTreeview.NodeFolderDashboard
+                        node.ImageKey = tTreeview.ImageDashboard
+                        node.SelectedImageKey = tTreeview.ImageDashboardSelected
+                    Case tTreeview.NodeFolder
+                        node.ImageKey = tTreeview.ImageFolder
+                        node.SelectedImageKey = tTreeview.ImageFolderSelected
+                    Case tTreeview.NodeFile
+                        node.ImageKey = tTreeview.ImageFile
+                        node.SelectedImageKey = tTreeview.ImageFileSelected
                 End Select
 
                 ApplyNodeIcons(node.Nodes) ' Recursively apply icons to child nodes
@@ -871,7 +893,15 @@ Namespace UI.Canvas
                 ElseIf CBool(.Rows(0).Item("module_ismaintenance")) Then
                     St_mainframe.Items(0).Text = "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator."
                     Bridge.Writelog.Sendlog("""message"" : """ & varDataProperties.EmployeeFirstName & " trying to open Under Maintenance Module " & commandcode.ToUpper.Trim & """,", "Warning")
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator.", LibApp.Ingrid.Global.PopupType.ModuleUnderMaintenance, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+
+                    With varDataProperties
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "[" & commandcode.ToUpper.Trim & "] module is under maintenance. Please contact your administrator."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.ModuleUnderMaintenance
+                        .IngridDecisionSubtitle = String.Empty
+                    End With
+
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Information, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     System.Media.SystemSounds.Beep.Play()
                     Return
                 ElseIf Not (varUserAccess.User(varDataProperties, St_mainframe)) Then ''' Check User Access
@@ -895,12 +925,17 @@ Namespace UI.Canvas
         Private Function LoginClicked() As Boolean
             ' Check if user data is available. If no user data is found, it indicates that the user is not logged in, and the login form is displayed to prompt the user for credentials. The login form is configured with appropriate properties such as form image, window name, title, subtitle, and dialog behavior. The Display function is called to show the login form to the user.
             If varDatasetIngrid.Tables(dtUserData).Rows.Count = 0 Then
-                Frm_login = New UI.Canvas.FRMlogin
-                varDataProperties.IngridFormImage = ImageDb.Main.ImageLibrary.LOGIN_ICON
-                varDataProperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-                varDataProperties.IngridFormTitle = "Sign In"
-                varDataProperties.IngridFormSubtitle = "Please enter your credentials to access the application"
-                varDataProperties.IngridFormIsDialog = True
+                With varDataProperties
+                    .IngridFormImage = ImageDb.Main.ImageLibrary.LOGIN_ICON
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridFormTitle = "Sign In"
+                    .IngridFormSubtitle = "Please enter your credentials to access the application"
+                    .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 420)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 350)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                End With
+                Frm_login = New UI.Canvas.FRMlogin(varDataProperties)
                 Display(Frm_login,, varDataProperties)
             End If
 
@@ -920,7 +955,17 @@ Namespace UI.Canvas
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LogoutClicked()
-            If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to end your session now?", LibApp.Ingrid.Global.PopupType.Logout, "Please confirm your action", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to end your session now?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Logout
+                .IngridDecisionSubtitle = "Please confirm your action"
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 Bridge.Writelog.Sendlog("""message"" : " & varDataProperties.EmployeeFirstName & " is logout."",", "Information")
                 ' Call SystemLogout to update the UI and clear data for logout
                 Call SystemLogout()
@@ -1092,18 +1137,20 @@ Namespace UI.Canvas
                 End If
 
                 PnlStorage.Visible = IsPanelVisible(CInt(.Rows(0).Item(tSettings.C_SettingsShowStorage)), CBool(varDataProperties.AllParameters(tIngrid.P_UserIsRoot)))
-                PnlStorage.Height = 158
+                PnlStorage.Height = CMCv.DpiHelper.PixelScale(Me, 170)
                 If (PnlStorage.Visible) Then
-                    varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
-                    pgDataStorage.Maximum = varFreespace
-                    varDatacurrentsize = CInt(LibSQL.CMDapp.StorageSense.DataCurrentSize(varDataProperties.ConnectionDatabaseName))
-                    pgDataStorage.Value = varDatacurrentsize
-                    lblDataStorage.Text = String.Format("{0} / {1}", IIf(varDatacurrentsize < 1024, varDatacurrentsize & " MB", Math.Round((varDatacurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
-                    varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
-                    pgFileStorage.Maximum = varFreespace
-                    varFilecurrentsize = CInt(LibSQL.CMDapp.StorageSense.FileCurrentSize(varDataProperties))
-                    pgFileStorage.Value = varFilecurrentsize
-                    lblFileStorage.Text = String.Format("{0} / {1}", IIf(varFilecurrentsize < 1024, varFilecurrentsize & " MB", Math.Round((varFilecurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
+                    With varDatasetIngrid.Tables(dtSettings)
+                        varFreespace = (CInt(.Rows(0).Item(tSettings.C_SettingsDatabaseMaxSize)) * 1024 * 1024) ' Convert GB to MB for progress bar maximum
+                        pgDataStorage.Maximum = varFreespace
+                        varDatacurrentsize = CInt(LibSQL.CMDapp.StorageSense.DataCurrentSize(varDataProperties))
+                        pgDataStorage.Value = varDatacurrentsize
+                        lblDataStorage.Text = String.Format("{0} / {1}", IIf(varDatacurrentsize < 1024, varDatacurrentsize & " MB", Math.Round((varDatacurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024 / 1024), 2) & " GB")
+                    End With
+                    'varFreespace = CInt(LibSQL.CMDapp.StorageSense.MaxSize(varDataProperties.ConnectionDatabaseName, LibSQL.CMDapp.StorageSense.DBSizeType.FreeSpace))
+                    'pgFileStorage.Maximum = varFreespace
+                    'varFilecurrentsize = CInt(LibSQL.CMDapp.StorageSense.FileCurrentSize(varDataProperties))
+                    'pgFileStorage.Value = varFilecurrentsize
+                    'lblFileStorage.Text = String.Format("{0} / {1}", IIf(varFilecurrentsize < 1024, varFilecurrentsize & " MB", Math.Round((varFilecurrentsize / 1024), 2) & " GB"), Math.Round((varFreespace / 1024), 2) & " GB")
                 End If
             End With
         End Sub

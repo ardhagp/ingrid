@@ -4,6 +4,17 @@
         Public Event EventRecordSaved()
         Private WithEvents ComponentMainframeMenu As New CMCv.UI.View.MenuStrip
 
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            InitializeComponent()
+
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Function CheckInvalidInput() As Boolean
@@ -89,7 +100,14 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub ComponentMainframeMenu_EventFileUndo() Handles ComponentMainframeMenu.EventFileUndoAll
-            If Decision(My.Application.Info.AssemblyName, "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.UndoChanges, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.UndoChanges
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If (varDataProperties.CompanyIsNew) Then
                     TxtCode.Clear()
                     TxtName.Clear()
@@ -115,52 +133,68 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
-            If CheckInvalidInput() Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Unable to save your record." & Environment.NewLine & "Please verify that the Company Code, Company Name, Search Term1 and Search Term2 fields have been entered correctly.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
             With varDataProperties
+                If CheckInvalidInput() Then
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "Unable to save your record." & Environment.NewLine &
+                                                 "Please verify that the Company Code, Company Name, Search Term1 and Search Term2 fields have been entered correctly."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+                    .IngridDecisionSubtitle = String.Empty
+
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
+
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
                 SetValue(.AllParameters, tCompany.P_CompanyCode, TxtCode.XOSqlText)
                 SetValue(.AllParameters, tCompany.P_CompanyName, TxtName.XOSqlText)
                 SetValue(.AllParameters, tCompany.P_CompanySearchTerm1, IIf(TxtSearchTerm1.XOSqlText = String.Empty OrElse TxtSearchTerm1.XOSqlText = "", DBNull.Value, TxtSearchTerm1.XOSqlText))
                 SetValue(.AllParameters, tCompany.P_CompanySearchTerm2, IIf(TxtSearchTerm2.XOSqlText = String.Empty OrElse TxtSearchTerm2.XOSqlText = "", DBNull.Value, TxtSearchTerm2.XOSqlText))
                 SetValue(.AllParameters, tCompany.P_CompanyDescription, IIf(TxtDescription.XOSqlText = String.Empty OrElse TxtDescription.XOSqlText = "", DBNull.Value, TxtDescription.XOSqlText))
+
+                If (varDataProperties.AllParameters(tCompany.P_CompanyCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tCompany.P_CompanyName).ToString = String.Empty) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                                          "Ensure that the Company Code and Company Name fields are properly filled in."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                ElseIf ((varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                                          "This Company Code is already registered."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                ElseIf (Not (varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
+                    varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine & "The Company Code cannot be used because it is already assigned to another company."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Call ClearParameters()
+                    Return
+                End If
+
+                If CMDccin.Editor.PushData(varDataProperties) Then
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                    RaiseEvent EventRecordSaved()
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
+
+                If ChkAddNew.Checked Then
+                    TxtCode.Clear()
+                    TxtName.Clear()
+                    TxtSearchTerm1.Clear()
+                    TxtSearchTerm2.Clear()
+                    TxtDescription.Clear()
+                    TxtCode.Focus()
+                Else
+                    Call ClearParameters()
+                    Me.Close()
+                End If
             End With
-
-            If (varDataProperties.AllParameters(tCompany.P_CompanyCode).ToString = String.Empty) OrElse (varDataProperties.AllParameters(tCompany.P_CompanyName).ToString = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Ensure that the Company Code and Company Name fields are properly filled in.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            ElseIf ((varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "This Company Code is already registered.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            ElseIf (Not (varDataProperties.CompanyIsNew) AndAlso (CMDccin.Editor.IsDuplicate(varDataProperties))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "The Company Code cannot be used because it is already assigned to another company.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Call ClearParameters()
-                Return
-            End If
-
-            If CMDccin.Editor.PushData(varDataProperties) Then
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-                RaiseEvent EventRecordSaved()
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
-
-            If ChkAddNew.Checked Then
-                TxtCode.Clear()
-                TxtName.Clear()
-                TxtSearchTerm1.Clear()
-                TxtSearchTerm2.Clear()
-                TxtDescription.Clear()
-                TxtCode.Focus()
-            Else
-                Call ClearParameters()
-                Me.Close()
-            End If
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>

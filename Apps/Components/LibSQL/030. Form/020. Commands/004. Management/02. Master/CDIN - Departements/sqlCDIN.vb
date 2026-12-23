@@ -73,24 +73,30 @@
         Public Shared Function CheckGranularity(dataproperties As LibApp.Ingrid.Global.Properties, datasetname As System.Data.DataSet) As Boolean
             Dim varHasChild As Boolean = True
             Try
-                If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                    varQuery = $"select now() as `timestamp`, " &
-                               $"(select count(*) " &
-                               $"from " &
-                               $"v_cdin_granularity_post " &
-                               $"where " &
-                               $"{tPosition.C_PositionDepartment} = {tDepartment.P_DepartmentId} limit 0,1) as `relation1`;"
-                    datasetname = varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varQuery, datasetname, consTableName, dataproperties.AllParameters)
-                End If
-
-                If datasetname.Tables(consTableName).Rows.Count > 0 Then
-                    If Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1")) > 0 Then
-                        Decision(My.Application.Info.AssemblyName.ToUpper, $"The department has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1"))} related record(s) in [POST] Position module.", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                        varHasChild = True
-                    Else
-                        varHasChild = False
+                With dataproperties
+                    If .ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                        varQuery = $"select now() as `timestamp`, " &
+                                   $"(select count(*) " &
+                                   $"from " &
+                                   $"v_cdin_granularity_post " &
+                                   $"where " &
+                                   $"{tPosition.C_PositionDepartment} = {tDepartment.P_DepartmentId} limit 0,1) as `relation1`;"
+                        datasetname = varDatabaseEngineMysql.FillDataSet(dataproperties, .ConnectionDatabaseName, varQuery, datasetname, consTableName, .AllParameters)
                     End If
-                End If
+
+                    If datasetname.Tables(consTableName).Rows.Count > 0 Then
+                        If Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1")) > 0 Then
+                            .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                            .IngridDecisionMessage = $"The department has {Convert.ToInt32(datasetname.Tables(consTableName).Rows(0).Item("relation1"))} related record(s) in [POST] Position module."
+                            .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                            .IngridDecisionSubtitle = String.Empty
+                            Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                            varHasChild = True
+                        Else
+                            varHasChild = False
+                        End If
+                    End If
+                End With
                 Return varHasChild
             Catch ex As Exception
                 Return True

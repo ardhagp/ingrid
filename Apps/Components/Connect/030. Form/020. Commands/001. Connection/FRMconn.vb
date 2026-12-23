@@ -119,15 +119,23 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub EventDataEdit() Handles COMmainframemenu.EventDataEdit
             Call GetRowID()
-            varDataProperties.ConnectionIsNew = False
 
-            If varDataProperties.ConnectionId Is "-1" Then
-                Decision(My.Application.Info.AssemblyName, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-            Else
-                FRMconn_editor = New FRMconnEditor
-                Display(FRMconn_editor, UI.Resource.ImageLibrary.EDIT_ICON, "INGRID - CONNECTION SETTINGS", "Update Record", "Update connection", True)
-            End If
-            XOStatus.Text = String.Empty
+            With varDataProperties
+                .ConnectionIsNew = False
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+
+                If .ConnectionId Is "-1" Then
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                Else
+                    FRMconn_editor = New FRMconnEditor
+                    Display(FRMconn_editor, UI.Resource.ImageLibrary.EDIT_ICON, "INGRID - CONNECTION SETTINGS", "Update Record", "Update connection", True)
+                End If
+                XOStatus.Text = String.Empty
+            End With
+
         End Sub
 
         ''' <summary>
@@ -136,8 +144,16 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataDelete() Handles COMmainframemenu.EventDataDelete
             Call GetRowID()
+
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If varDataProperties.ConnectionId Is "-1" Then
-                Decision(My.Application.Info.AssemblyName, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 varDataProperties.ConnectionIsNew = False
 
@@ -156,7 +172,12 @@
 
                     varMessage.AppendLine(varLine)
 
-                    If Decision("INGRID - CONNECTION SETTINGS", Convert.ToString(varMessage), LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                    varDataProperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    varDataProperties.IngridDecisionMessage = Convert.ToString(varMessage)
+                    varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                    varDataProperties.IngridDecisionSubtitle = String.Empty
+
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
                         If (CMDconn.View.DeleteData(Convert.ToString(varDataProperties.ConnectionId))) Then
                             Call GetData(True)
                             XOStatus.Text = "Success"

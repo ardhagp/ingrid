@@ -1,4 +1,6 @@
-﻿Namespace UI
+﻿Imports System.Windows.Forms.DataVisualization.Charting
+
+Namespace UI
     Module [Global]
         ''' <summary>
         ''' Activates the licenses for third-party components used in the application. This method retrieves the Syncfusion license key from the Bridge.Getkey.Syncfusion() method and registers it using the SyncfusionLicenseProvider.RegisterLicense() method. It is marked to be supported only on Windows platforms.
@@ -38,7 +40,10 @@
 
         Public varDataProperties As New LibApp.Ingrid.Global.Properties
 
-        'Dataset Tables
+        ' Components
+        Public tTreeview As New LibApp.Components.Treeview
+
+        ' Dataset Tables
         Public varDatasetIngrid As New Ingrid.UI.Dataset.ADSglobal
         Public dstTableName As New LibApp.Table.Dataset.Name
 
@@ -46,7 +51,7 @@
         Public Const dtModule As String = "SysModule"
         Public Const dtUserData As String = "UserData"
 
-        'Database Tables
+        ' Database Tables
         Public tIngrid As New LibApp.Table.Application.Ingrid
         Public tCompany As New LibApp.Table.Man.Company
         Public tDepartment As New LibApp.Table.Man.Department
@@ -308,6 +313,8 @@
                     Throw New ArgumentNullException(NameOf(formname), "Form name cannot be null.")
                 End If
 
+                formname.Width = dataproperties.IngridFormWidth
+                formname.Height = dataproperties.IngridFormHeight
                 formname.Text = If(dataproperties.IngridWindowName, String.Empty).Trim
                 formname.XOFormTitle.Text = If(dataproperties.IngridFormTitle, String.Empty).Trim
                 formname.XOSubtitle.Text = If(dataproperties.IngridFormSubtitle, String.Empty).Trim
@@ -326,23 +333,21 @@
                     formname.WindowState = FormWindowState.Maximized
                     formname.Focus()
                 ElseIf parentframe IsNot Nothing Then
+                    'formname.WindowState = FormWindowState.Maximized
                     formname.Visible = False
-                    formname.WindowState = FormWindowState.Maximized
-                    ' Activate MDI if device is desktop
-                    If varDevice = CMCv.Device.DeviceFormFactor.Desktop Then
-                        formname.MdiParent = parentframe
-                        formname.Visible = True
-                        formname.Show()
-                    Else
-                        formname.Visible = True
-                        formname.ShowDialog()
-                    End If
+                End If
+
+                ' Activate MDI if device is desktop
+                If (varDevice = CMCv.Device.DeviceFormFactor.Desktop) AndAlso (parentframe IsNot Nothing) Then
+                    formname.MdiParent = parentframe
+                    formname.Visible = True
+                    formname.Show()
+                ElseIf varDevice = CMCv.Device.DeviceFormFactor.Desktop Then
+                    formname.Visible = True
+                    formname.Show()
                 Else
-                    If varDevice = CMCv.Device.DeviceFormFactor.Desktop Then
-                        formname.Show()
-                    Else
-                        formname.ShowDialog()
-                    End If
+                    formname.Visible = True
+                    formname.ShowDialog()
                 End If
 
                 With dataproperties
@@ -384,8 +389,12 @@
         ''' <param name="buttontype">The type of buttons to be displayed in the message box.</param>
         ''' <returns>The result of the dialog box interaction, indicating which button was pressed by the user.</returns>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Function Decision(windowtitle As String, message As String, title As LibApp.Ingrid.Global.PopupType, subtitle As String, messageicon As CMCv.UI.Canvas.FRMdialogbox.MessageIcon, buttontype As CMCv.UI.Canvas.FRMdialogbox.MessageTypes) As DialogResult
-            FRMmsg = New CMCv.UI.Canvas.FRMdialogbox(windowtitle, message, title, subtitle, messageicon, buttontype)
+        Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon, buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As DialogResult
+            With dataproperties
+                .IngridButtonHeight = If(.IngridButtonHeight > 0, .IngridButtonHeight, 52)
+                FRMmsg = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
+            End With
+
             Dim result As System.Windows.Forms.DialogResult = FRMmsg.ShowDialog()
             FRMmsg.Dispose()
             Return result

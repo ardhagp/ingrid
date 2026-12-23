@@ -40,10 +40,6 @@
             ' 
             XOFormTitle.Location = New System.Drawing.Point(88, 10)
             ' 
-            ' pnl_
-            ' 
-            pnl_.Size = New System.Drawing.Size(1307, 110)
-            ' 
             ' XOPanel
             ' 
             XOPanel.AutoScroll = False

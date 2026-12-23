@@ -7,68 +7,76 @@ Namespace UI.Canvas
 
         <SupportedOSPlatform("windows")>
         Private Sub BtnProcess_Click(sender As Object, e As EventArgs) Handles Btn_Process.Click
-            If varStep = 1 Then
-                If Txt_Company.XOIsBlank OrElse Txt_Department.XOIsBlank OrElse Txt_Position.XOIsBlank OrElse Txt_EmployeeName.XOIsBlank OrElse Txt_EmployeeID.XOIsBlank Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Fields below cannot be empty" & Environment.NewLine &
-                         "☑ Company" & Environment.NewLine &
-                         "☑ Department" & Environment.NewLine &
-                         "☑ Posisiton" & Environment.NewLine &
-                         "☑ Employee Name" & Environment.NewLine &
-                         "☑ Employee ID",
-                LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    If (Txt_Company.XOIsBlank) Then
-                        Txt_Company.Focus()
-                    ElseIf (Txt_Department.XOIsBlank) Then
-                        Txt_Department.Focus()
-                    ElseIf (Txt_Position.XOIsBlank) Then
-                        Txt_Position.Focus()
-                    ElseIf (Txt_EmployeeName.XOIsBlank) Then
-                        Txt_EmployeeName.Focus()
-                    Else
-                        Txt_EmployeeID.Focus()
-                    End If
-                    Return
-                End If
-                'FirstRecord.CompanyID = CMCv.Security.Encrypt.MD5(Txt_Company.Text.ToUpper)
-                'FirstRecord.CompanyName = Txt_Company.Text.ToUpper
-                'FirstRecord.CompanyCode = CMCv.Security.Encrypt.CRC32(Txt_Company.Text.ToUpper)
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
 
-                'Field_Record.Field02 = CMCv.Security.Encrypt.MD5(Txt_Department.Text.ToUpper)
-                'Field_Record.Field03 = CMCv.Security.Encrypt.MD5(Txt_Position.Text.ToUpper)
-                'Field_Record.Field04 = CMCv.Security.Encrypt.MD5(Txt_EmployeeID.Text.ToUpper)
-                Gbx_Company.Visible = False
-                Gbx_Login.Visible = True
-                varStep += 1
-                Lbl_Step.Text = $"Step {varStep} :"
-                Btn_Close.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
-                Btn_Close.Text = "&Prev"
-            ElseIf varStep = 2 Then
-                If (Txt_Username.XOIsBlank) OrElse (Txt_Password.XOIsBlank) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Username cannot be empty", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    If (Txt_Username.XOIsBlank) Then
-                        Txt_Username.Focus()
-                    Else
+                If varStep = 1 Then
+                    If Txt_Company.XOIsBlank OrElse Txt_Department.XOIsBlank OrElse Txt_Position.XOIsBlank OrElse Txt_EmployeeName.XOIsBlank OrElse Txt_EmployeeID.XOIsBlank Then
+                        .IngridDecisionMessage = "Fields below cannot be empty" & Environment.NewLine &
+                                                 "☑ Company" & Environment.NewLine &
+                                                 "☑ Department" & Environment.NewLine &
+                                                 "☑ Posisiton" & Environment.NewLine &
+                                                 "☑ Employee Name" & Environment.NewLine &
+                                                 "☑ Employee ID"
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        If (Txt_Company.XOIsBlank) Then
+                            Txt_Company.Focus()
+                        ElseIf (Txt_Department.XOIsBlank) Then
+                            Txt_Department.Focus()
+                        ElseIf (Txt_Position.XOIsBlank) Then
+                            Txt_Position.Focus()
+                        ElseIf (Txt_EmployeeName.XOIsBlank) Then
+                            Txt_EmployeeName.Focus()
+                        Else
+                            Txt_EmployeeID.Focus()
+                        End If
+                        Return
+                    End If
+                    'FirstRecord.CompanyID = CMCv.Security.Encrypt.MD5(Txt_Company.Text.ToUpper)
+                    'FirstRecord.CompanyName = Txt_Company.Text.ToUpper
+                    'FirstRecord.CompanyCode = CMCv.Security.Encrypt.CRC32(Txt_Company.Text.ToUpper)
+
+                    'Field_Record.Field02 = CMCv.Security.Encrypt.MD5(Txt_Department.Text.ToUpper)
+                    'Field_Record.Field03 = CMCv.Security.Encrypt.MD5(Txt_Position.Text.ToUpper)
+                    'Field_Record.Field04 = CMCv.Security.Encrypt.MD5(Txt_EmployeeID.Text.ToUpper)
+                    Gbx_Company.Visible = False
+                    Gbx_Login.Visible = True
+                    varStep += 1
+                    Lbl_Step.Text = $"Step {varStep} :"
+                    Btn_Close.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Default
+                    Btn_Close.Text = "&Prev"
+                ElseIf varStep = 2 Then
+                    If (Txt_Username.XOIsBlank) OrElse (Txt_Password.XOIsBlank) Then
+                        .IngridDecisionMessage = "Username cannot be empty"
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        If (Txt_Username.XOIsBlank) Then
+                            Txt_Username.Focus()
+                        Else
+                            Txt_Password.Focus()
+                        End If
+                        Return
+                    End If
+                    If Txt_Password.XOPasswordStrengthScore < 70 Then
+                        .IngridDecisionMessage = "Your password is not strong enough!"
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                         Txt_Password.Focus()
+                        Return
                     End If
-                    Return
-                End If
-                If Txt_Password.XOPasswordStrengthScore < 70 Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Your password is not strong enough!", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    Txt_Password.Focus()
-                    Return
-                End If
-                Gbx_Company.Visible = False
-                Gbx_Login.Visible = False
-                Gbx_Modules.Visible = True
-                varStep += 1
-                Lbl_Step.Text = $"Step {varStep} :"
-            ElseIf varStep = 3 Then
-                'TODO: Continue next step, open SQLite Database for App_Settings.db
-                'ERL.
+                    Gbx_Company.Visible = False
+                    Gbx_Login.Visible = False
+                    Gbx_Modules.Visible = True
+                    varStep += 1
+                    Lbl_Step.Text = $"Step {varStep} :"
+                ElseIf varStep = 3 Then
+                    'TODO: Continue next step, open SQLite Database for App_Settings.db
+                    'ERL.
 
-                varStep += 1
-                Lbl_Step.Text = $"Step {varStep} :"
-            End If
+                    varStep += 1
+                    Lbl_Step.Text = $"Step {varStep} :"
+                End If
+            End With
         End Sub
 
         <SupportedOSPlatform("windows")>
@@ -131,8 +139,15 @@ Namespace UI.Canvas
 
         <SupportedOSPlatform("windows")>
         Private Sub BtnClose_Click(sender As Object, e As EventArgs) Handles Btn_Close.Click
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Are you sure you want to exit the First Guide?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Confirmation
+                .IngridDecisionSubtitle = "Proceeding will close both this guide and the application."
+            End With
+
             If varStep = 1 Then
-                If Decision(My.Application.Info.AssemblyName.ToUpper, "Are you sure you want to exit the First Guide?", LibApp.Ingrid.Global.PopupType.Confirmation, "Proceeding will close both this guide and the application.", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = MsgBoxResult.Yes Then
+                If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = MsgBoxResult.Yes Then
                     Environment.Exit(0)
                 Else
                     Me.Close()

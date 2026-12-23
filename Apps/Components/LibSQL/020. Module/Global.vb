@@ -47,8 +47,11 @@
     ''' <param name="buttontype">The type of buttons to be displayed in the message box.</param>
     ''' <returns>The result of the dialog box interaction, indicating which button was pressed by the user.</returns>
     <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-    Public Function Decision(windowtitle As String, message As String, title As LibApp.Ingrid.Global.PopupType, subtitle As String, messageicon As CMCv.UI.Canvas.FRMdialogbox.MessageIcon, ByVal buttontype As CMCv.UI.Canvas.FRMdialogbox.MessageTypes) As System.Windows.Forms.DialogResult
-        MSG = New CMCv.UI.Canvas.FRMdialogbox(windowtitle, message, title, subtitle, messageicon, buttontype)
+    Public Function Decision(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As CMCv.UI.Canvas.FRMdialogBox.MessageIcon, ByVal buttontype As CMCv.UI.Canvas.FRMdialogBox.MessageTypes) As System.Windows.Forms.DialogResult
+        With dataproperties
+            .IngridButtonHeight = If(.IngridButtonHeight > 0, .IngridButtonHeight, 52)
+        End With
+        MSG = New CMCv.UI.Canvas.FRMdialogBox(dataproperties, messageicon, buttontype)
         Dim result As System.Windows.Forms.DialogResult = MSG.ShowDialog()
         MSG.Dispose()
         Return result

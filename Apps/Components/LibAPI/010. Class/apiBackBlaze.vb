@@ -1,7 +1,3 @@
-Imports Amazon.S3.Model
-Imports Amazon.Runtime
-Imports Amazon.S3
-
 Namespace Api
     ''' <summary>
     ''' The BackblazeB2 class provides functionality to interact with the Backblaze B2 cloud storage service using the AWS SDK for .NET. It allows users to upload files to a specified bucket in Backblaze B2. The class implements IDisposable to ensure proper resource management and cleanup of the Amazon S3 client.
@@ -9,7 +5,7 @@ Namespace Api
     Public Class BackblazeB2
         Implements IDisposable
 
-        Private ReadOnly AWSCredentials As BasicAWSCredentials
+        Private ReadOnly AWSCredentials As Amazon.Runtime.BasicAWSCredentials
         Private ReadOnly AWSClient As Amazon.S3.AmazonS3Client
         Private disposedValue As Boolean
 
@@ -25,13 +21,13 @@ Namespace Api
         End Function
 
         Private Sub New(accessKey As String, secretkey As String, serviceurl As String)
-            Dim varAwsConfig As New AmazonS3Config With {
+            Dim varAwsConfig As New Amazon.S3.AmazonS3Config With {
                 .ServiceURL = serviceurl,
                 .ForcePathStyle = True
             }
 
-            AWSCredentials = New BasicAWSCredentials(accessKey, secretkey)
-            AWSClient = New AmazonS3Client(AWSCredentials, varAwsConfig)
+            AWSCredentials = New Amazon.Runtime.BasicAWSCredentials(accessKey, secretkey)
+            AWSClient = New Amazon.S3.AmazonS3Client(AWSCredentials, varAwsConfig)
         End Sub
 
         ''' <summary>
@@ -43,13 +39,13 @@ Namespace Api
         ''' <returns>A Task representing the asynchronous upload operation.</returns>
         Public Async Function Upload(bucketname As String, key As String, filepath As String) As Task(Of Boolean)
             Try
-                Dim varAwsRequest As New PutObjectRequest With {
+                Dim varAwsRequest As New Amazon.S3.Model.PutObjectRequest With {
                 .BucketName = bucketname,
                 .Key = key,
                 .FilePath = filepath
                 }
 
-                Dim varAwsResponse As PutObjectResponse
+                Dim varAwsResponse As Amazon.S3.Model.PutObjectResponse
                 varAwsResponse = Await AWSClient.PutObjectAsync(varAwsRequest)
                 Return varAwsResponse.HttpStatusCode = System.Net.HttpStatusCode.OK
             Catch ex As Exception
@@ -65,7 +61,7 @@ Namespace Api
         ''' <returns>True if deletion succeeded.</returns>
         Public Async Function DeleteAsync(bucketname As String, key As String) As Task(Of Boolean)
             Try
-                Dim deleteRequest As New DeleteObjectRequest With {
+                Dim deleteRequest As New Amazon.S3.Model.DeleteObjectRequest With {
                 .BucketName = bucketname,
                 .Key = key
                 }
@@ -88,12 +84,30 @@ Namespace Api
         ''' <param name="bucketname">The name of the Backblaze B2 bucket.</param>
         ''' <returns>Total bytes stored in the bucket.</returns>
         Public Async Function GetCurrentUsageAsync(bucketname As String) As Task(Of Long)
-            Dim request As New ListObjectsV2Request With {
+            '        Dim request As New Amazon.S3.Model.ListObjectsV2Request With {
+            '    .BucketName = bucketname
+            '}
+            ' Old code commented out for reference
+            'Dim totalBytes As Long = 0
+            'Dim response As Amazon.S3.Model.ListObjectsV2Response
+
+            'response = Await AWSClient.ListObjectsV2Async(request)
+
+            'For Each obj In response.S3Objects
+            '    totalBytes += obj.Size.GetValueOrDefault(0)
+            'Next
+
+            'Return totalBytes
+
+            ' New code
+            Dim totalBytes As Long = 0
+            Dim continuationToken As String = Nothing
+
+            Dim request As New Amazon.S3.Model.ListObjectsV2Request With {
         .BucketName = bucketname
     }
 
-            Dim totalBytes As Long = 0
-            Dim response As ListObjectsV2Response
+            Dim response As Amazon.S3.Model.ListObjectsV2Response
 
             response = Await AWSClient.ListObjectsV2Async(request)
 
@@ -103,7 +117,6 @@ Namespace Api
 
             Return totalBytes
         End Function
-
 
         ''' <summary>
         ''' Disposes of the resources used by the BackblazeB2 class. This method is called when the object is no longer needed and ensures that the Amazon S3 client and other resources are properly released. It implements the IDisposable interface to allow for deterministic cleanup of resources.

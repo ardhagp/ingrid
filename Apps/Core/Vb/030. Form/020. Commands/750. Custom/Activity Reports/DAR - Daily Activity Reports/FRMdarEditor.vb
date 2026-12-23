@@ -4,7 +4,6 @@ Imports System.Text
 
 Namespace UI.Canvas
     Public Class FRMdarEditor
-#Region "Declaration"
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
         Private Frm_dar_SinglePhotoViewer As FRMaddinsDARsinglePhotoViewer
         Private Frm_dar_SinglePDFViewer As FRMaddinsDARsinglePDFViewer
@@ -27,9 +26,7 @@ Namespace UI.Canvas
         Private Const pCustomActivityTimeEnd As String = "@CustomActivityTimeEnd"
         Private Const pCustomActivityContent As String = "@CustomActivityContent"
         Private Const pCustomActivityFeedback As String = "@CustomActivityFeedback"
-#End Region
 
-#Region "Sub Collections"
         <SupportedOSPlatform("windows")>
         Private Sub GetAffectedArea()
             CMDdar.Editor.GetAffectedArea(varDataProperties, CboArea)
@@ -82,13 +79,7 @@ Namespace UI.Canvas
                 DgnFileList.Rows.Add(varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_id"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_filename"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_tag"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_datetime"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_content"), "", varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_uploader"))
             Next
         End Sub
-#End Region
 
-#Region "Function Collections"
-
-#End Region
-
-#Region "Form Events"
         Public Sub New()
 
             ' This call is required by the designer.
@@ -146,18 +137,21 @@ Namespace UI.Canvas
             DtpStart.MaxDate = DtpEnd.Value
             DtpEnd.MinDate = DtpStart.Value
         End Sub
-#End Region
 
-#Region "Component Events"
         <SupportedOSPlatform("windows")>
         Private Sub BtnGetContent_Click(sender As Object, e As EventArgs) Handles BtnGETContent.Click
-            If Not (varDataProperties.CustomDailyActivityIsNew) Then
-                If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to replace Description with template content?", LibApp.Ingrid.Global.PopupType.Question, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to replace Description with template content?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
+                If Not (.CustomDailyActivityIsNew) Then
+                    If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                        TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
+                    End If
+                Else
                     TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
                 End If
-            Else
-                TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
-            End If
+            End With
         End Sub
 
         <SupportedOSPlatform("windows")>
@@ -179,8 +173,15 @@ Namespace UI.Canvas
 
             Call CheckAllInput()
 
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                         "Make sure you have Start Time, End Time, Area Affected, Activity Template selected and Description are properly filled."
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+            End With
+
             If (TxtContent.Text = String.Empty) OrElse (CboArea.Items.Count = 0) OrElse (CboTemplate.Items.Count = 0) OrElse (MebStart.Text = String.Empty) OrElse (MebEnd.Text = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Make sure you have Start Time, End Time, Area Affected, Activity Template selected and Description are properly filled.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 
@@ -189,8 +190,11 @@ Namespace UI.Canvas
             varActivityStartDate = CDate(varActivityStartString)
             varActivityEndDate = CDate(varActivityEndString)
 
+            varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
+                                                      "Start Time should be less than End Time."
+
             If (varActivityStartDate > varActivityEndDate) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "Cannot save your record." & Environment.NewLine & "Start Time should be less than End Time.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Return
             End If
 
@@ -271,19 +275,24 @@ Namespace UI.Canvas
             CMDdar.Editor.GetRowValue(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DtpStart, MebStart, DtpEnd, MebEnd, CboArea, CboTemplate, TxtContent, TxtFeedback)
             Call LoadAttachment()
         End Sub
-#End Region
 
         <SupportedOSPlatform("windows")>
         Private Sub CboTemplate_KeyDown(sender As Object, e As KeyEventArgs) Handles CboTemplate.KeyDown
-            If e.KeyCode = Keys.Enter Then
-                If Not (varDataProperties.CustomDailyActivityIsNew) Then
-                    If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to replace Description with template content?", LibApp.Ingrid.Global.PopupType.Question, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to replace Description with template content?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
+
+                If e.KeyCode = Keys.Enter Then
+                    If Not (.CustomDailyActivityIsNew) Then
+                        If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                            TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
+                        End If
+                    Else
                         TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
                     End If
-                Else
-                    TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
                 End If
-            End If
+            End With
         End Sub
 
         <SupportedOSPlatform("windows")>
@@ -299,11 +308,20 @@ Namespace UI.Canvas
         <SupportedOSPlatform("windows")>
         Private Sub BtnAddPhoto_Click(sender As Object, e As EventArgs) Handles BtnAddPhoto.Click
             Try
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
                 If TxtPhotoPath.Text.Trim = String.Empty Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Plase pick your photo first.", LibApp.Ingrid.Global.PopupType.NoFileSelected, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    varDataProperties.IngridDecisionMessage = "Plase pick your photo first."
+                    varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 ElseIf Not CMCv.OperatingSystem.File.Info.IsExists(TxtPhotoPath.Text) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Your photo cannot be found.", LibApp.Ingrid.Global.PopupType.FileNotFound, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    varDataProperties.IngridDecisionMessage = "Your photo cannot be found."
+                    varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 ElseIf Not (CMCv.OperatingSystem.File.Upload.IsAllowedSize(TxtPhotoPath.Text, varMaxUploadSizePhoto, True)) Then
                     Return
@@ -339,11 +357,18 @@ Namespace UI.Canvas
         <SupportedOSPlatform("windows")>
         Private Sub BtnPeekPhoto_Click(sender As Object, e As EventArgs) Handles BtnPeekPhoto.Click
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionSubtitle = String.Empty
+
                 If TxtPhotoPath.Text.Trim = String.Empty Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Plase pick your photo first.", LibApp.Ingrid.Global.PopupType.NoFileSelected, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "Plase pick your photo first."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 ElseIf Not CMCv.OperatingSystem.File.Info.IsExists(TxtPhotoPath.Text) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Your photo cannot be found.", LibApp.Ingrid.Global.PopupType.FileNotFound, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "Your photo cannot be found."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -361,7 +386,13 @@ Namespace UI.Canvas
         Private Sub DgnPictureList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnPictureList.CellContentClick
             Dim varSendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
 
-            If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to remove selected photo?", LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to remove selected photo?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+            End With
+
+            If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If DgnPictureList.CurrentRow.Cells("photo_status").Value IsNot "Add" Then
                     varExtendedQuery += String.Format("delete from db_universe_erp_file.dbo.sto_file where [file_id] = '{0}';", DgnPictureList.CurrentRow.Cells("photo_id").Value)
                 End If
@@ -406,11 +437,18 @@ Namespace UI.Canvas
         <SupportedOSPlatform("windows")>
         Private Sub BtnPeekFile_Click(sender As Object, e As EventArgs) Handles BtnPeekFile.Click
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionSubtitle = String.Empty
+
                 If TxtFilePath.Text.Trim = String.Empty Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Plase pick your file first.", LibApp.Ingrid.Global.PopupType.NoFileSelected, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "Plase pick your file first."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 ElseIf Not (CMCv.OperatingSystem.File.Info.IsExists(TxtFilePath.Text)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Your file cannot be found.", LibApp.Ingrid.Global.PopupType.FileNotFound, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "Your file cannot be found."
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -426,15 +464,24 @@ Namespace UI.Canvas
         <SupportedOSPlatform("windows")>
         Private Sub BtnAddFile_Click(sender As Object, e As EventArgs) Handles BtnAddFile.Click
             Try
-                If TxtFilePath.Text.Trim = String.Empty Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Plase pick your PDF file first.", LibApp.Ingrid.Global.PopupType.NoFileSelected, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    Return
-                ElseIf Not (CMCv.OperatingSystem.File.Info.IsExists(TxtFilePath.Text)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Your file cannot be found.", LibApp.Ingrid.Global.PopupType.FileNotFound, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                    Return
-                ElseIf Not (CMCv.OperatingSystem.File.Upload.IsAllowedSize(TxtFilePath.Text, varMaxUploadSizePDF, True)) Then
-                    Return
-                End If
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+
+
+                    If TxtFilePath.Text.Trim = String.Empty Then
+                        .IngridDecisionMessage = "Plase pick your PDF file first."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
+                    ElseIf Not (CMCv.OperatingSystem.File.Info.IsExists(TxtFilePath.Text)) Then
+                        .IngridDecisionMessage = "Your file cannot be found."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
+                    ElseIf Not (CMCv.OperatingSystem.File.Upload.IsAllowedSize(TxtFilePath.Text, varMaxUploadSizePDF, True)) Then
+                        Return
+                    End If
+                End With
 
                 Dim varRow As Object() = Nothing
                 Dim varDate As Date = Now
@@ -457,7 +504,14 @@ Namespace UI.Canvas
         Private Sub DgnFileList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnFileList.CellContentClick
             Dim varSendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
 
-            If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to remove selected file?", LibApp.Ingrid.Global.PopupType.Question, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to remove selected file?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If DgnFileList.CurrentRow.Cells("file_status").Value IsNot "Add" Then
                     varExtendedQuery += String.Format("delete from db_universe_erp_file.dbo.sto_file where [file_id] = '{0}';", DgnFileList.CurrentRow.Cells("file_id").Value)
                 End If
@@ -478,7 +532,14 @@ Namespace UI.Canvas
 
         <SupportedOSPlatform("windows")>
         Private Sub CommmsMenu_EventFileUndoAll() Handles Com_mms_Menu.EventFileUndoAll
-            If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to undo all changes?", LibApp.Ingrid.Global.PopupType.Question, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.YesNo) = DialogResult.Yes Then
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "Do you want to undo all changes?"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
+            If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
                 If (varDataProperties.CustomDailyActivityIsNew) Then
                     DtpStart.Value = Now.Date
                     DtpEnd.Value = Now.Date

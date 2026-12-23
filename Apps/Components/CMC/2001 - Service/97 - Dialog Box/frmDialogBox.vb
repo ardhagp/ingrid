@@ -4,18 +4,16 @@ Namespace UI.Canvas
     Public Class FRMdialogBox
         Inherits UI.Canvas.FRMstandardFooter
 
-#Region "Initialize"
         ''' <summary>
         ''' Custom Message Box
         ''' </summary>
         ''' <remarks></remarks>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New()
-
             ' This call is required by the designer.
             InitializeComponent()
 
             ' Add any initialization after the InitializeComponent() call.
-
         End Sub
 
         ''' <summary>
@@ -27,14 +25,28 @@ Namespace UI.Canvas
         ''' <param name="ButtonType">Type of buttons to be used.</param>
         ''' <remarks></remarks>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Sub New(windowtitle As String, message As String, title As LibApp.Ingrid.Global.PopupType, subtitle As String, messageicon As MessageIcon, buttontype As MessageTypes)
-
+        Public Sub New(dataproperties As LibApp.Ingrid.Global.Properties, messageicon As MessageIcon, buttontype As MessageTypes)
             ' This call is required by the designer.
             InitializeComponent()
 
             ' --- Message icon (choose image + backcolor once) ---
             Dim logoImg = CType(Nothing, System.Drawing.Image)
             Dim logoColor = System.Drawing.Color.Transparent
+
+            ' Form size
+            Me.Width = If(dataproperties.IngridFormWidth > 0, dataproperties.IngridFormWidth, Me.Width)
+            Me.Height = If(dataproperties.IngridFormHeight > 0, dataproperties.IngridFormHeight, Me.Height)
+
+            ' Button size
+            BtnYes.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnYes.Height)
+            BtnNo.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnNo.Height)
+            BtnOk.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOk.Height)
+            BtnCancel.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnCancel.Height)
+            BtnOkOnly.Height = If(dataproperties.IngridButtonHeight > 0, dataproperties.IngridButtonHeight, BtnOkOnly.Height)
+
+            ' Panel size
+            PnlBottomButtonOkOnly.Height = DpiHelper.PixelScale(Me, 64)
+            PnlBottomButtonYesNo.Height = DpiHelper.PixelScale(Me, 64)
 
             Select Case messageicon
                 Case MessageIcon.Alert
@@ -55,11 +67,11 @@ Namespace UI.Canvas
             Me.SLFLogo.BackColor = logoColor
 
             ' --- Title and subtitle (compute once, avoid repeated trims and checks) ---
-            Dim trimmedSubtitle = If(subtitle, String.Empty).Trim()
+            Dim trimmedSubtitle = If(dataproperties.IngridDecisionSubtitle, String.Empty).Trim()
             Dim headerText As String = String.Empty
             Dim defaultSubtitle As String = String.Empty
 
-            Select Case title
+            Select Case dataproperties.IngridDecisionTitle
                 Case LibApp.Ingrid.Global.PopupType.Alert
                     headerText = "Alert"
                     defaultSubtitle = "Please verify the parameters provided."
@@ -125,10 +137,9 @@ Namespace UI.Canvas
                     ' Keep default designer visibility if unknown
             End Select
 
-            TxtMessage.Text = message
-            Me.Text = windowtitle
+            TxtMessage.Text = dataproperties.IngridDecisionMessage
+            Me.Text = dataproperties.IngridWindowName
         End Sub
-#End Region
 
         Public Enum MessageTypes
             YesNo = 1

@@ -97,7 +97,14 @@
             Call GetRowID()
             varDataProperties.AccountGroupIsNew = False
             If Convert.ToString(Convert.ToString(varDataProperties.AccountGroupId)) = "-1" Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = String.Empty
+                End With
+
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 Frm_acgr_Editor = New FRMacgrEditor
                 With varDataProperties
@@ -114,11 +121,24 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CommmmsMenu_EventDataDelete() Handles Com_mms_Menu.EventDataDelete
             Call GetRowID()
+
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If Convert.ToString(Convert.ToString(varDataProperties.AccountGroupId)) = "-1" Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                varDataProperties.IngridDecisionMessage = "No record selected"
+                varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
-                varDataProperties.AccountGroupIsNew = False
-                If Decision(My.Application.Info.AssemblyName.ToUpper, "Do you want to delete this record?", LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
+                With varDataProperties
+                    .AccountGroupIsNew = False
+                    .IngridDecisionMessage = "Do you want to delete this record?"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                End With
+
+                If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
                     If (CMDacgr.View.DeleteData(varDataProperties, Convert.ToString(Convert.ToString(varDataProperties.AccountGroupId)))) Then
                         Call GetDataGrid(True)
                         UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"

@@ -111,42 +111,58 @@ Namespace UI.Canvas
         Private Sub BtnSave_Click(sender As Object, e As EventArgs) Handles BtnSave.Click
             Call CheckAllInput()
 
-            If ((varDataProperties.UserAccessIsNew) AndAlso (varDataProperties.AllParameters(pEmployeeId).ToString Is String.Empty)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varMessageCannotSave & Environment.NewLine & "Make sure you have Employee data selected.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            ElseIf (TxtUsername.XOSqlText = String.Empty) OrElse (TxtPassword.XOSqlText = String.Empty) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varMessageCannotSave & Environment.NewLine & "Make sure you have Username and Password properly filled.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            ElseIf ((varIsPWDChange) AndAlso (TxtPassword.TextLength < varMinPasswordLength)) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varMessageCannotSave & Environment.NewLine & "Make sure your Password meets the minimum criteria.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            ElseIf ((varDataProperties.UserAccessIsNew) AndAlso (CMDuac.Editor.IsDuplicate(varDataProperties, TxtUsername.XOSqlText))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varMessageCannotSave & Environment.NewLine & "This Username already registered.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            ElseIf (Not (varDataProperties.UserAccessIsNew) AndAlso (CMDuac.Editor.IsDuplicate(varDataProperties, TxtUsername.XOSqlText, Convert.ToString(varDataProperties.UserAccessId)))) Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, varMessageCannotSave & Environment.NewLine & "This Username already used by another employee.", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
-                Return
-            End If
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                .IngridDecisionSubtitle = String.Empty
 
-            Call CheckPasswordChange()
+                If ((.UserAccessIsNew) AndAlso (.AllParameters(pEmployeeId).ToString Is String.Empty)) Then
+                    .IngridDecisionMessage = varMessageCannotSave & Environment.NewLine &
+                                             "Make sure you have Employee data selected."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf (TxtUsername.XOSqlText = String.Empty) OrElse (TxtPassword.XOSqlText = String.Empty) Then
+                    .IngridDecisionMessage = varMessageCannotSave & Environment.NewLine &
+                                             "Make sure you have Username and Password properly filled."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf ((varIsPWDChange) AndAlso (TxtPassword.TextLength < varMinPasswordLength)) Then
+                    .IngridDecisionMessage = varMessageCannotSave & Environment.NewLine &
+                                             "Make sure your Password meets the minimum criteria."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf ((.UserAccessIsNew) AndAlso (CMDuac.Editor.IsDuplicate(varDataProperties, TxtUsername.XOSqlText))) Then
+                    .IngridDecisionMessage = varMessageCannotSave & Environment.NewLine &
+                                             "This Username already registered."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                ElseIf (Not (.UserAccessIsNew) AndAlso (CMDuac.Editor.IsDuplicate(varDataProperties, TxtUsername.XOSqlText, Convert.ToString(varDataProperties.UserAccessId)))) Then
+                    .IngridDecisionMessage = varMessageCannotSave & Environment.NewLine &
+                                             "This Username already used by another employee."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
+                End If
 
-            If CMDuac.Editor.PushData(varDataProperties, DgnUACe) Then
-                RaiseEvent EventRecordSaved()
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
+                Call CheckPasswordChange()
 
-            If (ChkAddNew.Checked) Then
-                varDataProperties.UserAccessHash = CMCv.Security.Encryption.MD5()
-                TxtEmployeeNumber.Clear()
-                TxtEmployeeFullName.Clear()
-                TxtUsername.Clear()
-                TxtPassword.Clear()
-            Else
-                Me.Close()
-            End If
+                If CMDuac.Editor.PushData(varDataProperties, DgnUACe) Then
+                    RaiseEvent EventRecordSaved()
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
+
+                If (ChkAddNew.Checked) Then
+                    .UserAccessHash = CMCv.Security.Encryption.MD5()
+                    TxtEmployeeNumber.Clear()
+                    TxtEmployeeFullName.Clear()
+                    TxtUsername.Clear()
+                    TxtPassword.Clear()
+                Else
+                    Me.Close()
+                End If
+            End With
         End Sub
 
         Private Sub CheckPasswordChange()

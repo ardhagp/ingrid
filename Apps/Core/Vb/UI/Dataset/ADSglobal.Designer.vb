@@ -3809,15 +3809,17 @@ Namespace Ingrid.UI.Dataset
             
             Private columnsettings_apiserviceurl As Global.System.Data.DataColumn
             
+            Private columnsettings_databasemaxsize As Global.System.Data.DataColumn
+            
             Private columnsettings_storagedb As Global.System.Data.DataColumn
+            
+            Private columnsettings_minpasswordlength As Global.System.Data.DataColumn
             
             Private columnsettings_client As Global.System.Data.DataColumn
             
             Private columnclient_name As Global.System.Data.DataColumn
             
             Private columnclient_code As Global.System.Data.DataColumn
-            
-            Private columnsettings_minpasswordlength As Global.System.Data.DataColumn
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
@@ -3970,9 +3972,25 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property settings_databasemaxsizeColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnsettings_databasemaxsize
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public ReadOnly Property settings_storagedbColumn() As Global.System.Data.DataColumn
                 Get
                     Return Me.columnsettings_storagedb
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property settings_minpasswordlengthColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnsettings_minpasswordlength
                 End Get
             End Property
             
@@ -3997,14 +4015,6 @@ Namespace Ingrid.UI.Dataset
             Public ReadOnly Property client_codeColumn() As Global.System.Data.DataColumn
                 Get
                     Return Me.columnclient_code
-                End Get
-            End Property
-            
-            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public ReadOnly Property settings_minpasswordlengthColumn() As Global.System.Data.DataColumn
-                Get
-                    Return Me.columnsettings_minpasswordlength
                 End Get
             End Property
             
@@ -4060,13 +4070,14 @@ Namespace Ingrid.UI.Dataset
                         ByVal settings_apisecret As String,  _
                         ByVal settings_apibucketname As String,  _
                         ByVal settings_apiserviceurl As String,  _
+                        ByVal settings_databasemaxsize As Single,  _
                         ByVal settings_storagedb As String,  _
+                        ByVal settings_minpasswordlength As Short,  _
                         ByVal settings_client As Decimal,  _
                         ByVal client_name As String,  _
-                        ByVal client_code As String,  _
-                        ByVal settings_minpasswordlength As Short) As SYSS_EditorRow
+                        ByVal client_code As String) As SYSS_EditorRow
                 Dim rowSYSS_EditorRow As SYSS_EditorRow = CType(Me.NewRow,SYSS_EditorRow)
-                Dim columnValuesArray() As Object = New Object() {settings_id, settings_showprofile, settings_showstorage, settings_showwatermark, settings_textmark, settings_textmarklength, settings_showrunningtext, settings_uploadphoto, settings_uploadpdf, settings_storageprovider, settings_apikey, settings_apisecret, settings_apibucketname, settings_apiserviceurl, settings_storagedb, settings_client, client_name, client_code, settings_minpasswordlength}
+                Dim columnValuesArray() As Object = New Object() {settings_id, settings_showprofile, settings_showstorage, settings_showwatermark, settings_textmark, settings_textmarklength, settings_showrunningtext, settings_uploadphoto, settings_uploadpdf, settings_storageprovider, settings_apikey, settings_apisecret, settings_apibucketname, settings_apiserviceurl, settings_databasemaxsize, settings_storagedb, settings_minpasswordlength, settings_client, client_name, client_code}
                 rowSYSS_EditorRow.ItemArray = columnValuesArray
                 Me.Rows.Add(rowSYSS_EditorRow)
                 Return rowSYSS_EditorRow
@@ -4103,11 +4114,12 @@ Namespace Ingrid.UI.Dataset
                 Me.columnsettings_apisecret = MyBase.Columns("settings_apisecret")
                 Me.columnsettings_apibucketname = MyBase.Columns("settings_apibucketname")
                 Me.columnsettings_apiserviceurl = MyBase.Columns("settings_apiserviceurl")
+                Me.columnsettings_databasemaxsize = MyBase.Columns("settings_databasemaxsize")
                 Me.columnsettings_storagedb = MyBase.Columns("settings_storagedb")
+                Me.columnsettings_minpasswordlength = MyBase.Columns("settings_minpasswordlength")
                 Me.columnsettings_client = MyBase.Columns("settings_client")
                 Me.columnclient_name = MyBase.Columns("client_name")
                 Me.columnclient_code = MyBase.Columns("client_code")
-                Me.columnsettings_minpasswordlength = MyBase.Columns("settings_minpasswordlength")
             End Sub
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -4141,16 +4153,18 @@ Namespace Ingrid.UI.Dataset
                 MyBase.Columns.Add(Me.columnsettings_apibucketname)
                 Me.columnsettings_apiserviceurl = New Global.System.Data.DataColumn("settings_apiserviceurl", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnsettings_apiserviceurl)
+                Me.columnsettings_databasemaxsize = New Global.System.Data.DataColumn("settings_databasemaxsize", GetType(Single), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnsettings_databasemaxsize)
                 Me.columnsettings_storagedb = New Global.System.Data.DataColumn("settings_storagedb", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnsettings_storagedb)
+                Me.columnsettings_minpasswordlength = New Global.System.Data.DataColumn("settings_minpasswordlength", GetType(Short), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnsettings_minpasswordlength)
                 Me.columnsettings_client = New Global.System.Data.DataColumn("settings_client", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnsettings_client)
                 Me.columnclient_name = New Global.System.Data.DataColumn("client_name", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnclient_name)
                 Me.columnclient_code = New Global.System.Data.DataColumn("client_code", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnclient_code)
-                Me.columnsettings_minpasswordlength = New Global.System.Data.DataColumn("settings_minpasswordlength", GetType(Short), Nothing, Global.System.Data.MappingType.Element)
-                MyBase.Columns.Add(Me.columnsettings_minpasswordlength)
             End Sub
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -7668,6 +7682,22 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property settings_databasemaxsize() As Single
+                Get
+                    Try 
+                        Return CType(Me(Me.tableSYSS_Editor.settings_databasemaxsizeColumn),Single)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'settings_databasemaxsize' in table 'SYSS_Editor' is DBNull."& _ 
+                                "", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tableSYSS_Editor.settings_databasemaxsizeColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public Property settings_storagedb() As String
                 Get
                     Try 
@@ -7678,6 +7708,22 @@ Namespace Ingrid.UI.Dataset
                 End Get
                 Set
                     Me(Me.tableSYSS_Editor.settings_storagedbColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property settings_minpasswordlength() As Short
+                Get
+                    Try 
+                        Return CType(Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn),Short)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'settings_minpasswordlength' in table 'SYSS_Editor' is DBNul"& _ 
+                                "l.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn) = value
                 End Set
             End Property
             
@@ -7723,22 +7769,6 @@ Namespace Ingrid.UI.Dataset
                 End Get
                 Set
                     Me(Me.tableSYSS_Editor.client_codeColumn) = value
-                End Set
-            End Property
-            
-            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property settings_minpasswordlength() As Short
-                Get
-                    Try 
-                        Return CType(Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn),Short)
-                    Catch e As Global.System.InvalidCastException
-                        Throw New Global.System.Data.StrongTypingException("The value for column 'settings_minpasswordlength' in table 'SYSS_Editor' is DBNul"& _ 
-                                "l.", e)
-                    End Try
-                End Get
-                Set
-                    Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn) = value
                 End Set
             End Property
             
@@ -7912,6 +7942,18 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Issettings_databasemaxsizeNull() As Boolean
+                Return Me.IsNull(Me.tableSYSS_Editor.settings_databasemaxsizeColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setsettings_databasemaxsizeNull()
+                Me(Me.tableSYSS_Editor.settings_databasemaxsizeColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public Function Issettings_storagedbNull() As Boolean
                 Return Me.IsNull(Me.tableSYSS_Editor.settings_storagedbColumn)
             End Function
@@ -7920,6 +7962,18 @@ Namespace Ingrid.UI.Dataset
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public Sub Setsettings_storagedbNull()
                 Me(Me.tableSYSS_Editor.settings_storagedbColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Issettings_minpasswordlengthNull() As Boolean
+                Return Me.IsNull(Me.tableSYSS_Editor.settings_minpasswordlengthColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setsettings_minpasswordlengthNull()
+                Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn) = Global.System.Convert.DBNull
             End Sub
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -7956,18 +8010,6 @@ Namespace Ingrid.UI.Dataset
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public Sub Setclient_codeNull()
                 Me(Me.tableSYSS_Editor.client_codeColumn) = Global.System.Convert.DBNull
-            End Sub
-            
-            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Function Issettings_minpasswordlengthNull() As Boolean
-                Return Me.IsNull(Me.tableSYSS_Editor.settings_minpasswordlengthColumn)
-            End Function
-            
-            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Sub Setsettings_minpasswordlengthNull()
-                Me(Me.tableSYSS_Editor.settings_minpasswordlengthColumn) = Global.System.Convert.DBNull
             End Sub
         End Class
         

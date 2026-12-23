@@ -6,7 +6,7 @@
         ' ----------------------------------------------------------
         '  Variables
         ' ----------------------------------------------------------
-        Private WithEvents Frm_epls_Editor As New FRMeplsEditor
+        Private WithEvents Frm_epls_Editor As FRMeplsEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
 
         ' This Module Identifier
@@ -118,18 +118,26 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataAddNew() Handles Com_mms_Menu.EventDataAddNew
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Add
+                .IngridDecisionMessage = "You are not authorized to : Add new record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                .IngridDecisionSubtitle = String.Empty
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Add new record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
                 .EmployeeIsNew = True
-                Frm_epls_Editor = New FRMeplsEditor
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new employee data"
                 .IngridFormIsDialog = True
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 800)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                Frm_epls_Editor = New FRMeplsEditor(varDataProperties)
                 Display(Frm_epls_Editor,, varDataProperties)
             End With
         End Sub
@@ -140,23 +148,32 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataEdit() Handles Com_mms_Menu.EventDataEdit
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Edit
+                .IngridDecisionMessage = "You are not authorized to : Modify existing record"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Modify existing record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
                 ' Get the ID of the currently selected employee in the DataGridView
                 Call GetRowID()
 
-                If varDataProperties.EmployeeIsNew Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                If .EmployeeIsNew Then
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     Frm_epls_Editor = New FRMeplsEditor
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your employee data"
                     .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 800)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                     Display(Frm_epls_Editor,, varDataProperties)
                 End If
 
@@ -170,9 +187,14 @@
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventDataDelete() Handles Com_mms_Menu.EventDataDelete
             With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .SystemTypeOfAccess = LibApp.Ingrid.Global.TypeOfAccess.Delete
+                .IngridDecisionSubtitle = String.Empty
+
                 If Not (varUserAccess.User(varDataProperties)) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "You are not authorized to : Delete record", LibApp.Ingrid.Global.PopupType.NotAuthorized, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "You are not authorized to : Delete record"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NotAuthorized
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
@@ -180,7 +202,9 @@
                 Call GetRowID()
 
                 If .EmployeeIsNew Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    .IngridDecisionMessage = "No record selected"
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     With DgnEPLS.CurrentRow
                         Dim varMessage As New System.Text.StringBuilder()
@@ -196,7 +220,9 @@
                                 "Company : " & .Cells("company_name").Value.ToString & Environment.NewLine
                                 )
                         varMessage.AppendLine(varLine)
-                        If Decision(My.Application.Info.AssemblyName.ToUpper, Convert.ToString(varMessage), LibApp.Ingrid.Global.PopupType.Delete, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso (LibSQL.CMDepls.View.DeleteData(varDataProperties, varDatasetIngrid)) Then
+                        varDataProperties.IngridDecisionMessage = Convert.ToString(varMessage)
+                        varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                        If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes AndAlso (LibSQL.CMDepls.View.DeleteData(varDataProperties, varDatasetIngrid)) Then
                             Call GetData(True)
                             UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
                         Else

@@ -20,5 +20,6 @@
         Public Property P_PositionCode As String = "@IngridPositionCode"
         Public Property P_PositionName As String = "@IngridPositionName"
         Public Property P_AttachmentUrl As String = "@IngridAttachmentUrl"
+        Public Property P_DatabaseName As String = "@IngridDatabaseName"
     End Class
 End Namespace

@@ -68,12 +68,11 @@
             ' 
             ' XOSubtitle
             ' 
-            XOSubtitle.Location = New Point(117, 60)
+            XOSubtitle.Location = New Point(117, 62)
             XOSubtitle.Size = New Size(1050, 25)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.Location = New Point(88, 12)
             XOFormTitle.Size = New Size(1079, 48)
             ' 
             ' pnl_
@@ -277,13 +276,13 @@
             ' 
             ' ULblDescription
             ' 
-            ULblDescription.BackColor = Color.Moccasin
+            ULblDescription.BackColor = Color.AliceBlue
             ULblDescription.Location = New Point(16, 313)
             ULblDescription.Margin = New Padding(12, 8, 12, 8)
             ULblDescription.Name = "ULblDescription"
             ULblDescription.Size = New Size(272, 254)
             ULblDescription.TabIndex = 1010
-            ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Yellow
+            ULblDescription.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULblDescription.XOLinkedText = Nothing
             ULblDescription.XOText = "Description"
             ULblDescription.XOTextAdjuster = False

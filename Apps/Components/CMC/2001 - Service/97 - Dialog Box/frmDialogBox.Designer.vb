@@ -47,21 +47,33 @@
             ' 
             PnlBottomButton.Controls.Add(BtnOk)
             PnlBottomButton.Controls.Add(BtnCancel)
-            PnlBottomButton.Location = New System.Drawing.Point(0, 284)
+            PnlBottomButton.Location = New System.Drawing.Point(0, 380)
             PnlBottomButton.Margin = New System.Windows.Forms.Padding(8, 12, 8, 12)
             PnlBottomButton.Size = New System.Drawing.Size(1115, 96)
             PnlBottomButton.Visible = False
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             PnlBottomButton.Controls.SetChildIndex(BtnOk, 0)
             ' 
-            ' SLFPanel
+            ' XOSubtitle
+            ' 
+            XOSubtitle.Size = New System.Drawing.Size(984, 25)
+            ' 
+            ' XOFormTitle
+            ' 
+            XOFormTitle.Size = New System.Drawing.Size(1013, 48)
+            ' 
+            ' pnl_
+            ' 
+            pnl_.Size = New System.Drawing.Size(1115, 110)
+            ' 
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(TxtMessage)
             XOPanel.Controls.Add(PnlBottomButtonOkOnly)
             XOPanel.Controls.Add(PnlBottomButtonYesNo)
             XOPanel.Size = New System.Drawing.Size(1115, 476)
-            XOPanel.Controls.SetChildIndex(PnlBottomButtonYesNo, 0)
             XOPanel.Controls.SetChildIndex(PnlBottomButton, 0)
+            XOPanel.Controls.SetChildIndex(PnlBottomButtonYesNo, 0)
             XOPanel.Controls.SetChildIndex(PnlBottomButtonOkOnly, 0)
             XOPanel.Controls.SetChildIndex(TxtMessage, 0)
             ' 
@@ -72,7 +84,7 @@
             PnlBottomButtonYesNo.Controls.Add(BtnYes)
             PnlBottomButtonYesNo.Controls.Add(BtnNo)
             PnlBottomButtonYesNo.Dock = System.Windows.Forms.DockStyle.Bottom
-            PnlBottomButtonYesNo.Location = New System.Drawing.Point(0, 380)
+            PnlBottomButtonYesNo.Location = New System.Drawing.Point(0, 284)
             PnlBottomButtonYesNo.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
             PnlBottomButtonYesNo.Name = "PnlBottomButtonYesNo"
             PnlBottomButtonYesNo.Size = New System.Drawing.Size(1115, 96)
@@ -254,7 +266,10 @@
             TxtMessage.XOIsMandatory = False
             TxtMessage.XOIsPlaceholder = False
             TxtMessage.XOIsReplaceEmptyString = False
+            TxtMessage.XOIsSearch = False
             TxtMessage.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtMessage.XOLinkedButton = Nothing
+            TxtMessage.XOLinkedLabel = Nothing
             TxtMessage.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtMessage.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtMessage.XOMandatoryMessage = Nothing
@@ -267,18 +282,18 @@
             TxtMessage.XOSelectOnFocus = False
             TxtMessage.XOSqlText = ""
             ' 
-            ' FRMdialogbox
+            ' FRMdialogBox
             ' 
+            AutoScaleDimensions = New System.Drawing.SizeF(10.0F, 25.0F)
             ClientSize = New System.Drawing.Size(1115, 608)
             ControlBox = False
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog
             MaximizeBox = False
             MinimizeBox = False
-            Name = "FRMdialogbox"
+            Name = "FRMdialogBox"
             PnlBottomButton.ResumeLayout(False)
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             XOPanel.PerformLayout()
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()

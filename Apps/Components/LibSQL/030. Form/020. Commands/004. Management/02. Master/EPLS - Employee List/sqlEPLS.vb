@@ -851,7 +851,11 @@ Namespace CMDepls
                                                    $"{tIngrid.P_ClientId});"
 
                 If Not varDatabaseEngineMysql.PushData(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, dataproperties.AllParameters) Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Employee record are saved but failed to store photo data", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    dataproperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    dataproperties.IngridDecisionMessage = "Employee record are saved but failed to store photo data"
+                    dataproperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                    dataproperties.IngridDecisionSubtitle = String.Empty
+                    Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return True
                 End If
 
@@ -864,7 +868,11 @@ Namespace CMDepls
                 If result Then
                     Return True
                 Else
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Employee record And photo data are saved but failed to upload photo data", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    dataproperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    dataproperties.IngridDecisionMessage = "Employee record And photo data are saved but failed to upload photo data"
+                    dataproperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                    dataproperties.IngridDecisionSubtitle = String.Empty
+                    Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return False
                 End If
                 backblaze.Dispose()
@@ -880,11 +888,15 @@ Namespace CMDepls
                                                                                   If(.Item(tSettings.C_SettingsApiServiceUrl) Is Nothing, "", CMCv.Security.Decrypt.Aes(.Item(tSettings.C_SettingsApiServiceUrl).ToString)))
                 Dim result = Await backblaze.DeleteAsync(If(.Item(tSettings.C_SettingsApiBucketName) Is Nothing, "", CMCv.Security.Decrypt.Aes(.Item(tSettings.C_SettingsApiBucketName).ToString)), imageFolder & $"\{dataproperties.AllParameters(tEmployee.P_EmployeeToken)}.{dataproperties.AllParameters(tAttachment.P_AttachmentExtension)}")
                 If Not result Then
-                    Decision(My.Application.Info.AssemblyName.ToUpper, "Employee record And photo data are saved but failed to upload photo data", LibApp.Ingrid.Global.PopupType.Alert, "", CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    dataproperties.IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    dataproperties.IngridDecisionMessage = "Employee record And photo data are saved but failed to upload photo data"
+                    dataproperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
+                    dataproperties.IngridDecisionSubtitle = String.Empty
+                    Decision(dataproperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return False
                 End If
 
-
+                Return result
                 backblaze.Dispose()
             End With
         End Function

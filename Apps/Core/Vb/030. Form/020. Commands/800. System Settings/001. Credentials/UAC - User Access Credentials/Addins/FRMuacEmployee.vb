@@ -1,14 +1,11 @@
 ﻿Namespace UI.Canvas
     Public Class FRMuacEmployee
-#Region "Declaration"
         Public Event EventRecordSelected()
 
         'Private Const pEmployeeId As String = "@EmployeeId"
         Private Const pEmployeeNumber As String = "@EmployeeNumber"
         Private Const pEmployeeFullName As String = "@EmployeeFullName"
-#End Region
 
-#Region "Subs Collections"
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetRowID()
             varDataProperties.EmployeeId = 0
@@ -22,8 +19,6 @@
             CMDuac.Addins.Browse.Employee.DisplayData(varDataProperties, DgnAddinEmployee, XOStatus, TxtFind, forcerefresh)
         End Sub
 
-#End Region
-
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMuacEmployee_Load(sender As Object, e As EventArgs) Handles MyBase.Load
             Call GetData()
@@ -31,8 +26,15 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnOk_Click(sender As Object, e As EventArgs) Handles BtnOk.Click
+            With varDataProperties
+                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                .IngridDecisionMessage = "No record selected"
+                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                .IngridDecisionSubtitle = String.Empty
+            End With
+
             If DgnAddinEmployee.RowCount = 0 Then
-                Decision(My.Application.Info.AssemblyName.ToUpper, "No record selected", LibApp.Ingrid.Global.PopupType.Error, "", CMCv.UI.Canvas.FRMdialogbox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogbox.MessageTypes.OkOnly)
+                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
                 With DgnAddinEmployee.CurrentRow
                     SetValue(varDataProperties.AllParameters, tEmployee.P_EmployeeId, CLng(.Cells(tEmployee.C_EmployeeId).Value))
