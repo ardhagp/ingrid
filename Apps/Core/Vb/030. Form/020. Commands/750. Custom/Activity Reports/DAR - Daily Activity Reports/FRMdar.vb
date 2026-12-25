@@ -274,7 +274,7 @@
                 .IngridFormSubtitle = "Add new activity"
                 .IngridFormIsDialog = True
                 .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
-                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 800)
                 .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                 Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                 Display(Frm_dar_Editor,, varDataProperties)
@@ -316,7 +316,7 @@
                     .IngridFormSubtitle = "Update activity"
                     .IngridFormIsDialog = True
                     .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
-                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 800)
                     .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                     Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                     Display(Frm_dar_Editor,, varDataProperties)
