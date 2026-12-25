@@ -5,7 +5,7 @@
         ' ----------------------------------------------------------
         Private WithEvents Frm_dar_SinglePhotoViewer As UI.Canvas.FRMaddinsDARsinglePhotoViewer
         Private WithEvents Frm_dar_SinglePDFViewer As UI.Canvas.FRMaddinsDARsinglePdfViewer
-        Private WithEvents Frm_dar_Editor As New UI.Canvas.FRMdarEditor
+        Private WithEvents Frm_dar_Editor As UI.Canvas.FRMdarEditor
         Private WithEvents Frm_dar_Reports As UI.Canvas.FRMreportsDARfilter
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
         Private WithEvents Com_cs_Menu As New CMCv.UI.View.ContextMenu
@@ -35,6 +35,7 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdarEditor_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_DAR, XOLogo,, 512, 512, True, "Module")
 
             ' Set active module to UserParameters
             With varDataProperties
@@ -137,9 +138,9 @@
                 varCurrentDate = Now.AddYears(2)
                 varCurrentDateString = "9999-12-31"
             End If
-            'CMDdar.View.DisplaySecondGrid(varDataProperties, varCurrentDateString, DgnDARActivity, SttActivity, TxtFind, varShowAttachment, DgnPhoto, DgnFile)
+            CMDdar.View.DisplaySecondGrid(varDataProperties, varCurrentDateString, DgnDARActivity, SttActivity, TxtFind, varShowAttachment, DgnPhoto, DgnFile)
 
-            Call PhotoPlugin(varShowAttachment)
+            'Call PhotoPlugin(varShowAttachment)
         End Sub
 
         ''' <summary>
@@ -191,13 +192,15 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetRowID()
-            If DgnDARActivity.RowCount = 0 Then
-                varDataProperties.CustomDailyActivityIsNew = True
-            Else
-                varDataProperties.CustomDailyActivityIsNew = False
-                varDataProperties.AllParameters.Remove(pCustomActivityId)
-                varDataProperties.AllParameters.Add(pCustomActivityId, CLng(DgnDARActivity.CurrentRow.Cells("employeeactivity_id").Value))
-            End If
+            With varDataProperties
+                If DgnDARActivity.RowCount = 0 Then
+                    .CustomDailyActivityIsNew = True
+                Else
+                    .CustomDailyActivityIsNew = False
+                    .AllParameters.Remove(pCustomActivityId)
+                    .AllParameters.Add(pCustomActivityId, CLng(DgnDARActivity.CurrentRow.Cells("employeeactivity_id").Value))
+                End If
+            End With
         End Sub
 
         ''' <summary>
@@ -265,12 +268,15 @@
                 End If
 
                 .CustomDailyActivityIsNew = True
-                Frm_dar_Editor = New FRMdarEditor
                 .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new activity"
                 .IngridFormIsDialog = True
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                 Display(Frm_dar_Editor,, varDataProperties)
                 UI.Canvas.FRMmainframe6.Ts_status.Text = String.Empty
             End With
@@ -304,12 +310,15 @@
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
-                    Frm_dar_Editor = New FRMdarEditor
                     .IngridFormImage = ImageDb.Main.ImageLibrary.EDIT_ICON
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update activity"
                     .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
+                    .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
+                    Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                     Display(Frm_dar_Editor,, varDataProperties)
                 End If
                 UI.Canvas.FRMmainframe6.Ts_status.Text = String.Empty
@@ -412,6 +421,8 @@
                 .IngridDecisionSubtitle = String.Empty
 
                 If DgnDARActivity.RowCount = 0 Then
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     Clipboard.SetText(DgnDARActivity.CurrentRow.Cells("employeeactivity_description").Value.ToString)

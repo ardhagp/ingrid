@@ -202,6 +202,8 @@
                 .IngridDecisionSubtitle = String.Empty
 
                 If Not (varUserAccess.User(varDataProperties)) Then
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If

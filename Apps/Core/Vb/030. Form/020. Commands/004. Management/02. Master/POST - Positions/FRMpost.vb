@@ -125,6 +125,8 @@ Namespace UI.Canvas
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new job position data"
                 .IngridFormIsDialog = True
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 580)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
                 .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                 Frm_post_Editor = New FRMpostEditor(varDataProperties)
                 Display(Frm_post_Editor,, varDataProperties)
@@ -161,6 +163,8 @@ Namespace UI.Canvas
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update your position data"
                     .IngridFormIsDialog = True
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 580)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 680)
                     .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                     Frm_post_Editor = New FRMpostEditor
                     Display(Frm_post_Editor,, varDataProperties)

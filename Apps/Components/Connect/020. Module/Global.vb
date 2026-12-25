@@ -14,8 +14,8 @@ Module [Global]
     Public varBuild As Integer = My.Application.Info.Version.Build
     Public varRevision As Integer = My.Application.Info.Version.Revision
 
-    Public WithEvents MSG As New CMCv.UI.Canvas.FRMdialogbox
-    Public WithEvents ERC As New CMCv.UI.Canvas.FRMerrorreporting
+    Public WithEvents MSG As CMCv.UI.Canvas.FRMdialogBox
+    Public WithEvents ERC As CMCv.UI.Canvas.FRMerrorreporting
     Public ErrorCatcher As New Ladybug.Log.Fields
 
     Public varDataProperties As New LibApp.Ingrid.Global.Properties

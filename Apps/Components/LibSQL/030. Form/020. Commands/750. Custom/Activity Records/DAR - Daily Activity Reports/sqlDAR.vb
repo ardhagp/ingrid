@@ -95,7 +95,7 @@
                                                    $"{tEmployee.S}.{tEmployee.C_EmployeeFullName} " &
                                                    $"from {tEmployee.TableName} {tEmployee.S} " &
                                                    $"where {tEmployee.S}.{tEmployee.C_EmployeeId} in " &
-                                                   $"(select {tEmployee.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} " &
+                                                   $"(select {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} " &
                                                    $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
                                                    $"group by {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee}) " &
                                                    $"order by {tEmployee.S}.{tEmployee.C_EmployeeFullName};"
@@ -218,9 +218,10 @@
                         End If
                     End If
 
-                    varDatabaseRequestMysql(0).Query = $"select {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
+                    varDatabaseRequestMysql(0).Query = $"select distinct {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
                                                        $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%d %b %Y'), " &
-                                                       $"'\r\n',date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%a')) as `employeeactivity_longdate` " &
+                                                       $"char(13, 10), " &
+                                                       $"date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%a')) as `employeeactivity_longdate` " &
                                                        $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
                                                        $"{varWhere} " &
                                                        $"group by {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart} " &
@@ -256,7 +257,7 @@
                     ReDim varDatabaseRequestMssql2008(3)
 
                     'add text query-cut
-                    If (find.XOSqlText <> String.Empty) Then
+                    If (find.XOSqlText IsNot String.Empty) Then
                         varWhere.Append(" and ")
 
                         'multiple keywords execution
@@ -350,13 +351,12 @@
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     ReDim varDatabaseRequestMysql(3)
 
-                    'add text query-cut
+                    ' Add text query-cut
                     If (find.XOSqlText <> String.Empty) Then
                         varWhere.Append(" and ")
 
-                        'multiple keywords execution
+                        ' Multiple keywords execution
                         If Not (find.XOSqlText.Trim.Contains("||")) Then
-                            'varWhere.Append($"(ea.employeeactivity_description like '%{find.XOSqlText}%') ")
                             varWhere.Append($"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{find.XOSqlText}%') ")
                         Else
                             Dim varContainText As String() = find.XOSqlText.Split("||")
@@ -370,10 +370,8 @@
                                     varText = varText.Trim()
 
                                     If varRepeater = 0 Then
-                                        'varWhere.Append($"ea.employeeactivity_description like '%{varText}%'")
                                         varWhere.Append($"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'")
                                     Else
-                                        'varWhere.Append($" and ea.employeeactivity_description like '%{varText}%'")
                                         varWhere.Append($" and {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription} like '%{varText}%'")
                                     End If
                                 End If
@@ -383,62 +381,60 @@
                         End If
                     End If
 
-                    'add employee filter query-cut
+                    ' Add employee filter query-cut
                     If (varIsEmpFilter) Then
-                        'varWhere.Append($" and (ea.employeeactivity_employee = '{varEmployeeID}') ")
                         varWhere.Append($" and ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} = '{varEmployeeID}') ")
                     End If
 
                     Dim varTimeFormat(2) As String
 
-                    'same day with different time
-                    'varTimeFormat(1) = $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
-                    '                   $"as `employeeactivity_time`"
+                    ' Same day with different time
                     varTimeFormat(1) = $"concat(time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), ' - ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) " &
                                        $"as `{tEmployeeActivity.C_EmployeeActivityTimeStart}` "
 
-                    'same day with time range format & different day format
-                    'varTimeFormat(2) = $"(case when ((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
-                    '                   $"(ea.employeeactivity_time_end = ea.employeeactivity_time)) then (cast(ea.employeeactivity_datetime " &
-                    '                   $"as varchar(10))) + char(13) + char(10) + cast(ea.employeeactivity_time as varchar(8)) when " &
-                    '                   $"((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
-                    '                   $"(ea.employeeactivity_time_end > ea.employeeactivity_time)) then " &
-                    '                   $"(cast(ea.employeeactivity_datetime as varchar(10))) + char(13) + char(10) + " &
-                    '                   $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
-                    '                   $"when (ea.employeeactivity_datetime_end > ea.employeeactivity_datetime) then " &
-                    '                   $"(cast(ea.employeeactivity_datetime as varchar(10))) + ' ' + (cast(ea.employeeactivity_time as varchar(8))) " &
-                    '                   $"+ char(13) + char(10) + ' to ' + char(13) + char(10) + (cast(ea.employeeactivity_datetime_end as varchar(10))) " &
-                    '                   $"+ ' ' + cast(ea.employeeactivity_time_end as varchar(8)) end) as `employeeactivity_time`"
+                    ' Same day with time range format & different day format
+                    varTimeFormat(2) = $"(case when (({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) And " &
+                                       $"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart})) then " &
+                                       $"concat(time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), char(13, 10), time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s')) " &
+                                       $"" &
+                                       $"when (({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) And " &
+                                       $"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd} > {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart})) then " &
+                                       $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, '%Y-%m-%d'), char(13, 10), " &
+                                       $"time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), ' - ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) " &
+                                       $"" &
+                                       $"when ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} > {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) then " &
+                                       $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, '%Y-%m-%d'), ' ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), " &
+                                       $"char(13, 10), ' to ', char(13, 10), date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd}, '%Y-%m-%d'), ' ', " &
+                                       $"time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) end) as `{tEmployeeActivity.C_EmployeeActivityTimeStart}`"
 
-                    varTimeFormat(2) = $"(case when ((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
-                                       $"(ea.employeeactivity_time_end = ea.employeeactivity_time)) then (cast(ea.employeeactivity_datetime " &
-                                       $"as varchar(10))) + char(13) + char(10) + cast(ea.employeeactivity_time as varchar(8)) when " &
-                                       $"((ea.employeeactivity_datetime_end = ea.employeeactivity_datetime) And " &
-                                       $"(ea.employeeactivity_time_end > ea.employeeactivity_time)) then " &
-                                       $"(cast(ea.employeeactivity_datetime as varchar(10))) + char(13) + char(10) + " &
-                                       $"(cast(ea.employeeactivity_time as varchar(8)) + ' - ' + cast(ea.employeeactivity_time_end as varchar(8))) " &
-                                       $"when (ea.employeeactivity_datetime_end > ea.employeeactivity_datetime) then " &
-                                       $"(cast(ea.employeeactivity_datetime as varchar(10))) + ' ' + (cast(ea.employeeactivity_time as varchar(8))) " &
-                                       $"+ char(13) + char(10) + ' to ' + char(13) + char(10) + (cast(ea.employeeactivity_datetime_end as varchar(10))) " &
-                                       $"+ ' ' + cast(ea.employeeactivity_time_end as varchar(8)) end) as `employeeactivity_time`"
+                    Dim varDescription As String = $"case when ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback} is null) or (length({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback}) = 0) " &
+                                                   $"then {tEmployeeActivity.C_EmployeeActivityDescription} " &
+                                                   $"else concat({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription}, char(13, 10, 13, 10), " &
+                                                   $"'--- Feedback Note : ---', char(13, 10), {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback}) end as `{tEmployeeActivity.C_EmployeeActivityDescription}`"
 
-                    Dim varDescription As String = $"case when (ea.employeeactivity_feedback is null) or (convert(varchar(max),ea.employeeactivity_feedback) = '') " &
-                                                   $"then employeeactivity_description else convert(varchar(max),employeeactivity_description) + char(13) + char(10) + char(13) + char(10) " &
-                                                   $"+ '--- Feedback Note : ---' + char(13) + char(10) + convert(varchar(max),ea.employeeactivity_feedback) end as `employeeactivity_description`"
-
-                    varDatabaseRequestMysql(2).Query = $"select aa.areaaffected_name, {varTimeFormat(2)}, {varDescription}, case when (ea.employeeactivity_lastupdate is not null) and " &
-                                                       $"(ea.employeeactivity_employee <> ea.employeeactivity_lastupdate) then " &
-                                                       $"(convert(varchar(max), e.employee_nickname) + ' / ' + convert(varchar(max), " &
-                                                       $"(select em.employee_nickname from man_employee em where " &
-                                                       $"em.employee_id = ea.employeeactivity_lastupdate))) else e.employee_nickname end as `employee_nickname`, " &
-                                                       $"e.employee_id, ea.employeeactivity_id from doc_employeeactivity ea " &
-                                                       $"inner join doc_areaaffected aa on ea.employeeactivity_areaaffected = aa.areaaffected_id " &
-                                                       $"inner join man_employee e on ea.employeeactivity_employee = e.employee_id {varWhere} order by " &
-                                                       $"aa.areaaffected_order, ea.employeeactivity_time"
+                    varDatabaseRequestMysql(2).Query = $"select {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedName}, " &
+                                                       $"{varTimeFormat(2)}, " &
+                                                       $"{varDescription}, " &
+                                                       $"Case When ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityModifiedBy} Is Not Null) And " &
+                                                       $"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} <> {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityModifiedBy}) Then " &
+                                                       $"concat({tEmployee.S}.{tEmployee.C_EmployeeNickname}, ' / ', " &
+                                                       $"(select temp1.{tEmployee.C_EmployeeNickname} from {tEmployee.TableName} temp1 " &
+                                                       $"where temp1.{tEmployee.C_EmployeeId} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityModifiedBy})) " &
+                                                       $"else {tEmployee.S}.{tEmployee.C_EmployeeNickname} end as `{tEmployee.C_EmployeeNickname}`, " &
+                                                       $"{tEmployee.S}.{tEmployee.C_EmployeeId}, " &
+                                                       $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityId} " &
+                                                       $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
+                                                       $"inner join {tAreaAffected.TableName} {tAreaAffected.S} " &
+                                                       $"on {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityAreaAffected} = {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedId} " &
+                                                       $"inner join {tEmployee.TableName} {tEmployee.S} " &
+                                                       $"on {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} = {tEmployee.S}.{tEmployee.C_EmployeeId} {varWhere} " &
+                                                       $"order by " &
+                                                       $"{tAreaAffected.S}.{tAreaAffected.C_AreaAffectedOrder}, " &
+                                                       $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}"
 
                     varDatabaseRequestMysql(2).DataGrid = contentgrid
                     varDatabaseRequestMysql(2).StatusBar = contentstatusbar
-                    varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(2), "TDailyActivity")
+                    varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(2), "TDailyActivity", dataproperties.AllParameters)
 
                     If varDatabaseRequestMysql(2).DataGrid Is Nothing Then
                         varDatabaseRequestMysql(2).DataGrid = contentgrid

@@ -1,16 +1,12 @@
-﻿Imports System.Data
-Imports System.Runtime.Versioning
-Imports System.Text
-
-Namespace UI.Canvas
+﻿Namespace UI.Canvas
     Public Class FRMdarEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
         Private Frm_dar_SinglePhotoViewer As FRMaddinsDARsinglePhotoViewer
-        Private Frm_dar_SinglePDFViewer As FRMaddinsDARsinglePDFViewer
+        Private Frm_dar_SinglePDFViewer As FRMaddinsDARsinglePdfViewer
 
         Public Event EventRecordSaved()
 
-        Private varDataSet(2) As DataSet
+        Private varDataSet(2) As System.Data.DataSet
         Private varPhotoByte As Byte()
         Private varExtendedQuery As String
         Private varHour, varMinute As String
@@ -27,17 +23,31 @@ Namespace UI.Canvas
         Private Const pCustomActivityContent As String = "@CustomActivityContent"
         Private Const pCustomActivityFeedback As String = "@CustomActivityFeedback"
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
+            ' This call is required by the designer.
+            InitializeComponent()
+
+            ' Add any initialization after the InitializeComponent() call.
+            With dataproperties
+                If dataproperties IsNot Nothing Then
+                    BtnSave.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnSave.Height)
+                    BtnCancel.Height = If(.IngridButtonHeight > 0, .IngridButtonHeight, BtnCancel.Height)
+                End If
+            End With
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetAffectedArea()
             CMDdar.Editor.GetAffectedArea(varDataProperties, CboArea)
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub GetTemplateTitle()
             CMDdar.Editor.GetTemplateTitle(varDataProperties, CboTemplate)
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub CheckAllInput()
             DtpStart.Focus()
             MebStart.Focus()
@@ -49,9 +59,9 @@ Namespace UI.Canvas
             BtnSave.Focus()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub LoadAttachment()
-            varDataSet(0) = New DataSet
+            varDataSet(0) = New System.Data.DataSet
 
             DblBuffer(DgnPictureList)
             DgnPictureList.Rows.Clear()
@@ -70,7 +80,7 @@ Namespace UI.Canvas
             DgnFileList.Rows.Clear()
             TxtFilePath.Clear()
 
-            varDataSet(1) = New DataSet
+            varDataSet(1) = New System.Data.DataSet
 
             DblBuffer(DgnFileList)
             varDataSet(1) = CMDdar.Editor.DisplayFileGrid(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DgnFileList)
@@ -80,16 +90,7 @@ Namespace UI.Canvas
             Next
         End Sub
 
-        Public Sub New()
-
-            ' This call is required by the designer.
-            InitializeComponent()
-
-            ' Add any initialization after the InitializeComponent() call.
-
-        End Sub
-
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdarEditor_Load(sender As Object, e As EventArgs) Handles MyBase.Load
             Call GetAffectedArea()
             Call GetTemplateTitle()
@@ -138,7 +139,7 @@ Namespace UI.Canvas
             DtpEnd.MinDate = DtpStart.Value
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnGetContent_Click(sender As Object, e As EventArgs) Handles BtnGETContent.Click
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
@@ -154,17 +155,17 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnSave_Click(sender As Object, e As EventArgs) Handles BtnSave.Click
             Call Save()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnCancel_Click(sender As Object, e As EventArgs) Handles BtnCancel.Click
             Me.Close()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Save()
             Dim varActivityStartString As String
             Dim varActivityEndString As String
@@ -270,13 +271,13 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LoadData()
             CMDdar.Editor.GetRowValue(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DtpStart, MebStart, DtpEnd, MebEnd, CboArea, CboTemplate, TxtContent, TxtFeedback)
             Call LoadAttachment()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CboTemplate_KeyDown(sender As Object, e As KeyEventArgs) Handles CboTemplate.KeyDown
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
@@ -295,17 +296,17 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DtpStart_ValueChanged(sender As Object, e As EventArgs) Handles DtpStart.ValueChanged
             DtpEnd.MinDate = DtpStart.Value
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DtpEnd_ValueChanged(sender As Object, e As EventArgs) Handles DtpEnd.ValueChanged
             DtpStart.MaxDate = DtpEnd.Value
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnAddPhoto_Click(sender As Object, e As EventArgs) Handles BtnAddPhoto.Click
             Try
                 With varDataProperties
@@ -343,7 +344,7 @@ Namespace UI.Canvas
             End Try
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowsePhoto_Click(sender As Object, e As EventArgs) Handles BtnBrowsePhoto.Click
             OfdPhoto.Title = "Ingrid Photo Picker"
             OfdPhoto.FileName = ""
@@ -354,7 +355,7 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnPeekPhoto_Click(sender As Object, e As EventArgs) Handles BtnPeekPhoto.Click
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
@@ -382,7 +383,7 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnPictureList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnPictureList.CellContentClick
             Dim varSendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
 
@@ -405,7 +406,7 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnPictureListSlf_Selected() Handles DgnPictureList.XOSelected
             If DgnPictureList.RowCount <> 0 Then
                 If DgnPictureList.CurrentRow.Cells("photo_status").Value.ToString Is "Add" Then
@@ -423,7 +424,7 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowseFile_Click(sender As Object, e As EventArgs) Handles BtnBrowseFile.Click
             ofdFile.Title = "Ingrid File Picker"
             ofdFile.FileName = ""
@@ -434,7 +435,7 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnPeekFile_Click(sender As Object, e As EventArgs) Handles BtnPeekFile.Click
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
@@ -461,7 +462,7 @@ Namespace UI.Canvas
             End With
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnAddFile_Click(sender As Object, e As EventArgs) Handles BtnAddFile.Click
             Try
                 With varDataProperties
@@ -500,7 +501,7 @@ Namespace UI.Canvas
 
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DgnFileList_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgnFileList.CellContentClick
             Dim varSendergrid = DirectCast(sender, CMCv.UI.Control.Dgn)
 
@@ -520,17 +521,17 @@ Namespace UI.Canvas
             End If
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CommmsMenu_EventFileSave() Handles Com_mms_Menu.EventFileSave
             Call Save()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CommmsMenu_EventFileCancel() Handles Com_mms_Menu.EventFileCancel
             Me.Close()
         End Sub
 
-        <SupportedOSPlatform("windows")>
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CommmsMenu_EventFileUndoAll() Handles Com_mms_Menu.EventFileUndoAll
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
