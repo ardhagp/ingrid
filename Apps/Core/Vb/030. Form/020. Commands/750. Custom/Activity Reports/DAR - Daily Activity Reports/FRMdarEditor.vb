@@ -243,7 +243,7 @@ Namespace UI.Canvas
                     Next
 
                     If varNewPhotoAdded > 0 Then
-                        If (CMDdar.Editor.PushPhoto(varDataProperties, DgnPictureList, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
+                        If (CMDdar.Editor.PushPhoto(varDataProperties, DgnPictureList, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
                             UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + All pictures has been added"
                         Else
                             UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + With errors while adding pictures"
