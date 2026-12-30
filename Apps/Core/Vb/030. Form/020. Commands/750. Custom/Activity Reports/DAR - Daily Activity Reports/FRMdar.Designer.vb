@@ -230,7 +230,7 @@
             ' 
             DgnDARDate.AllowUserToAddRows = False
             DgnDARDate.AllowUserToDeleteRows = False
-            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(196), CByte(208), CByte(161))
+            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(205), CByte(210), CByte(161))
             DgnDARDate.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
             DgnDARDate.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
             DgnDARDate.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
@@ -239,7 +239,7 @@
             DgnDARDate.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle2.BackColor = Color.YellowGreen
-            DataGridViewCellStyle2.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle2.SelectionForeColor = Color.Black
@@ -250,7 +250,7 @@
             DgnDARDate.Columns.AddRange(New DataGridViewColumn() {employeeactivity_datetime, employeeactivity_longdate})
             DgnDARDate.Dock = DockStyle.Fill
             DgnDARDate.EnableHeadersVisualStyles = False
-            DgnDARDate.Font = New Font("Verdana", 8.0F)
+            DgnDARDate.Font = New Font("Verdana", 8F)
             DgnDARDate.Location = New Point(0, 0)
             DgnDARDate.Margin = New Padding(6, 5, 6, 5)
             DgnDARDate.Name = "DgnDARDate"
@@ -258,7 +258,7 @@
             DgnDARDate.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle5.BackColor = Color.YellowGreen
-            DataGridViewCellStyle5.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle5.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle5.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle5.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle5.SelectionForeColor = Color.Black
@@ -293,7 +293,7 @@
             employeeactivity_longdate.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             employeeactivity_longdate.DataPropertyName = "employeeactivity_longdate"
             DataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle4.Font = New Font("Microsoft Sans Serif", 12.0F)
+            DataGridViewCellStyle4.Font = New Font("Microsoft Sans Serif", 12F)
             DataGridViewCellStyle4.WrapMode = DataGridViewTriState.True
             employeeactivity_longdate.DefaultCellStyle = DataGridViewCellStyle4
             employeeactivity_longdate.HeaderText = "DATE"
@@ -316,7 +316,7 @@
             ' 
             TbctlStatistic.Controls.Add(dailyreports)
             TbctlStatistic.Dock = DockStyle.Fill
-            TbctlStatistic.Font = New Font("Segoe UI", 12.0F)
+            TbctlStatistic.Font = New Font("Segoe UI", 12F)
             TbctlStatistic.Location = New Point(0, 0)
             TbctlStatistic.Margin = New Padding(6, 5, 6, 5)
             TbctlStatistic.Name = "TbctlStatistic"
@@ -363,7 +363,7 @@
             ' 
             DgnDARActivity.AllowUserToAddRows = False
             DgnDARActivity.AllowUserToDeleteRows = False
-            DataGridViewCellStyle6.BackColor = Color.FromArgb(CByte(203), CByte(236), CByte(174))
+            DataGridViewCellStyle6.BackColor = Color.FromArgb(CByte(227), CByte(218), CByte(104))
             DgnDARActivity.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle6
             DgnDARActivity.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
             DgnDARActivity.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
@@ -372,7 +372,7 @@
             DgnDARActivity.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle7.BackColor = Color.YellowGreen
-            DataGridViewCellStyle7.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle7.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle7.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle7.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle7.SelectionForeColor = Color.Black
@@ -383,7 +383,7 @@
             DgnDARActivity.Columns.AddRange(New DataGridViewColumn() {areaaffected_name, employeeactivity_time, employeeactivity_description, employee_nickname, employee_id, employeeactivity_id})
             DataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle12.BackColor = SystemColors.Window
-            DataGridViewCellStyle12.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle12.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle12.ForeColor = SystemColors.ControlText
             DataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight
             DataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText
@@ -391,7 +391,7 @@
             DgnDARActivity.DefaultCellStyle = DataGridViewCellStyle12
             DgnDARActivity.Dock = DockStyle.Fill
             DgnDARActivity.EnableHeadersVisualStyles = False
-            DgnDARActivity.Font = New Font("Verdana", 8.0F)
+            DgnDARActivity.Font = New Font("Verdana", 8F)
             DgnDARActivity.Location = New Point(0, 0)
             DgnDARActivity.Margin = New Padding(6, 5, 6, 5)
             DgnDARActivity.MultiSelect = False
@@ -400,7 +400,7 @@
             DgnDARActivity.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle13.BackColor = Color.YellowGreen
-            DataGridViewCellStyle13.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle13.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle13.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle13.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle13.SelectionForeColor = Color.Black
@@ -507,7 +507,7 @@
             TbctlAttachment.Controls.Add(TPPhotos)
             TbctlAttachment.Controls.Add(TPFiles)
             TbctlAttachment.Dock = DockStyle.Fill
-            TbctlAttachment.Font = New Font("Segoe UI", 12.0F)
+            TbctlAttachment.Font = New Font("Segoe UI", 12F)
             TbctlAttachment.Location = New Point(0, 0)
             TbctlAttachment.Margin = New Padding(6, 5, 6, 5)
             TbctlAttachment.Name = "TbctlAttachment"
@@ -551,7 +551,7 @@
             ' 
             DgnPhoto.AllowUserToAddRows = False
             DgnPhoto.AllowUserToDeleteRows = False
-            DataGridViewCellStyle14.BackColor = Color.FromArgb(CByte(193), CByte(194), CByte(139))
+            DataGridViewCellStyle14.BackColor = Color.FromArgb(CByte(248), CByte(202), CByte(138))
             DgnPhoto.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle14
             DgnPhoto.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnPhoto.BorderStyle = BorderStyle.None
@@ -559,7 +559,7 @@
             DgnPhoto.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle15.BackColor = Color.YellowGreen
-            DataGridViewCellStyle15.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle15.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle15.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle15.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle15.SelectionForeColor = Color.Black
@@ -570,7 +570,7 @@
             DgnPhoto.Columns.AddRange(New DataGridViewColumn() {photo_id, photo_filename, photo_content, photo_uploader_nickname, photo_content_size, photo_score, photo_datetime, photo_uploader, photo_employee_fullname, photo_view})
             DgnPhoto.Dock = DockStyle.Fill
             DgnPhoto.EnableHeadersVisualStyles = False
-            DgnPhoto.Font = New Font("Verdana", 8.0F)
+            DgnPhoto.Font = New Font("Verdana", 8F)
             DgnPhoto.Location = New Point(0, 0)
             DgnPhoto.Margin = New Padding(6, 5, 6, 5)
             DgnPhoto.MultiSelect = False
@@ -579,7 +579,7 @@
             DgnPhoto.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle17.BackColor = Color.YellowGreen
-            DataGridViewCellStyle17.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle17.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle17.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle17.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle17.SelectionForeColor = Color.Black
@@ -710,7 +710,7 @@
             ' TlpPhotoButton
             ' 
             TlpPhotoButton.ColumnCount = 1
-            TlpPhotoButton.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            TlpPhotoButton.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
             TlpPhotoButton.Controls.Add(PctbxActivityPhoto, 0, 0)
             TlpPhotoButton.Controls.Add(TlpCopySave, 0, 1)
             TlpPhotoButton.Dock = DockStyle.Fill
@@ -718,8 +718,8 @@
             TlpPhotoButton.Margin = New Padding(6, 5, 6, 5)
             TlpPhotoButton.Name = "TlpPhotoButton"
             TlpPhotoButton.RowCount = 2
-            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
-            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Absolute, 70.0F))
+            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
+            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Absolute, 70F))
             TlpPhotoButton.Size = New Size(658, 429)
             TlpPhotoButton.TabIndex = 0
             ' 
@@ -744,11 +744,11 @@
             ' TlpCopySave
             ' 
             TlpCopySave.ColumnCount = 3
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 57.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33.0F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 57F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33F))
             TlpCopySave.Controls.Add(BtnCopyPhoto, 0, 0)
             TlpCopySave.Controls.Add(BtnSave, 2, 0)
             TlpCopySave.Controls.Add(BtnLike, 1, 0)
@@ -757,7 +757,7 @@
             TlpCopySave.Margin = New Padding(6, 5, 6, 5)
             TlpCopySave.Name = "TlpCopySave"
             TlpCopySave.RowCount = 1
-            TlpCopySave.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            TlpCopySave.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
             TlpCopySave.Size = New Size(646, 60)
             TlpCopySave.TabIndex = 106
             ' 
@@ -770,7 +770,7 @@
             BtnCopyPhoto.FlatAppearance.BorderSize = 2
             BtnCopyPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnCopyPhoto.FlatStyle = FlatStyle.Flat
-            BtnCopyPhoto.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnCopyPhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnCopyPhoto.ForeColor = Color.White
             BtnCopyPhoto.ImageAlign = ContentAlignment.MiddleRight
             BtnCopyPhoto.Location = New Point(6, 5)
@@ -793,7 +793,7 @@
             BtnSave.FlatAppearance.BorderSize = 2
             BtnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnSave.FlatStyle = FlatStyle.Flat
-            BtnSave.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnSave.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnSave.ForeColor = Color.White
             BtnSave.ImageAlign = ContentAlignment.MiddleLeft
             BtnSave.Location = New Point(357, 5)
@@ -816,7 +816,7 @@
             BtnLike.FlatAppearance.BorderSize = 2
             BtnLike.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnLike.FlatStyle = FlatStyle.Flat
-            BtnLike.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnLike.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnLike.ForeColor = Color.White
             BtnLike.Location = New Point(300, 5)
             BtnLike.Margin = New Padding(6, 5, 6, 5)
@@ -845,7 +845,7 @@
             ' 
             DgnFile.AllowUserToAddRows = False
             DgnFile.AllowUserToDeleteRows = False
-            DataGridViewCellStyle18.BackColor = Color.FromArgb(CByte(199), CByte(237), CByte(179))
+            DataGridViewCellStyle18.BackColor = Color.FromArgb(CByte(240), CByte(202), CByte(98))
             DgnFile.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle18
             DgnFile.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnFile.BorderStyle = BorderStyle.None
@@ -853,7 +853,7 @@
             DgnFile.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle19.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle19.BackColor = Color.YellowGreen
-            DataGridViewCellStyle19.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle19.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle19.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle19.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle19.SelectionForeColor = Color.Black
@@ -864,7 +864,7 @@
             DgnFile.Columns.AddRange(New DataGridViewColumn() {file_id, file_tag, file_content, file_employee_nickname, file_content_size, file_score, file_datetime, file_uploader, file_employee_fullname, file_view})
             DgnFile.Dock = DockStyle.Fill
             DgnFile.EnableHeadersVisualStyles = False
-            DgnFile.Font = New Font("Verdana", 8.0F)
+            DgnFile.Font = New Font("Verdana", 8F)
             DgnFile.Location = New Point(6, 5)
             DgnFile.Margin = New Padding(6, 5, 6, 5)
             DgnFile.MultiSelect = False
@@ -873,7 +873,7 @@
             DgnFile.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle21.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle21.BackColor = Color.YellowGreen
-            DataGridViewCellStyle21.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle21.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle21.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle21.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle21.SelectionForeColor = Color.Black
@@ -1004,7 +1004,7 @@
             ' 
             CboBy.DropDownStyle = ComboBoxStyle.DropDownList
             CboBy.FlatStyle = FlatStyle.Flat
-            CboBy.Font = New Font("Segoe UI", 12.0F)
+            CboBy.Font = New Font("Segoe UI", 12F)
             CboBy.FormattingEnabled = True
             CboBy.Location = New Point(1140, 22)
             CboBy.Margin = New Padding(6, 5, 6, 5)
@@ -1018,7 +1018,7 @@
             ChkEnableDateFilter.AutoSize = True
             ChkEnableDateFilter.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             ChkEnableDateFilter.FlatStyle = FlatStyle.Flat
-            ChkEnableDateFilter.Font = New Font("Segoe UI", 12.0F)
+            ChkEnableDateFilter.Font = New Font("Segoe UI", 12F)
             ChkEnableDateFilter.ForeColor = Color.White
             ChkEnableDateFilter.Location = New Point(644, 25)
             ChkEnableDateFilter.Margin = New Padding(6, 5, 6, 5)
@@ -1034,7 +1034,7 @@
             ChkEnableByFilter.AutoSize = True
             ChkEnableByFilter.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             ChkEnableByFilter.FlatStyle = FlatStyle.Flat
-            ChkEnableByFilter.Font = New Font("Segoe UI", 12.0F)
+            ChkEnableByFilter.Font = New Font("Segoe UI", 12F)
             ChkEnableByFilter.ForeColor = Color.White
             ChkEnableByFilter.Location = New Point(1063, 25)
             ChkEnableByFilter.Margin = New Padding(6, 5, 6, 5)
@@ -1048,7 +1048,7 @@
             ' DtpMonth
             ' 
             DtpMonth.CustomFormat = "MMMM yyyy"
-            DtpMonth.Font = New Font("Segoe UI", 12.0F)
+            DtpMonth.Font = New Font("Segoe UI", 12F)
             DtpMonth.Format = DateTimePickerFormat.Custom
             DtpMonth.Location = New Point(787, 22)
             DtpMonth.Margin = New Padding(6, 5, 6, 5)
@@ -1074,7 +1074,7 @@
             ' 
             ' FRMdar
             ' 
-            AutoScaleDimensions = New SizeF(10.0F, 25.0F)
+            AutoScaleDimensions = New SizeF(10F, 25F)
             ClientSize = New Size(1650, 1170)
             Margin = New Padding(10, 5, 10, 5)
             Name = "FRMdar"

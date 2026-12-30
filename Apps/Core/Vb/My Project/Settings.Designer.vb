@@ -76,18 +76,6 @@ Namespace My
             End Get
         End Property
         
-        <Global.System.Configuration.UserScopedSettingAttribute(),  _
-         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
-        Public Property PRODUCTIONMODE() As Boolean
-            Get
-                Return CType(Me("PRODUCTIONMODE"),Boolean)
-            End Get
-            Set
-                Me("PRODUCTIONMODE") = value
-            End Set
-        End Property
-        
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
@@ -269,6 +257,51 @@ Namespace My
         Public ReadOnly Property URL_Logo_DAR() As String
             Get
                 Return CType(Me("URL_Logo_DAR"),String)
+            End Get
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("True")>  _
+        Public Property Menu_DAR_Attachment() As Boolean
+            Get
+                Return CType(Me("Menu_DAR_Attachment"),Boolean)
+            End Get
+            Set
+                Me("Menu_DAR_Attachment") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-ima"& _ 
+            "ge-all-platforms/svg-FOLDER.svg")>  _
+        Public ReadOnly Property URL_Image_BROWSEFILE() As String
+            Get
+                Return CType(Me("URL_Image_BROWSEFILE"),String)
+            End Get
+        End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-ima"& _ 
+            "ge-all-platforms/svg-PREVIEW.svg")>  _
+        Public ReadOnly Property URL_Image_PREVIEW() As String
+            Get
+                Return CType(Me("URL_Image_PREVIEW"),String)
+            End Get
+        End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-ima"& _ 
+            "ge-all-platforms/svg-ADD.svg")>  _
+        Public ReadOnly Property URL_Image_ADD() As String
+            Get
+                Return CType(Me("URL_Image_ADD"),String)
             End Get
         End Property
     End Class

@@ -19,10 +19,9 @@
         Private varCurrentDate As Date
         Private varCurrentDateString As String
 
-        Private Const varMessageViewAttachment As String = "EventToolsViewAttachment"
+        'Private Const varMessageViewAttachment As String = "EventToolsViewAttachment"
 
         Private Const pCommand As String = "@Command"
-        Private Const pCustomActivityId As String = "@pCustomActivityId"
 
         ' ----------------------------------------------------------
         ' Form Events Handlers
@@ -99,11 +98,11 @@
             Com_mms_Menu.ShowMenuReports(CMCv.UI.View.MenuStrip.ShowItem.Yes)
 
             ' Show menu TOOLS > View Attachment
-            Com_mms_Menu.Visible(varMessageViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
+            Com_mms_Menu.Visible(tMenuTools.ViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
 
             ' Retrieve the value from the database usersettings, if yes then show Menu Show Attachment
             If (CMDdar.View.CheckSettings(varDataProperties, "viewphototab")) Then
-                Com_mms_Menu.Checked(varMessageViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
+                Com_mms_Menu.Checked(tMenuTools.ViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
                 SpcContent.Panel2Collapsed = False
                 Call LoadAttachment(varShowAttachment)
             Else
@@ -197,8 +196,7 @@
                     .CustomDailyActivityIsNew = True
                 Else
                     .CustomDailyActivityIsNew = False
-                    .AllParameters.Remove(pCustomActivityId)
-                    .AllParameters.Add(pCustomActivityId, CLng(DgnDARActivity.CurrentRow.Cells("employeeactivity_id").Value))
+                    SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityId, CULng(DgnDARActivity.CurrentRow.Cells(tEmployeeActivity.C_EmployeeActivityId).Value))
                 End If
             End With
         End Sub
@@ -239,12 +237,12 @@
         Private Sub LoadAttachment(ByVal istabattachmentvisible As Boolean)
             If (istabattachmentvisible) Then
                 DblBuffer(DgnPhoto)
-                CMDdar.View.DisplayPhotoGrid(varDataProperties, varContentID, DgnPhoto)
+                CMDdar.View.DisplayPhotoGrid(varDataProperties, DgnPhoto)
 
                 Call PhotoPlugin(varShowAttachment)
 
                 DblBuffer(DgnFile)
-                CMDdar.View.DisplayFileGrid(varDataProperties, varContentID, DgnFile)
+                CMDdar.View.DisplayFileGrid(varDataProperties, DgnFile)
             End If
         End Sub
 
@@ -273,8 +271,8 @@
                 .IngridFormTitle = "Add New Record"
                 .IngridFormSubtitle = "Add new activity"
                 .IngridFormIsDialog = True
-                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
-                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 800)
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 810)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
                 .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                 Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                 Display(Frm_dar_Editor,, varDataProperties)
@@ -315,8 +313,8 @@
                     .IngridFormTitle = "Update Record"
                     .IngridFormSubtitle = "Update activity"
                     .IngridFormIsDialog = True
-                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 830)
-                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 800)
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 810)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 700)
                     .IngridButtonHeight = CMCv.DpiHelper.PixelScale(Me, 52)
                     Frm_dar_Editor = New FRMdarEditor(varDataProperties)
                     Display(Frm_dar_Editor,, varDataProperties)
@@ -351,7 +349,7 @@
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                 Else
                     .CustomDailyActivityIsNew = False
-                    .IngridDecisionMessage = "Do you want to delete this record?" & vbCrLf & vbCrLf & "=======================================================" & vbCrLf & DgnDARActivity.CurrentRow.Cells("employeeactivity_description").Value.ToString & vbCrLf & "======================================================="
+                    .IngridDecisionMessage = "Do you want to delete this record?" & Environment.NewLine & Environment.NewLine & "=======================================================" & vbCrLf & DgnDARActivity.CurrentRow.Cells("employeeactivity_description").Value.ToString & vbCrLf & "======================================================="
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
 
                     If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
@@ -398,12 +396,12 @@
         ''' </summary>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub EventToolsViewAttachment() Handles Com_mms_Menu.EventToolsViewAttachment
-            If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
-                Com_mms_Menu.Checked(varMessageViewAttachment, CType(False, CMCv.UI.View.MenuStrip.ShowItem))
+            If (Com_mms_Menu.Checked(tMenuTools.ViewAttachment)) Then
+                Com_mms_Menu.Checked(tMenuTools.ViewAttachment, CType(False, CMCv.UI.View.MenuStrip.ShowItem))
                 SpcContent.Panel2Collapsed = True
                 varShowAttachment = False
             Else
-                Com_mms_Menu.Checked(varMessageViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
+                Com_mms_Menu.Checked(tMenuTools.ViewAttachment, CType(True, CMCv.UI.View.MenuStrip.ShowItem))
                 SpcContent.Panel2Collapsed = False
                 SpcContent.SplitterDistance = 200
                 SpcPhoto.SplitterDistance = (TPPhotos.Width - (300 + SpcPhoto.SplitterWidth))
@@ -468,7 +466,7 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdar_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-            If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
+            If (Com_mms_Menu.Checked(tMenuTools.ViewAttachment)) Then
                 CMDdar.View.SaveSettings(varDataProperties, "ViewPhotoTab", "True")
             Else
                 CMDdar.View.SaveSettings(varDataProperties, "ViewPhotoTab", "False")
@@ -477,8 +475,8 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdar_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
-            SpcDate.SplitterDistance = 190
-            If (Com_mms_Menu.Checked(varMessageViewAttachment)) Then
+            SpcDate.SplitterDistance = CMCv.DpiHelper.PixelScale(Me, 190)
+            If (Com_mms_Menu.Checked(tMenuTools.ViewAttachment)) Then
                 'SpcContent.SplitterDistance = 200
             End If
             SpcPhoto.SplitterDistance = (TPPhotos.Width - (300 + SpcPhoto.SplitterWidth))
@@ -639,7 +637,7 @@
             If PctbxActivityPhoto.Image Is Nothing Then
                 Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
             Else
-                SfdPhoto.Title = "Ingrid Photo - Save As..."
+                SfdPhoto.Title = My.Application.Info.AssemblyName.ToUpper & " - Save As..."
                 SfdPhoto.FileName = DgnPhoto.CurrentRow.Cells("photo_id").Value.ToString & ".jpg"
                 SfdPhoto.Filter = "Photo File|*.jpg"
 

@@ -2,7 +2,7 @@
     Public Class View
         Private Shared varIsEmpFilter As Boolean
         Private Shared varEmployeeID As String
-        Private Shared varContentID As String
+        'Private Shared varContentID As String
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function CheckSettings(dataproperties As LibApp.Ingrid.Global.Properties, attribute As String) As Boolean
@@ -220,7 +220,7 @@
 
                     varDatabaseRequestMysql(0).Query = $"select distinct {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
                                                        $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%d %b %Y'), " &
-                                                       $"char(13, 10), " &
+                                                       $"char(13, 10 using utf8mb4), " &
                                                        $"date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart},'%a')) as `employeeactivity_longdate` " &
                                                        $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
                                                        $"{varWhere} " &
@@ -340,13 +340,15 @@
                     End If
 
                     If (showattachment) Then
-                        If varDatabaseRequestMssql2008(2).DataGrid.RowCount = 0 Then
-                            varContentID = "-1"
-                        Else
-                            varContentID = varDatabaseRequestMssql2008(2).DataGrid.CurrentRow.Cells("employeeactivity_id").Value.ToString
-                        End If
-                        Call DisplayPhotoGrid(dataproperties, varContentID, photogrid)
-                        Call DisplayFileGrid(dataproperties, varContentID, filegrid)
+                        With varDataProperties
+                            Call DisplayPhotoGrid(dataproperties, photogrid)
+                            Call DisplayFileGrid(dataproperties, filegrid)
+                        End With
+                        'If varDatabaseRequestMssql2008(2).DataGrid.RowCount = 0 Then
+                        '    varContentID = "-1"
+                        'Else
+                        '    varContentID = varDatabaseRequestMssql2008(2).DataGrid.CurrentRow.Cells("employeeactivity_id").Value.ToString
+                        'End If
                     End If
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     ReDim varDatabaseRequestMysql(3)
@@ -395,21 +397,21 @@
                     ' Same day with time range format & different day format
                     varTimeFormat(2) = $"(case when (({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) And " &
                                        $"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart})) then " &
-                                       $"concat(time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), char(13, 10), time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s')) " &
+                                       $"concat(time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), char(13, 10 using utf8mb4)) " &
                                        $"" &
                                        $"when (({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} = {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) And " &
                                        $"({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd} > {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart})) then " &
-                                       $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, '%Y-%m-%d'), char(13, 10), " &
+                                       $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, '%Y-%m-%d'), char(13, 10 using utf8mb4), " &
                                        $"time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), ' - ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) " &
                                        $"" &
                                        $"when ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd} > {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}) then " &
                                        $"concat(date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, '%Y-%m-%d'), ' ', time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, '%H:%i:%s'), " &
-                                       $"char(13, 10), ' to ', char(13, 10), date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd}, '%Y-%m-%d'), ' ', " &
+                                       $"char(13, 10 using utf8mb4), ' to ', char(13, 10 using utf8mb4), date_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd}, '%Y-%m-%d'), ' ', " &
                                        $"time_format({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, '%H:%i:%s')) end) as `{tEmployeeActivity.C_EmployeeActivityTimeStart}`"
 
                     Dim varDescription As String = $"case when ({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback} is null) or (length({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback}) = 0) " &
                                                    $"then {tEmployeeActivity.C_EmployeeActivityDescription} " &
-                                                   $"else concat({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription}, char(13, 10, 13, 10), " &
+                                                   $"else concat({tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription}, char(13, 10, 13, 10 using utf8mb4), " &
                                                    $"'--- Feedback Note : ---', char(13, 10), {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback}) end as `{tEmployeeActivity.C_EmployeeActivityDescription}`"
 
                     varDatabaseRequestMysql(2).Query = $"select {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedName}, " &
@@ -446,13 +448,8 @@
                     End If
 
                     If (showattachment) Then
-                        If varDatabaseRequestMysql(2).DataGrid.RowCount = 0 Then
-                            varContentID = "-1"
-                        Else
-                            varContentID = varDatabaseRequestMysql(2).DataGrid.CurrentRow.Cells("employeeactivity_id").Value.ToString
-                        End If
-                        Call DisplayPhotoGrid(dataproperties, varContentID, photogrid)
-                        Call DisplayFileGrid(dataproperties, varContentID, filegrid)
+                        Call DisplayPhotoGrid(dataproperties, photogrid)
+                        Call DisplayFileGrid(dataproperties, filegrid)
                     End If
                 End If
             Catch ex As Exception
@@ -461,9 +458,8 @@
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Sub DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
+        Public Shared Sub DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
             ReDim varDatabaseRequestMssql2008(5)
-            Dim varContentId As String = contentid
 
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(4).Query = String.Format("select fi.file_id, fi.file_filename, fi.file_content, (convert(varchar(25),fi.file_content_size) + ' KB') " &
@@ -472,26 +468,34 @@
                                                     "em.employee_id = fi.file_uploader) as [employee_fullname], (select em.employee_nickname " &
                                                     "from dbo.man_employee em where em.employee_id = fi.file_uploader) as [employee_nickname], " &
                                                     "'' as [file_view] from db_universe_erp_file.dbo.sto_file fi where (fi.file_parent = '{0}' " &
-                                                    "and fi.file_filetype = 'jpg') order by fi.file_score desc, fi.file_datetime;", varContentId)
+                                                    "and fi.file_filetype = 'jpg') order by fi.file_score desc, fi.file_datetime;", "")
                 varDatabaseRequestMssql2008(4).DataGrid = filegrid
                 varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(4), "TPhotoFile")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(4).Query = $"select fi.file_id, fi.file_filename, fi.file_content, (convert(varchar(25),fi.file_content_size) + ' KB') " &
-                                                   $"as `file_content_size`, (convert(varchar(3),fi.file_score) + ' like(s)') as `file_score`, " &
-                                                   $"fi.file_datetime, fi.file_uploader, (select em.employee_fullname from dbo.man_employee em where " &
-                                                   $"em.employee_id = fi.file_uploader) as `employee_fullname`, (select em.employee_nickname " &
-                                                   $"from man_employee em where em.employee_id = fi.file_uploader) as `employee_nickname`, " &
-                                                   $"'' as `file_view` from sto_file fi where (fi.file_parent = '{varContentId}' " &
-                                                   $"and fi.file_filetype = 'jpg') order by fi.file_score desc, fi.file_datetime"
+                varDatabaseRequestMysql(4).Query = $"select {tAttachment.S}.{tAttachment.C_AttachmentId}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentFileNameOriginal}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentUrl}, " &
+                                                   $"(concat({tAttachment.S}.{tAttachment.C_AttachmentScore}, ' like(s)') as `file_score`, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentDateCreated}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentUploader}, " &
+                                                   $"({tEmployee.S}.{tEmployee.C_EmployeeFullName}) as `employee_fullname`, " &
+                                                   $"({tEmployee.S}.{tEmployee.C_EmployeeNickname}) as `employee_nickname`, " &
+                                                   $"'' as `file_view` " &
+                                                   $"from {tAttachment.TableName} {tAttachment.S} " &
+                                                   $"inner join {tEmployee.TableName} {tEmployee.S} " &
+                                                   $"on {tEmployee.S}.{tEmployee.C_EmployeeId} = {tAttachment.S}.{tAttachment.C_AttachmentUploader} " &
+                                                   $"where ({tAttachment.S}.{tAttachment.C_AttachmentParentId} = {tEmployeeActivity.P_EmployeeActivityId} " &
+                                                   $"and {tAttachment.S}.{tAttachment.C_AttachmentExtension} not in ('pdf')) " &
+                                                   $"order by {tAttachment.S}.{tAttachment.C_AttachmentScore} desc, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentDateCreated}"
                 varDatabaseRequestMysql(4).DataGrid = filegrid
-                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(4), "TPhotoFile")
+                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(4), tAttachment.TableName, dataproperties.AllParameters)
             End If
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Sub DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, contentid As String, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
+        Public Shared Sub DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, Optional recordyear As String = "")
             ReDim varDatabaseRequestMssql2008(6)
-            Dim varContentId As String = contentid
 
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(5).Query = String.Format("select fi.file_id, fi.file_filename, fi.file_tag, '' as [file_content], " &
@@ -501,7 +505,7 @@
                                                     "em.employee_id = fi.file_uploader) as [employee_fullname], (select em.employee_nickname " &
                                                     "from dbo.man_employee em where em.employee_id = fi.file_uploader) as [employee_nickname], " &
                                                     "'' as [file_view] from db_universe_erp_file.dbo.sto_file fi where (fi.file_parent = '{0}' and " &
-                                                    "fi.file_filetype = 'pdf') order by fi.file_datetime;", varContentId)
+                                                    "fi.file_filetype = 'pdf') order by fi.file_datetime;", tEmployeeActivity.C_EmployeeActivityId)
                 varDatabaseRequestMssql2008(5).DataGrid = filegrid
                 varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(5), "TFile")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
@@ -511,10 +515,10 @@
                                                    $"fi.file_uploader, (select em.employee_fullname from dbo.man_employee em where " &
                                                    $"em.employee_id = fi.file_uploader) as [employee_fullname], (select em.employee_nickname " &
                                                    $"from dbo.man_employee em where em.employee_id = fi.file_uploader) as `employee_nickname`, " &
-                                                   $"'' as `file_view` from db_universe_erp_file.dbo.sto_file fi where (fi.file_parent = '{varContentId}' and " &
+                                                   $"'' as `file_view` from db_universe_erp_file.dbo.sto_file fi where (fi.file_parent = {tEmployeeActivity.P_EmployeeActivityId} and " &
                                                    $"fi.file_filetype = 'pdf') order by fi.file_datetime;"
                 varDatabaseRequestMysql(5).DataGrid = filegrid
-                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(5), "TFile")
+                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(5), "TFile", dataproperties.AllParameters)
             End If
         End Sub
 
@@ -622,12 +626,16 @@
                 varDatabaseRequestMssql2008(1).Dropdown = listofaffectedarea
                 varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1), "TAffectedArea")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(1).Query = "select aa.areaaffected_id, aa.areaaffected_name from doc_areaaffected aa order by aa.areaaffected_order"
+                varDatabaseRequestMysql(1).Query = $"select {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedId}, " &
+                                                   $"{tAreaAffected.S}.{tAreaAffected.C_AreaAffectedName} " &
+                                                   $"from {tAreaAffected.TableName} {tAreaAffected.S} " &
+                                                   $"where {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedClient} = {tIngrid.P_ClientId} " &
+                                                   $"order by {tAreaAffected.S}.{tAreaAffected.C_AreaAffectedOrder}"
                 varDatabaseRequestMysql(1).Dropdown = listofaffectedarea
-                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1), "TAffectedArea")
+                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1), "TAffectedArea", dataproperties.AllParameters)
             End If
-            listofaffectedarea.DisplayMember = "areaaffected_name"
-            listofaffectedarea.ValueMember = "areaaffected_id"
+            listofaffectedarea.DisplayMember = $"{tAreaAffected.C_AreaAffectedName}"
+            listofaffectedarea.ValueMember = $"{tAreaAffected.C_AreaAffectedId}"
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -638,28 +646,61 @@
                 varDatabaseRequestMssql2008(1).Dropdown = listoftemplate
                 varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1), "TTemplate")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(1).Query = "select tp.template_id, tp.template_title from doc_template tp inner join sys_module mo on " &
-                "mo.module_id = tp.template_module where mo.module_code = 'DAR' order by tp.template_title"
+                varDatabaseRequestMysql(1).Query = $"select {tTemplate.S}.{tTemplate.C_TemplateId}, " &
+                                                   $"{tTemplate.S}.{tTemplate.C_TemplateTitle} " &
+                                                   $"from {tTemplate.TableName} {tTemplate.S} " &
+                                                   $"inner join {tModule.TableName} {tModule.S} " &
+                                                   $"on {tModule.S}.{tModule.C_ModuleId} = {tTemplate.S}.{tTemplate.C_TemplateModule} " &
+                                                   $"where {tModule.S}.{tModule.C_ModuleCode} = 'DAR' " &
+                                                   $"order by {tTemplate.S}.{tTemplate.C_TemplateTitle}"
                 varDatabaseRequestMysql(1).Dropdown = listoftemplate
-                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1), "TTemplate")
+                varDatabaseEngineMysql.GetDataTable(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1), "TTemplate", dataproperties.AllParameters)
             End If
-            listoftemplate.DisplayMember = "template_title"
-            listoftemplate.ValueMember = "template_id"
+            listoftemplate.DisplayMember = $"{tTemplate.C_TemplateTitle}"
+            listoftemplate.ValueMember = $"{tTemplate.C_TemplateId}"
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Function GetTemplateContent(dataproperties As LibApp.Ingrid.Global.Properties, listoftemplate As CMCv.UI.Control.Cbo) As String
             Dim varTemplateContent As String = String.Empty
+            SetValue(dataproperties.AllParameters, tTemplate.P_TemplateId, listoftemplate.SelectedValue)
 
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(1).Query = String.Format("select tp.template_text1 from dbo.doc_template tp where tp.template_id = '{0}'", listoftemplate.SelectedValue)
                 varTemplateContent = varDatabaseEngineMssql2008.GetValue(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query).ToString
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(1).Query = $"select tp.template_text1 from doc_template tp where tp.template_id = '{listoftemplate.SelectedValue}'"
-                varTemplateContent = varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query).ToString
+                varDatabaseRequestMysql(1).Query = $"select {tTemplate.S}.{tTemplate.C_TemplateText1} " &
+                                                   $"from {tTemplate.TableName} {tTemplate.S} " &
+                                                   $"where {tTemplate.S}.{tTemplate.C_TemplateId} = {tTemplate.P_TemplateId}"
+                varTemplateContent = varDatabaseEngineMysql.GetValue(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(1).Query, dataproperties.AllParameters).ToString
             End If
             Return varTemplateContent
         End Function
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Shared Sub GetEmployeeActivityProperties(dataproperties As LibApp.Ingrid.Global.Properties, datasetname As System.Data.DataSet)
+            If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
+                varDatabaseRequestMssql2008(0).Query = $"select ea.employeeactivity_id, ea.employeeactivity_datetime, ea.employeeactivity_time, " &
+                                                       $"ea.employeeactivity_datetime_end, ea.employeeactivity_time_end, ea.employeeactivity_areaaffected, " &
+                                                       $"ea.employeeactivity_template, ea.employeeactivity_description, ea.employeeactivity_feedback, " &
+                                                       $"ea.employeeactivity_employee from dbo.doc_employeeactivity ea"
+                'varDataSet = varDatabaseEngineMssql2008.GetDataTable(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1), "")
+            ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
+                varDatabaseRequestMysql(0).Query = $"select {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityId}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeStart}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDateEnd}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTimeEnd}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityAreaAffected}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityTemplate}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityDescription}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityFeedback}, " &
+                                                   $"{tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityEmployee} " &
+                                                   $"from {tEmployeeActivity.TableName} {tEmployeeActivity.S} " &
+                                                   $"where {tEmployeeActivity.S}.{tEmployeeActivity.C_EmployeeActivityId} = {tEmployeeActivity.P_EmployeeActivityId}"
+                varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(0).Query, datasetname, tEmployeeActivity.TableName, dataproperties.AllParameters)
+            End If
+        End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Shared Sub GetRowValue(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, datepart As CMCv.UI.Control.Dtp, timepart As CMCv.UI.Control.Meb, datepartend As CMCv.UI.Control.Dtp, timepartend As CMCv.UI.Control.Meb, listofaffectedarea As CMCv.UI.Control.Cbo, listoftemplate As CMCv.UI.Control.Cbo, templatecontent As CMCv.UI.Control.Txt, feedBack As CMCv.UI.Control.Txt)
@@ -767,9 +808,8 @@
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function DisplayPhotoGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.Dgn) As System.Data.DataSet
+        Public Shared Function DisplayAttachmentGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As ULong) As System.Data.DataSet
             varDataSet = New System.Data.DataSet
-            'ReDim varDatabaseRequestMssql2008(3)
 
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varDatabaseRequestMssql2008(2).Query = String.Format("select fi.file_id, fi.file_filename, fi.file_content, fi.file_datetime, fi.file_uploader " &
@@ -778,17 +818,31 @@
 
                 varDataSet = varDatabaseEngineMssql2008.GetDataSet(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(2), "TPhotoFileEditor")
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
-                varDatabaseRequestMysql(2).Query = $"select fi.file_id, fi.file_filename, fi.file_content, fi.file_datetime, fi.file_uploader " &
-                                                   $"from sto_file fi where (fi.file_parent = '{rowid}' and " &
-                                                   $"fi.file_filetype = 'jpg') order by fi.file_datetime;"
+                varDatabaseRequestMysql(2).Query = $"select {tAttachment.S}.{tAttachment.C_AttachmentId}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentFileNameOriginal}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentFileNameStandard}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentTag}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentExtension}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentUrl}, " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentUploader} " &
+                                                   $"from {tAttachment.TableName} {tAttachment.S} " &
+                                                   $"inner join {tEmployee.TableName} {tEmployee.S} " &
+                                                   $"on {tAttachment.S}.{tAttachment.C_AttachmentUploader} = {tEmployee.S}.{tEmployee.C_EmployeeId} " &
+                                                   $"inner join {tModule.TableName} {tModule.S} " &
+                                                   $"on {tAttachment.S}.{tAttachment.C_AttachmentModule} = {tModule.S}.{tModule.C_ModuleId} " &
+                                                   $"where ( " &
+                                                   $"{tModule.C_ModuleCode} = 'DAR' and " &
+                                                   $"{tAttachment.S}.{tAttachment.C_AttachmentParentId} = {tEmployeeActivity.P_EmployeeActivityId} " &
+                                                   $") " &
+                                                   $"order by {tAttachment.S}.{tAttachment.C_AttachmentDateCreated};"
 
-                varDataSet = varDatabaseEngineMysql.GetDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(2), "TPhotoFileEditor")
+                varDataSet = varDatabaseEngineMysql.GetDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varDatabaseRequestMysql(2), tAttachment.TableName, dataproperties.AllParameters)
             End If
             Return varDataSet
         End Function
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As String, filegrid As CMCv.UI.Control.Dgn) As System.Data.DataSet
+        Public Shared Function DisplayFileGrid(dataproperties As LibApp.Ingrid.Global.Properties, rowid As ULong) As System.Data.DataSet
             varDataSet = New System.Data.DataSet
             'ReDim varDatabaseRequestMssql2008(3)
 
@@ -840,22 +894,42 @@
                     varDatabaseEngineMssql2008.PushData(dataproperties.ConnectionDatabaseName, varDatabaseRequestMssql2008(1).Query)
                 ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                     If dataproperties.CustomDailyActivityIsNew Then
-                        varDatabaseRequestMysql(1).Query = $"insert into doc_employeeactivity(employeeactivity_areaaffected, " &
-                                                           $"employeeactivity_template, employeeactivity_datetime, employeeactivity_time, " &
-                                                           $"employeeactivity_datetime_end, employeeactivity_time_end, employeeactivity_description, " &
-                                                           $"employeeactivity_employee,employeeactivity_feedback,employeeactivity_createon) values " &
-                                                           $"(@CustomAreaAffectedId, @CustomTemplateId, @CustomActivityDateStart, @CustomActivityTimeStart, " &
-                                                           $"@CustomActivityDateEnd, @CustomActivityTimeEnd, @CustomActivityContent, (select usr.user_employee " &
-                                                           $"from sys_user usr where usr.user_id = @UserId),@CustomActivityFeedback, " &
-                                                           $"(select curdate()));"
+                        varDatabaseRequestMysql(1).Query = $"insert into {tEmployeeActivity.TableName}( " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityAreaAffected}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTemplate}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDateStart}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTimeStart}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDateEnd}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTimeEnd}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDescription}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityEmployee}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityFeedback}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDateCreated} " &
+                                                           $") values ( " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityAreaAffected}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityTemplate}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityDateStart}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityTimeStart}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityDateEnd}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityTimeEnd}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityDescription}, " &
+                                                           $"{tIngrid.P_EmployeeId}, " &
+                                                           $"{tEmployeeActivity.P_EmployeeActivityFeedback}, " &
+                                                           $"now() " &
+                                                           $");"
                     Else
-                        varDatabaseRequestMysql(1).Query = $"update doc_employeeactivity set employeeactivity_datetime = @CustomActivityDateStart, " &
-                                                           $"employeeactivity_time = @CustomActivityTimeStart, employeeactivity_datetime_end = @CustomActivityDateEnd, " &
-                                                           $"employeeactivity_time_end = @CustomActivityDateStart, employeeactivity_areaaffected = @CustomAffectedAreaId, " &
-                                                           $"employeeactivity_template = @CustomTemplateId, employeeactivity_description = @CustomActivityContent, " &
-                                                           $"employeeactivity_lastupdate = (select usr.user_employee from sys_user usr " &
-                                                           $"where usr.user_id = @UserId), employeeactivity_feedback = @CustomActivityFeedback, " &
-                                                           $"employeeactivity_updateon = (select curdate()) where employeeactivity_id = @CustomActivityId;"
+                        varDatabaseRequestMysql(1).Query = $"update {tEmployeeActivity.TableName} set " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDateStart} = {tEmployeeActivity.P_EmployeeActivityDateStart}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTimeStart} = {tEmployeeActivity.P_EmployeeActivityTimeStart}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDateEnd} = {tEmployeeActivity.P_EmployeeActivityDateEnd}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTimeEnd} = {tEmployeeActivity.P_EmployeeActivityTimeEnd}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityAreaAffected} = {tEmployeeActivity.P_EmployeeActivityAreaAffected}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityTemplate} = {tEmployeeActivity.P_EmployeeActivityTemplate}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityDescription} = {tEmployeeActivity.P_EmployeeActivityDescription}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityModifiedBy} = {tIngrid.P_EmployeeId}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityFeedback} = {tEmployeeActivity.P_EmployeeActivityFeedback}, " &
+                                                           $"{tEmployeeActivity.C_EmployeeActivityLastModified} = now() " &
+                                                           $"where {tEmployeeActivity.C_EmployeeActivityId} = {tEmployeeActivity.P_EmployeeActivityId}"
 
                         'varDatabaseRequestMysql(1).Query += $"update sto_file set file_parentdate = '{DatePart()}' " &
                         '                                     "where file_parent = '{rowid}';"
@@ -875,8 +949,9 @@
         End Function
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Shared Function PushPhoto(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, rowid As String, isnew As Boolean, parentdate As Date) As Boolean
+        Public Shared Function PushPhoto(dataproperties As LibApp.Ingrid.Global.Properties, filegrid As CMCv.UI.Control.Dgn, isnew As Boolean, parentdate As Date) As Boolean
             Dim varSuccess As Boolean = False
+            Dim parentid As ULong = CULng(dataproperties.AllParameters(tEmployeeActivity.P_EmployeeActivityId))
 
             Try
                 If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
@@ -897,7 +972,7 @@
                                                          "BEGIN WAITFOR DELAY '00:00:00.05' GOTO RETRY END END CATCH", varQuery)
 
                                 .Parameters.AddWithValue("@ID", eachRow.Cells("photo_id").Value)
-                                .Parameters.AddWithValue("@ParentID", rowid)
+                                .Parameters.AddWithValue("@ParentID", parentid)
                                 .Parameters.AddWithValue("@FileName", eachRow.Cells("photo_filename").Value)
                                 .Parameters.AddWithValue("@Uploader", eachRow.Cells("photo_uploader").Value)
                                 .Parameters.AddWithValue("@ParentDate", parentdate)
@@ -927,9 +1002,20 @@
                             Dim varQuery As String = String.Empty
 
                             varCommand = New MySql.Data.MySqlClient.MySqlCommand
-                            varQuery = "insert into sto_file([file_id], file_parent, file_filename, file_filetype, file_content, file_tag, " &
-                            "file_datetime, file_attribute, file_uploader, file_parentdate) values(@ID, @ParentID, @FileName, 'jpg', @FileContent, '', @DateNow, " &
-                            "'module=DAR;', @Uploader,@ParentDate);"
+                            varQuery = $"insert into {tAttachment.TableName}( " &
+                                       $"[file_id], " &
+                                       $"file_parent, " &
+                                       $"file_filename, " &
+                                       $"file_filetype, " &
+                                       $"file_content, " &
+                                       $"file_tag, " &
+                                       $"file_datetime, " &
+                                       $"file_attribute, " &
+                                       $"file_uploader, " &
+                                       $"file_parentdate " &
+                                       $") values ( " &
+                                       $"@ID, @ParentID, @FileName, 'jpg', @FileContent, '', @DateNow, " &
+                                       $"'module=DAR;', @Uploader, @ParentDate);"
 
                             With varCommand
                                 .CommandText = $"RETRY: BEGIN TRANSACTION BEGIN TRY {varQuery} COMMIT TRANSACTION END TRY " &
@@ -937,7 +1023,7 @@
                                                $"BEGIN WAITFOR DELAY '00:00:00.05' GOTO RETRY END END CATCH"
 
                                 .Parameters.AddWithValue("@ID", eachRow.Cells("photo_id").Value)
-                                .Parameters.AddWithValue("@ParentID", rowid)
+                                .Parameters.AddWithValue("@ParentID", parentid)
                                 .Parameters.AddWithValue("@FileName", eachRow.Cells("photo_filename").Value)
                                 .Parameters.AddWithValue("@Uploader", eachRow.Cells("photo_uploader").Value)
                                 .Parameters.AddWithValue("@ParentDate", parentdate)

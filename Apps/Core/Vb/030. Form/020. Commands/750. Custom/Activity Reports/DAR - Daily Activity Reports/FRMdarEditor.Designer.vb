@@ -22,12 +22,12 @@
         Private Sub InitializeComponent()
             components = New ComponentModel.Container()
             Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FRMdarEditor))
-            Dim DataGridViewCellStyle1 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle4 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle5 As DataGridViewCellStyle = New DataGridViewCellStyle()
-            Dim DataGridViewCellStyle6 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle7 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle8 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle9 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle10 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle11 As DataGridViewCellStyle = New DataGridViewCellStyle()
+            Dim DataGridViewCellStyle12 As DataGridViewCellStyle = New DataGridViewCellStyle()
             BtnSave = New CMCv.UI.Control.Btn(components)
             BtnCancel = New CMCv.UI.Control.Btn(components)
             CboTemplate = New CMCv.UI.Control.Cbo(components)
@@ -102,9 +102,9 @@
             PnlBottomButton.Controls.Add(ChkAddNew)
             PnlBottomButton.Controls.Add(BtnCancel)
             PnlBottomButton.Controls.Add(BtnSave)
-            PnlBottomButton.Location = New Point(0, 1057)
+            PnlBottomButton.Location = New Point(0, 1030)
             PnlBottomButton.Margin = New Padding(7, 5, 7, 5)
-            PnlBottomButton.Size = New Size(1200, 97)
+            PnlBottomButton.Size = New Size(1173, 97)
             PnlBottomButton.Controls.SetChildIndex(BtnSave, 0)
             PnlBottomButton.Controls.SetChildIndex(BtnCancel, 0)
             PnlBottomButton.Controls.SetChildIndex(ChkAddNew, 0)
@@ -112,16 +112,16 @@
             ' XOSubtitle
             ' 
             XOSubtitle.Location = New Point(117, 62)
-            XOSubtitle.Size = New Size(1095, 25)
+            XOSubtitle.Size = New Size(1068, 25)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.Size = New Size(1124, 48)
+            XOFormTitle.Size = New Size(1097, 48)
             ' 
             ' pnl_
             ' 
             pnl_.Margin = New Padding(7, 5, 7, 5)
-            pnl_.Size = New Size(1226, 110)
+            pnl_.Size = New Size(1199, 110)
             ' 
             ' XOPanel
             ' 
@@ -145,7 +145,7 @@
             XOPanel.Controls.Add(DtpStart)
             XOPanel.Controls.Add(CboTemplate)
             XOPanel.Margin = New Padding(7, 5, 7, 5)
-            XOPanel.Size = New Size(1226, 1038)
+            XOPanel.Size = New Size(1199, 1038)
             XOPanel.Controls.SetChildIndex(CboTemplate, 0)
             XOPanel.Controls.SetChildIndex(DtpStart, 0)
             XOPanel.Controls.SetChildIndex(TxtContent, 0)
@@ -176,7 +176,7 @@
             BtnSave.FlatStyle = FlatStyle.Flat
             BtnSave.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnSave.ForeColor = Color.White
-            BtnSave.Location = New Point(836, 13)
+            BtnSave.Location = New Point(809, 13)
             BtnSave.Margin = New Padding(6, 5, 6, 5)
             BtnSave.Name = "BtnSave"
             BtnSave.Size = New Size(167, 77)
@@ -199,7 +199,7 @@
             BtnCancel.FlatStyle = FlatStyle.Flat
             BtnCancel.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnCancel.ForeColor = Color.White
-            BtnCancel.Location = New Point(1013, 13)
+            BtnCancel.Location = New Point(986, 13)
             BtnCancel.Margin = New Padding(6, 5, 6, 5)
             BtnCancel.Name = "BtnCancel"
             BtnCancel.Size = New Size(167, 77)
@@ -221,7 +221,7 @@
             CboTemplate.Location = New Point(280, 222)
             CboTemplate.Margin = New Padding(6, 5, 6, 5)
             CboTemplate.Name = "CboTemplate"
-            CboTemplate.Size = New Size(383, 40)
+            CboTemplate.Size = New Size(694, 40)
             CboTemplate.TabIndex = 5
             CboTemplate.XOLinkedLabel = Nothing
             ' 
@@ -250,7 +250,7 @@
             TxtContent.Multiline = True
             TxtContent.Name = "TxtContent"
             TxtContent.ScrollBars = ScrollBars.Vertical
-            TxtContent.Size = New Size(901, 227)
+            TxtContent.Size = New Size(873, 227)
             TxtContent.TabIndex = 7
             TxtContent.Tag = "txt"
             TxtContent.XOAutoTrim = True
@@ -286,7 +286,7 @@
             CboArea.Location = New Point(280, 153)
             CboArea.Margin = New Padding(6, 5, 6, 5)
             CboArea.Name = "CboArea"
-            CboArea.Size = New Size(383, 40)
+            CboArea.Size = New Size(694, 40)
             CboArea.TabIndex = 4
             CboArea.XOLinkedLabel = Nothing
             ' 
@@ -319,7 +319,7 @@
             BtnGETContent.FlatStyle = FlatStyle.Flat
             BtnGETContent.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnGETContent.ForeColor = Color.White
-            BtnGETContent.Location = New Point(674, 208)
+            BtnGETContent.Location = New Point(986, 201)
             BtnGETContent.Margin = New Padding(6, 5, 6, 5)
             BtnGETContent.Name = "BtnGETContent"
             BtnGETContent.Size = New Size(167, 77)
@@ -339,7 +339,7 @@
             ChkAddNew.FlatStyle = FlatStyle.Flat
             ChkAddNew.Font = New Font("Segoe UI", 12F)
             ChkAddNew.ForeColor = Color.Tomato
-            ChkAddNew.Location = New Point(605, 28)
+            ChkAddNew.Location = New Point(578, 28)
             ChkAddNew.Margin = New Padding(6, 5, 6, 5)
             ChkAddNew.Name = "ChkAddNew"
             ChkAddNew.Size = New Size(221, 36)
@@ -392,7 +392,7 @@
             TxtFeedback.Multiline = True
             TxtFeedback.Name = "TxtFeedback"
             TxtFeedback.ScrollBars = ScrollBars.Vertical
-            TxtFeedback.Size = New Size(901, 116)
+            TxtFeedback.Size = New Size(873, 116)
             TxtFeedback.TabIndex = 8
             TxtFeedback.Tag = "txt"
             TxtFeedback.XOAutoTrim = True
@@ -431,7 +431,7 @@
             TbctlAttachment.Margin = New Padding(6, 5, 6, 5)
             TbctlAttachment.Name = "TbctlAttachment"
             TbctlAttachment.SelectedIndex = 0
-            TbctlAttachment.Size = New Size(910, 395)
+            TbctlAttachment.Size = New Size(873, 368)
             TbctlAttachment.TabIndex = 1002
             ' 
             ' tpPhotos
@@ -443,13 +443,14 @@
             tpPhotos.Margin = New Padding(6, 5, 6, 5)
             tpPhotos.Name = "tpPhotos"
             tpPhotos.Padding = New Padding(6, 5, 6, 5)
-            tpPhotos.Size = New Size(902, 350)
+            tpPhotos.Size = New Size(865, 323)
             tpPhotos.TabIndex = 0
-            tpPhotos.Text = "Photos"
+            tpPhotos.Text = "PHOTOS"
             tpPhotos.UseVisualStyleBackColor = True
             ' 
             ' PnlPhoto
             ' 
+            PnlPhoto.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             PnlPhoto.Controls.Add(BtnBrowsePhoto)
             PnlPhoto.Controls.Add(PctbxPhoto)
             PnlPhoto.Controls.Add(DgnPictureList)
@@ -460,27 +461,27 @@
             PnlPhoto.Location = New Point(6, 5)
             PnlPhoto.Margin = New Padding(6, 5, 6, 5)
             PnlPhoto.Name = "PnlPhoto"
-            PnlPhoto.Size = New Size(890, 340)
+            PnlPhoto.Size = New Size(853, 313)
             PnlPhoto.TabIndex = 11
             ' 
             ' BtnBrowsePhoto
             ' 
-            BtnBrowsePhoto.BackColor = Color.Black
+            BtnBrowsePhoto.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnBrowsePhoto.Cursor = Cursors.Hand
-            BtnBrowsePhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnBrowsePhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnBrowsePhoto.FlatAppearance.BorderSize = 2
-            BtnBrowsePhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnBrowsePhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnBrowsePhoto.FlatStyle = FlatStyle.Flat
             BtnBrowsePhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnBrowsePhoto.ForeColor = Color.White
-            BtnBrowsePhoto.Location = New Point(6, 5)
+            BtnBrowsePhoto.Location = New Point(6, 8)
             BtnBrowsePhoto.Margin = New Padding(6, 5, 6, 5)
             BtnBrowsePhoto.Name = "BtnBrowsePhoto"
             BtnBrowsePhoto.Size = New Size(54, 55)
             BtnBrowsePhoto.TabIndex = 5
             BtnBrowsePhoto.UseVisualStyleBackColor = False
             BtnBrowsePhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnBrowsePhoto.XOShowBorderOnFocus = False
+            BtnBrowsePhoto.XOShowBorderOnFocus = True
             BtnBrowsePhoto.XOValidateAllInput = False
             BtnBrowsePhoto.XOValidateAllInputTag = Nothing
             ' 
@@ -491,10 +492,10 @@
             PctbxPhoto.BackgroundImageLayout = ImageLayout.Zoom
             PctbxPhoto.ErrorImage = CType(resources.GetObject("PctbxPhoto.ErrorImage"), Image)
             PctbxPhoto.InitialImage = CType(resources.GetObject("PctbxPhoto.InitialImage"), Image)
-            PctbxPhoto.Location = New Point(616, 5)
+            PctbxPhoto.Location = New Point(579, 5)
             PctbxPhoto.Margin = New Padding(6, 5, 6, 5)
             PctbxPhoto.Name = "PctbxPhoto"
-            PctbxPhoto.Size = New Size(269, 335)
+            PctbxPhoto.Size = New Size(269, 308)
             PctbxPhoto.SizeMode = PictureBoxSizeMode.Zoom
             PctbxPhoto.TabIndex = 6
             PctbxPhoto.TabStop = False
@@ -506,21 +507,21 @@
             DgnPictureList.AllowUserToAddRows = False
             DgnPictureList.AllowUserToDeleteRows = False
             DgnPictureList.AllowUserToResizeRows = False
-            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(253), CByte(191), CByte(100))
-            DgnPictureList.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+            DataGridViewCellStyle7.BackColor = Color.FromArgb(CByte(243), CByte(234), CByte(154))
+            DgnPictureList.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle7
             DgnPictureList.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-            DgnPictureList.BackgroundColor = Color.FromArgb(CByte(255), CByte(255), CByte(192))
+            DgnPictureList.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnPictureList.BorderStyle = BorderStyle.None
             DgnPictureList.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnPictureList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle2.BackColor = Color.YellowGreen
-            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
-            DataGridViewCellStyle2.SelectionForeColor = Color.Black
-            DataGridViewCellStyle2.WrapMode = DataGridViewTriState.True
-            DgnPictureList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+            DataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle8.BackColor = Color.YellowGreen
+            DataGridViewCellStyle8.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle8.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle8.SelectionBackColor = Color.YellowGreen
+            DataGridViewCellStyle8.SelectionForeColor = Color.Black
+            DataGridViewCellStyle8.WrapMode = DataGridViewTriState.True
+            DgnPictureList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle8
             DgnPictureList.ColumnHeadersHeight = 43
             DgnPictureList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
             DgnPictureList.Columns.AddRange(New DataGridViewColumn() {photo_id, photo_filename, photo_datetime, photo_content, photo_status, photo_uploader, photo_delete})
@@ -532,18 +533,18 @@
             DgnPictureList.Name = "DgnPictureList"
             DgnPictureList.ReadOnly = True
             DgnPictureList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle3.BackColor = Color.YellowGreen
-            DataGridViewCellStyle3.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle3.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle3.SelectionBackColor = Color.Yellow
-            DataGridViewCellStyle3.SelectionForeColor = Color.Black
-            DataGridViewCellStyle3.WrapMode = DataGridViewTriState.True
-            DgnPictureList.RowHeadersDefaultCellStyle = DataGridViewCellStyle3
+            DataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle9.BackColor = Color.YellowGreen
+            DataGridViewCellStyle9.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle9.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle9.SelectionBackColor = Color.Yellow
+            DataGridViewCellStyle9.SelectionForeColor = Color.Black
+            DataGridViewCellStyle9.WrapMode = DataGridViewTriState.True
+            DgnPictureList.RowHeadersDefaultCellStyle = DataGridViewCellStyle9
             DgnPictureList.RowHeadersWidth = 62
             DgnPictureList.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
             DgnPictureList.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            DgnPictureList.Size = New Size(602, 262)
+            DgnPictureList.Size = New Size(565, 235)
             DgnPictureList.StandardTab = True
             DgnPictureList.TabIndex = 10
             DgnPictureList.XOIsGroupFirstRow = False
@@ -627,34 +628,34 @@
             ' 
             ' BtnPeekPhoto
             ' 
-            BtnPeekPhoto.BackColor = Color.Black
+            BtnPeekPhoto.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnPeekPhoto.Cursor = Cursors.Hand
-            BtnPeekPhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnPeekPhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnPeekPhoto.FlatAppearance.BorderSize = 2
-            BtnPeekPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnPeekPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnPeekPhoto.FlatStyle = FlatStyle.Flat
             BtnPeekPhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnPeekPhoto.ForeColor = Color.White
-            BtnPeekPhoto.Location = New Point(483, 5)
+            BtnPeekPhoto.Location = New Point(453, 5)
             BtnPeekPhoto.Margin = New Padding(6, 5, 6, 5)
             BtnPeekPhoto.Name = "BtnPeekPhoto"
             BtnPeekPhoto.Size = New Size(54, 55)
             BtnPeekPhoto.TabIndex = 8
             BtnPeekPhoto.UseVisualStyleBackColor = False
             BtnPeekPhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnPeekPhoto.XOShowBorderOnFocus = False
+            BtnPeekPhoto.XOShowBorderOnFocus = True
             BtnPeekPhoto.XOValidateAllInput = False
             BtnPeekPhoto.XOValidateAllInputTag = Nothing
             ' 
             ' TxtPhotoPath
             ' 
             TxtPhotoPath.Font = New Font("Segoe UI", 12F)
-            TxtPhotoPath.Location = New Point(70, 5)
+            TxtPhotoPath.Location = New Point(70, 16)
             TxtPhotoPath.Margin = New Padding(6, 5, 6, 5)
             TxtPhotoPath.MaxLength = 255
             TxtPhotoPath.Name = "TxtPhotoPath"
             TxtPhotoPath.ReadOnly = True
-            TxtPhotoPath.Size = New Size(401, 39)
+            TxtPhotoPath.Size = New Size(371, 39)
             TxtPhotoPath.TabIndex = 7
             TxtPhotoPath.Tag = "txt"
             TxtPhotoPath.XOAutoTrim = False
@@ -682,22 +683,22 @@
             ' 
             ' BtnAddPhoto
             ' 
-            BtnAddPhoto.BackColor = Color.Black
+            BtnAddPhoto.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnAddPhoto.Cursor = Cursors.Hand
-            BtnAddPhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnAddPhoto.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnAddPhoto.FlatAppearance.BorderSize = 2
-            BtnAddPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnAddPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnAddPhoto.FlatStyle = FlatStyle.Flat
             BtnAddPhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnAddPhoto.ForeColor = Color.White
-            BtnAddPhoto.Location = New Point(549, 5)
+            BtnAddPhoto.Location = New Point(519, 8)
             BtnAddPhoto.Margin = New Padding(6, 5, 6, 5)
             BtnAddPhoto.Name = "BtnAddPhoto"
             BtnAddPhoto.Size = New Size(54, 55)
             BtnAddPhoto.TabIndex = 9
             BtnAddPhoto.UseVisualStyleBackColor = False
             BtnAddPhoto.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnAddPhoto.XOShowBorderOnFocus = False
+            BtnAddPhoto.XOShowBorderOnFocus = True
             BtnAddPhoto.XOValidateAllInput = False
             BtnAddPhoto.XOValidateAllInputTag = Nothing
             ' 
@@ -708,13 +709,14 @@
             tpFiles.Margin = New Padding(6, 5, 6, 5)
             tpFiles.Name = "tpFiles"
             tpFiles.Padding = New Padding(6, 5, 6, 5)
-            tpFiles.Size = New Size(902, 350)
+            tpFiles.Size = New Size(841, 323)
             tpFiles.TabIndex = 1
             tpFiles.Text = "PDF"
             tpFiles.UseVisualStyleBackColor = True
             ' 
             ' PnlFile
             ' 
+            PnlFile.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             PnlFile.Controls.Add(BtnBrowseFile)
             PnlFile.Controls.Add(DgnFileList)
             PnlFile.Controls.Add(CboFileTag)
@@ -725,27 +727,27 @@
             PnlFile.Location = New Point(6, 5)
             PnlFile.Margin = New Padding(6, 5, 6, 5)
             PnlFile.Name = "PnlFile"
-            PnlFile.Size = New Size(890, 340)
+            PnlFile.Size = New Size(829, 313)
             PnlFile.TabIndex = 16
             ' 
             ' BtnBrowseFile
             ' 
-            BtnBrowseFile.BackColor = Color.Black
+            BtnBrowseFile.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnBrowseFile.Cursor = Cursors.Hand
-            BtnBrowseFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnBrowseFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnBrowseFile.FlatAppearance.BorderSize = 2
-            BtnBrowseFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnBrowseFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnBrowseFile.FlatStyle = FlatStyle.Flat
             BtnBrowseFile.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnBrowseFile.ForeColor = Color.White
-            BtnBrowseFile.Location = New Point(6, 5)
+            BtnBrowseFile.Location = New Point(6, 8)
             BtnBrowseFile.Margin = New Padding(6, 5, 6, 5)
             BtnBrowseFile.Name = "BtnBrowseFile"
             BtnBrowseFile.Size = New Size(54, 55)
             BtnBrowseFile.TabIndex = 10
             BtnBrowseFile.UseVisualStyleBackColor = False
             BtnBrowseFile.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnBrowseFile.XOShowBorderOnFocus = False
+            BtnBrowseFile.XOShowBorderOnFocus = True
             BtnBrowseFile.XOValidateAllInput = False
             BtnBrowseFile.XOValidateAllInputTag = Nothing
             ' 
@@ -754,21 +756,21 @@
             DgnFileList.AllowUserToAddRows = False
             DgnFileList.AllowUserToDeleteRows = False
             DgnFileList.AllowUserToResizeRows = False
-            DataGridViewCellStyle4.BackColor = Color.FromArgb(CByte(236), CByte(199), CByte(127))
-            DgnFileList.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle4
+            DataGridViewCellStyle10.BackColor = Color.FromArgb(CByte(207), CByte(242), CByte(155))
+            DgnFileList.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle10
             DgnFileList.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-            DgnFileList.BackgroundColor = Color.FromArgb(CByte(255), CByte(255), CByte(192))
+            DgnFileList.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnFileList.BorderStyle = BorderStyle.None
             DgnFileList.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnFileList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle5.BackColor = Color.YellowGreen
-            DataGridViewCellStyle5.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle5.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle5.SelectionBackColor = Color.YellowGreen
-            DataGridViewCellStyle5.SelectionForeColor = Color.Black
-            DataGridViewCellStyle5.WrapMode = DataGridViewTriState.True
-            DgnFileList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle5
+            DataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle11.BackColor = Color.YellowGreen
+            DataGridViewCellStyle11.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle11.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle11.SelectionBackColor = Color.YellowGreen
+            DataGridViewCellStyle11.SelectionForeColor = Color.Black
+            DataGridViewCellStyle11.WrapMode = DataGridViewTriState.True
+            DgnFileList.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle11
             DgnFileList.ColumnHeadersHeight = 43
             DgnFileList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
             DgnFileList.Columns.AddRange(New DataGridViewColumn() {file_id, file_filename, file_tag, file_datetime, file_content, file_status, file_uploader, file_delete})
@@ -780,18 +782,18 @@
             DgnFileList.Name = "DgnFileList"
             DgnFileList.ReadOnly = True
             DgnFileList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-            DataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle6.BackColor = Color.YellowGreen
-            DataGridViewCellStyle6.Font = New Font("Verdana", 8F)
-            DataGridViewCellStyle6.ForeColor = SystemColors.WindowText
-            DataGridViewCellStyle6.SelectionBackColor = Color.Yellow
-            DataGridViewCellStyle6.SelectionForeColor = Color.Black
-            DataGridViewCellStyle6.WrapMode = DataGridViewTriState.True
-            DgnFileList.RowHeadersDefaultCellStyle = DataGridViewCellStyle6
+            DataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft
+            DataGridViewCellStyle12.BackColor = Color.YellowGreen
+            DataGridViewCellStyle12.Font = New Font("Verdana", 8F)
+            DataGridViewCellStyle12.ForeColor = SystemColors.WindowText
+            DataGridViewCellStyle12.SelectionBackColor = Color.Yellow
+            DataGridViewCellStyle12.SelectionForeColor = Color.Black
+            DataGridViewCellStyle12.WrapMode = DataGridViewTriState.True
+            DgnFileList.RowHeadersDefaultCellStyle = DataGridViewCellStyle12
             DgnFileList.RowHeadersWidth = 62
             DgnFileList.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing
             DgnFileList.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-            DgnFileList.Size = New Size(880, 262)
+            DgnFileList.Size = New Size(819, 235)
             DgnFileList.StandardTab = True
             DgnFileList.TabIndex = 14
             DgnFileList.XOIsGroupFirstRow = False
@@ -891,7 +893,7 @@
             CboFileTag.FlatStyle = FlatStyle.Flat
             CboFileTag.Font = New Font("Segoe UI", 12F)
             CboFileTag.FormattingEnabled = True
-            CboFileTag.Location = New Point(440, 5)
+            CboFileTag.Location = New Point(391, 16)
             CboFileTag.Margin = New Padding(6, 5, 6, 5)
             CboFileTag.Name = "CboFileTag"
             CboFileTag.Size = New Size(310, 40)
@@ -901,12 +903,12 @@
             ' TxtFilePath
             ' 
             TxtFilePath.Font = New Font("Segoe UI", 12F)
-            TxtFilePath.Location = New Point(70, 5)
+            TxtFilePath.Location = New Point(70, 16)
             TxtFilePath.Margin = New Padding(6, 5, 6, 5)
             TxtFilePath.MaxLength = 255
             TxtFilePath.Name = "TxtFilePath"
             TxtFilePath.ReadOnly = True
-            TxtFilePath.Size = New Size(357, 39)
+            TxtFilePath.Size = New Size(309, 39)
             TxtFilePath.TabIndex = 11
             TxtFilePath.Tag = "txt"
             TxtFilePath.XOAutoTrim = False
@@ -934,43 +936,43 @@
             ' 
             ' BtnAddFile
             ' 
-            BtnAddFile.BackColor = Color.Black
+            BtnAddFile.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnAddFile.Cursor = Cursors.Hand
-            BtnAddFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnAddFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnAddFile.FlatAppearance.BorderSize = 2
-            BtnAddFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnAddFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnAddFile.FlatStyle = FlatStyle.Flat
             BtnAddFile.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-            BtnAddFile.ForeColor = Color.White
-            BtnAddFile.Location = New Point(827, 5)
+            BtnAddFile.ForeColor = Color.DarkGray
+            BtnAddFile.Location = New Point(795, 8)
             BtnAddFile.Margin = New Padding(6, 5, 6, 5)
             BtnAddFile.Name = "BtnAddFile"
             BtnAddFile.Size = New Size(54, 55)
             BtnAddFile.TabIndex = 13
             BtnAddFile.UseVisualStyleBackColor = False
             BtnAddFile.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnAddFile.XOShowBorderOnFocus = False
+            BtnAddFile.XOShowBorderOnFocus = True
             BtnAddFile.XOValidateAllInput = False
             BtnAddFile.XOValidateAllInputTag = Nothing
             ' 
             ' BtnPeekFile
             ' 
-            BtnPeekFile.BackColor = Color.Black
+            BtnPeekFile.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnPeekFile.Cursor = Cursors.Hand
-            BtnPeekFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(0), CByte(0), CByte(0))
+            BtnPeekFile.FlatAppearance.BorderColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             BtnPeekFile.FlatAppearance.BorderSize = 2
-            BtnPeekFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
+            BtnPeekFile.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(31), CByte(48), CByte(65))
             BtnPeekFile.FlatStyle = FlatStyle.Flat
             BtnPeekFile.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
-            BtnPeekFile.ForeColor = Color.White
-            BtnPeekFile.Location = New Point(761, 5)
+            BtnPeekFile.ForeColor = Color.DarkGray
+            BtnPeekFile.Location = New Point(713, 8)
             BtnPeekFile.Margin = New Padding(6, 5, 6, 5)
             BtnPeekFile.Name = "BtnPeekFile"
             BtnPeekFile.Size = New Size(54, 55)
             BtnPeekFile.TabIndex = 12
             BtnPeekFile.UseVisualStyleBackColor = False
             BtnPeekFile.XOButtonType = CMCv.UI.Control.ControlCodeBase.ButtonType.Custom
-            BtnPeekFile.XOShowBorderOnFocus = False
+            BtnPeekFile.XOShowBorderOnFocus = True
             BtnPeekFile.XOValidateAllInput = False
             BtnPeekFile.XOValidateAllInputTag = Nothing
             ' 
@@ -1068,7 +1070,7 @@
             ULbl7.Location = New Point(20, 662)
             ULbl7.Margin = New Padding(7, 5, 7, 5)
             ULbl7.Name = "ULbl7"
-            ULbl7.Size = New Size(250, 395)
+            ULbl7.Size = New Size(250, 368)
             ULbl7.TabIndex = 1009
             ULbl7.XOLabelColor = CMCv.UI.Control.ControlCodeBase.EnumColorSelect.Default
             ULbl7.XOLinkedText = Nothing
@@ -1079,7 +1081,7 @@
             ' FRMdarEditor
             ' 
             AutoScaleDimensions = New SizeF(10F, 25F)
-            ClientSize = New Size(1226, 1170)
+            ClientSize = New Size(1199, 1170)
             Margin = New Padding(10, 5, 10, 5)
             Name = "FRMdarEditor"
             PnlBottomButton.ResumeLayout(False)

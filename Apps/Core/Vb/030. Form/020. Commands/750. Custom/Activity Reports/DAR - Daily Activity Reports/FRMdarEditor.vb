@@ -1,4 +1,6 @@
-﻿Namespace UI.Canvas
+﻿Imports Microsoft.CodeAnalysis.VisualBasic.Syntax
+
+Namespace UI.Canvas
     Public Class FRMdarEditor
         Private WithEvents Com_mms_Menu As New CMCv.UI.View.MenuStrip
         Private Frm_dar_SinglePhotoViewer As FRMaddinsDARsinglePhotoViewer
@@ -6,22 +8,14 @@
 
         Public Event EventRecordSaved()
 
-        Private varDataSet(2) As System.Data.DataSet
+        Private IsLoading As Boolean
         Private varPhotoByte As Byte()
         Private varExtendedQuery As String
         Private varHour, varMinute As String
 
-        Private Const varMessageTablesPhotoFileEditor As String = "TPhotoFileEditor"
+        'Private Const varMessageTablesPhotoFileEditor As String = "TPhotoFileEditor"
         Private Const varMessageTableFileEditor As String = "TFileEditor"
 
-        Private Const pCustomAffectedAreaId As String = "@CustomAffectedAreaId"
-        Private Const pCustomTemplateId As String = "@CustomTemplateId"
-        Private Const pCustomActivityDateStart As String = "@CustomActivityDateStart"
-        Private Const pCustomActivityDateEnd As String = "@CustomActivityDateEnd"
-        Private Const pCustomActivityTimeStart As String = "@CustomActivityTimeStart"
-        Private Const pCustomActivityTimeEnd As String = "@CustomActivityTimeEnd"
-        Private Const pCustomActivityContent As String = "@CustomActivityContent"
-        Private Const pCustomActivityFeedback As String = "@CustomActivityFeedback"
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New(Optional dataproperties As LibApp.Ingrid.Global.Properties = Nothing)
@@ -38,60 +32,10 @@
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Private Sub GetAffectedArea()
-            CMDdar.Editor.GetAffectedArea(varDataProperties, CboArea)
-        End Sub
-
-        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Private Sub GetTemplateTitle()
-            CMDdar.Editor.GetTemplateTitle(varDataProperties, CboTemplate)
-        End Sub
-
-        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Sub CheckAllInput()
-            DtpStart.Focus()
-            MebStart.Focus()
-            DtpEnd.Focus()
-            MebEnd.Focus()
-            CboArea.Focus()
-            CboTemplate.Focus()
-            TxtContent.Focus()
-            BtnSave.Focus()
-        End Sub
-
-        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
-        Public Sub LoadAttachment()
-            varDataSet(0) = New System.Data.DataSet
-
-            DblBuffer(DgnPictureList)
-            DgnPictureList.Rows.Clear()
-            TxtPhotoPath.Clear()
-
-            varDataSet(0) = CMDdar.Editor.DisplayPhotoGrid(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DgnPictureList)
-
-            For i As Integer = 0 To varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows.Count - 1
-                DgnPictureList.Rows.Add(varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows(i).Item("file_id"), varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows(i).Item("file_filename"), varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows(i).Item("file_datetime"), varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows(i).Item("file_content"), "", varDataSet(0).Tables(varMessageTablesPhotoFileEditor).Rows(i).Item("file_uploader"))
-            Next
-
-            If DgnPictureList.RowCount = 0 Then
-                PctbxPhoto.Image = Nothing
-            End If
-
-            DgnFileList.Rows.Clear()
-            TxtFilePath.Clear()
-
-            varDataSet(1) = New System.Data.DataSet
-
-            DblBuffer(DgnFileList)
-            varDataSet(1) = CMDdar.Editor.DisplayFileGrid(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DgnFileList)
-
-            For i As Integer = 0 To varDataSet(1).Tables(varMessageTableFileEditor).Rows.Count - 1
-                DgnFileList.Rows.Add(varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_id"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_filename"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_tag"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_datetime"), varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_content"), "", varDataSet(1).Tables(varMessageTableFileEditor).Rows(i).Item("file_uploader"))
-            Next
-        End Sub
-
-        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub FRMdarEditor_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+            Call LoadIcons()
+
+            IsLoading = True
             Call GetAffectedArea()
             Call GetTemplateTitle()
 
@@ -113,22 +57,28 @@
             End If
 
             If (varDataProperties.CustomDailyActivityIsNew) Then
-                varDataProperties.CustomDailyActivityId = CMCv.Security.Encryption.MD5()
+                SetValue(varDataProperties.AllParameters, tEmployeeActivity.P_EmployeeActivityToken, CMCv.Security.Encryption.MD5()) ' this will be used to identify the record when saving to mysql database
+                varDataProperties.CustomDailyActivityId = CMCv.Security.Encryption.MD5() ' this will be used to identify the record when saving to old sql server database
                 MebStart.Text = varHour & ":" & varMinute
                 MebEnd.Text = varHour & ":" & varMinute
                 TxtContent.Text = String.Empty
                 ChkAddNew.Visible = True
-                DtpStart.MinDate = CType("01/01/" & Year(Now()), Date)
+                DtpStart.MinDate = CDate($"2015-01-01 00:00:00")
+                DtpStart.MaxDate = Now.Date
+                DtpStart.Value = Now.Date
+                DtpEnd.MaxDate = DateAdd(DateInterval.Year, 99, Now.Date)
+                DtpEnd.MinDate = CDate($"{Now.Date.Year}-{Now.Date.Month}-{Now.Date.Day} 00:00:00")
+                DtpEnd.Value = Now.Date
             Else
                 Call LoadData()
                 ChkAddNew.Visible = False
             End If
 
             With CboFileTag
-                .Items.Add("PACKING LIST / MANIFEST")
+                .Items.Add("MANIFEST / PACKING LIST")
                 .SelectedIndex = 0
                 .Items.Add("CERTIFICATE")
-                .Items.Add("MSDS / MANUALS")
+                .Items.Add("SDS / TDS")
                 .Items.Add("BOOK / REFERENCE")
                 .Items.Add("LETTER / AGREEMENT")
                 .Items.Add("REVISION")
@@ -137,6 +87,81 @@
 
             DtpStart.MaxDate = DtpEnd.Value
             DtpEnd.MinDate = DtpStart.Value
+            IsLoading = False
+        End Sub
+
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub GetAffectedArea()
+            CMDdar.Editor.GetAffectedArea(varDataProperties, CboArea)
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub GetTemplateTitle()
+            CMDdar.Editor.GetTemplateTitle(varDataProperties, CboTemplate)
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub LoadIcons()
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_EDIT, XOLogo,
+                                                                        , 512, 512, True, "Module")
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_BROWSEFILE,
+                                                                       BtnBrowsePhoto,, 24, 24, True, "Button", Me)
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_BROWSEFILE,
+                                                                       BtnBrowseFile,, 24, 24, True, "Button", Me)
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_PREVIEW,
+                                                                       BtnPeekPhoto,, 24, 24, True, "Button", Me)
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_PREVIEW,
+                                                                       BtnPeekFile,, 24, 24, True, "Button", Me)
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_ADD,
+                                                                       BtnAddPhoto,, 24, 24, True, "Button", Me)
+            CMCv.ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Image_ADD,
+                                                                       BtnAddFile,, 24, 24, True, "Button", Me)
+
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub CheckAllInput()
+            DtpStart.Focus()
+            MebStart.Focus()
+            DtpEnd.Focus()
+            MebEnd.Focus()
+            CboArea.Focus()
+            CboTemplate.Focus()
+            TxtContent.Focus()
+            BtnSave.Focus()
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Public Sub LoadAttachment()
+            Dim varDataSet As New System.Data.DataSet
+
+            DblBuffer(DgnPictureList)
+            DgnPictureList.Rows.Clear()
+            TxtPhotoPath.Clear()
+
+            DblBuffer(DgnFileList)
+            DgnFileList.Rows.Clear()
+            TxtFilePath.Clear()
+
+            varDataSet = CMDdar.Editor.DisplayAttachmentGrid(varDataProperties, CULng(varDataProperties.AllParameters(tEmployeeActivity.P_EmployeeActivityId)))
+
+            With varDataSet.Tables(tAttachment.TableName)
+                If .Rows.Count > 0 Then
+                    For i As Integer = 0 To .Rows.Count - 1
+                        If .Rows(i).Item(tAttachment.C_AttachmentExtension).ToString.ToLower IsNot "pdf" Then
+                            DgnPictureList.Rows.Add(.Rows(i).Item(tAttachment.C_AttachmentId), .Rows(i).Item(tAttachment.C_AttachmentFileNameOriginal), .Rows(i).Item(tAttachment.C_AttachmentTag), .Rows(i).Item(tAttachment.C_AttachmentDateCreated), .Rows(i).Item(tAttachment.C_AttachmentUrl), "", .Rows(i).Item(tAttachment.C_AttachmentUploader))
+                        ElseIf .Rows(i).Item(tAttachment.C_AttachmentExtension).ToString.ToLower = "pdf" Then
+                            DgnFileList.Rows.Add(.Rows(i).Item(tAttachment.C_AttachmentId), .Rows(i).Item(tAttachment.C_AttachmentFileNameOriginal), .Rows(i).Item(tAttachment.C_AttachmentTag), .Rows(i).Item(tAttachment.C_AttachmentDateCreated), .Rows(i).Item(tAttachment.C_AttachmentUrl), "", .Rows(i).Item(tAttachment.C_AttachmentUploader))
+                        End If
+                    Next
+                End If
+            End With
+            varDataSet = Nothing
+
+            If DgnPictureList.RowCount = 0 Then
+                PctbxPhoto.Image = Nothing
+            End If
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -176,116 +201,134 @@
 
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-                .IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
-                                         "Make sure you have Start Time, End Time, Area Affected, Activity Template selected and Description are properly filled."
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Alert
-            End With
 
-            If (TxtContent.Text = String.Empty) OrElse (CboArea.Items.Count = 0) OrElse (CboTemplate.Items.Count = 0) OrElse (MebStart.Text = String.Empty) OrElse (MebEnd.Text = String.Empty) Then
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
-            varActivityStartString = Format(DtpStart.Value, "yyyy-mm-dd") & " " & MebStart.Text.Replace(".", ":")
-            varActivityEndString = Format(DtpEnd.Value, "yyyy-mm-dd") & " " & MebEnd.Text.Replace(".", ":")
-            varActivityStartDate = CDate(varActivityStartString)
-            varActivityEndDate = CDate(varActivityEndString)
-
-            varDataProperties.IngridDecisionMessage = "Cannot save your record." & Environment.NewLine &
-                                                      "Start Time should be less than End Time."
-
-            If (varActivityStartDate > varActivityEndDate) Then
-                Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                Return
-            End If
-
-            With varDataProperties
-                .AllParameters.Remove(pCustomAffectedAreaId)
-                .AllParameters.Add(pCustomAffectedAreaId, CboArea.SelectedValue)
-                .AllParameters.Remove(pCustomTemplateId)
-                .AllParameters.Add(pCustomTemplateId, CboTemplate.SelectedValue)
-                .AllParameters.Remove(pCustomActivityDateStart)
-                .AllParameters.Add(pCustomActivityDateStart, Format(DtpStart.Value, "yyyy-mm-dd"))
-                .AllParameters.Remove(pCustomActivityTimeStart)
-                .AllParameters.Add(pCustomActivityTimeStart, MebStart.Text.Replace(".", ":"))
-                .AllParameters.Remove(pCustomActivityTimeEnd)
-                .AllParameters.Add(pCustomActivityTimeEnd, MebEnd.Text.Replace(".", ":"))
-                .AllParameters.Remove(pCustomActivityContent)
-                .AllParameters.Add(pCustomActivityContent, TxtContent.XOSqlText)
-                .AllParameters.Remove(pCustomActivityFeedback)
-                .AllParameters.Add(pCustomActivityFeedback, TxtFeedback.XOSqlText)
-            End With
-
-            If (CMDdar.Editor.PushData(varDataProperties, varExtendedQuery)) Then
-                varExtendedQuery = String.Empty
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
-
-                Dim varNewPhotoAdded As Integer = 0
-                For Each eachrow As DataGridViewRow In DgnPictureList.Rows
-                    If eachrow.Cells("photo_status").Value.ToString Is "Add" Then
-                        varNewPhotoAdded += 1
-                    End If
-                Next
-
-                If varNewPhotoAdded > 0 Then
-                    If (CMDdar.Editor.PushPhoto(varDataProperties, DgnPictureList, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + All pictures has been added"
-                    Else
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + With errors while adding pictures"
-                    End If
-
-                    DgnPictureList.Rows.Clear()
-                    PctbxPhoto.Image = Nothing
+                If (TxtContent.Text = String.Empty) OrElse (CboArea.Items.Count = 0) OrElse (CboTemplate.Items.Count = 0) OrElse (MebStart.Text = String.Empty) OrElse (MebEnd.Text = String.Empty) Then
+                    .IngridDecisionMessage = $"Cannot save your record." & Environment.NewLine &
+                                             $"Make sure you have Start Time, End Time, Area Affected, Activity Template selected and Description are properly filled."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
                 End If
 
-                'Add new File
-                Dim varNewFileAdded As Integer = 0
-                For Each eachrow As DataGridViewRow In DgnFileList.Rows
-                    If eachrow.Cells("file_status").Value.ToString Is "Add" Then
-                        varNewFileAdded += 1
-                    End If
-                Next
+                varActivityStartString = $"{DtpStart.Value.Year}-{DtpStart.Value.Month}-{DtpStart.Value.Day} {MebStart.Text.Replace(".", ":")}"
+                varActivityEndString = $"{DtpEnd.Value.Year}-{DtpEnd.Value.Month}-{DtpEnd.Value.Day} {MebEnd.Text.Replace(".", ":")}"
+                varActivityStartDate = CDate(varActivityStartString)
+                varActivityEndDate = CDate(varActivityEndString)
 
-                If varNewFileAdded > 0 Then
-                    If (CMDdar.Editor.PushFile(varDataProperties, DgnFileList, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + All file has been added"
-                    Else
-                        UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + With errors while adding files"
-                    End If
-
-                    DgnFileList.Rows.Clear()
-                    PctbxPhoto.Image = Nothing
+                If (varActivityStartDate > varActivityEndDate) Then
+                    varDataProperties.IngridDecisionMessage = $"Cannot save your record." & Environment.NewLine &
+                                                              $"Start Time should be less than End Time."
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Return
                 End If
-                RaiseEvent EventRecordSaved()
-            Else
-                UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
-                Return
-            End If
 
-            TxtContent.Text = String.Empty
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityAreaAffected, CboArea.SelectedValue)
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityTemplate, CboTemplate.SelectedValue)
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityDateStart, $"{DtpStart.Value.Year}-{DtpStart.Value.Month}-{DtpStart.Value.Day}")
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityTimeStart, MebStart.Text.Replace(".", ":"))
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityDateEnd, $"{DtpEnd.Value.Year}-{DtpEnd.Value.Month}-{DtpEnd.Value.Day}")
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityTimeEnd, MebEnd.Text.Replace(".", ":"))
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityDescription, TxtContent.XOSqlText)
+                SetValue(.AllParameters, tEmployeeActivity.P_EmployeeActivityFeedback, TxtFeedback.XOSqlText)
 
-            If Not (ChkAddNew.Checked) Then
-                Me.Close()
-            Else
-                varDataProperties.CustomDailyActivityId = CMCv.Security.Encryption.MD5()
-            End If
+                If (CMDdar.Editor.PushData(varDataProperties, varExtendedQuery)) Then
+                    varExtendedQuery = String.Empty
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Success"
+
+                    Dim varNewPhotoAdded As Integer = 0
+                    For Each eachrow As DataGridViewRow In DgnPictureList.Rows
+                        If eachrow.Cells("photo_status").Value.ToString Is "Add" Then
+                            varNewPhotoAdded += 1
+                        End If
+                    Next
+
+                    If varNewPhotoAdded > 0 Then
+                        If (CMDdar.Editor.PushPhoto(varDataProperties, DgnPictureList, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + All pictures has been added"
+                        Else
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + With errors while adding pictures"
+                        End If
+
+                        DgnPictureList.Rows.Clear()
+                        PctbxPhoto.Image = Nothing
+                    End If
+
+                    'Add new File
+                    Dim varNewFileAdded As Integer = 0
+                    For Each eachrow As DataGridViewRow In DgnFileList.Rows
+                        If eachrow.Cells("file_status").Value.ToString Is "Add" Then
+                            varNewFileAdded += 1
+                        End If
+                    Next
+
+                    If varNewFileAdded > 0 Then
+                        If (CMDdar.Editor.PushFile(varDataProperties, DgnFileList, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, varDataProperties.CustomDailyActivityIsNew, DtpStart.Value)) Then
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + All file has been added"
+                        Else
+                            UI.Canvas.FRMmainframe6.Ts_status.Text = "Success + With errors while adding files"
+                        End If
+
+                        DgnFileList.Rows.Clear()
+                        PctbxPhoto.Image = Nothing
+                    End If
+                    RaiseEvent EventRecordSaved()
+                Else
+                    UI.Canvas.FRMmainframe6.Ts_status.Text = "Failed to save"
+                    Return
+                End If
+
+                TxtContent.Text = String.Empty
+
+                If Not (ChkAddNew.Checked) Then
+                    Me.Close()
+                Else
+                    varDataProperties.CustomDailyActivityId = CMCv.Security.Encryption.MD5()
+                End If
+            End With
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub LoadData()
-            CMDdar.Editor.GetRowValue(varDataProperties, Convert.ToString(varDataProperties.CustomDailyActivityId).ToString, DtpStart, MebStart, DtpEnd, MebEnd, CboArea, CboTemplate, TxtContent, TxtFeedback)
+            CMDdar.Editor.GetEmployeeActivityProperties(varDataProperties, varDatasetIngrid)
+            If varDatasetIngrid.Tables(tEmployeeActivity.TableName).Rows.Count = 0 Then
+                With varDataProperties
+                    .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                    .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
+                    .IngridDecisionSubtitle = "Record not found"
+                    .IngridDecisionMessage = "This record cannot be found, it may deleted or locked recently"
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+
+                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                    Me.Close()
+                    Return
+                End With
+            End If
+            With varDatasetIngrid.Tables(tEmployeeActivity.TableName).Rows(0)
+                DtpEnd.MaxDate = DateAdd(DateInterval.Year, 99, CDate(.Item(tEmployeeActivity.C_EmployeeActivityDateEnd)))
+                DtpEnd.MinDate = CDate(.Item(tEmployeeActivity.C_EmployeeActivityDateStart))
+                DtpStart.MaxDate = CDate(.Item(tEmployeeActivity.C_EmployeeActivityDateStart))
+                DtpStart.Value = CDate(.Item(tEmployeeActivity.C_EmployeeActivityDateStart))
+                DtpEnd.Value = CDate(.Item(tEmployeeActivity.C_EmployeeActivityDateEnd))
+                MebStart.Text = .Item(tEmployeeActivity.C_EmployeeActivityTimeStart).ToString
+                MebEnd.Text = .Item(tEmployeeActivity.C_EmployeeActivityTimeEnd).ToString
+                CboArea.SelectedValue = .Item(tEmployeeActivity.C_EmployeeActivityAreaAffected).ToString
+                CboTemplate.SelectedValue = .Item(tEmployeeActivity.C_EmployeeActivityTemplate).ToString
+                TxtContent.Text = .Item(tEmployeeActivity.C_EmployeeActivityDescription).ToString
+                TxtFeedback.Text = .Item(tEmployeeActivity.C_EmployeeActivityFeedback).ToString
+            End With
             Call LoadAttachment()
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub CboTemplate_KeyDown(sender As Object, e As KeyEventArgs) Handles CboTemplate.KeyDown
             With varDataProperties
-                .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-                .IngridDecisionMessage = "Do you want to replace Description with template content?"
-                .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
-
                 If e.KeyCode = Keys.Enter Then
                     If Not (.CustomDailyActivityIsNew) Then
+                        .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
+                        .IngridDecisionMessage = "Do you want to replace Description with template content?"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
+
                         If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = System.Windows.Forms.DialogResult.Yes Then
                             TxtContent.Text = CMDdar.Editor.GetTemplateContent(varDataProperties, CboTemplate)
                         End If
@@ -298,7 +341,9 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub DtpStart_ValueChanged(sender As Object, e As EventArgs) Handles DtpStart.ValueChanged
-            DtpEnd.MinDate = DtpStart.Value
+            If Not IsLoading Then
+                DtpEnd.MinDate = DtpStart.Value
+            End If
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -312,21 +357,24 @@
                 With varDataProperties
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                     .IngridDecisionSubtitle = String.Empty
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+
+                    If TxtPhotoPath.Text.Trim = String.Empty Then
+                        .IngridDecisionMessage = "Please select your photo"
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
+                    ElseIf Not CMCv.OperatingSystem.File.Info.IsExists(TxtPhotoPath.Text) Then
+                        .IngridDecisionMessage = "Your photo cannot be found."
+                        .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
+                    ElseIf Not (CMCv.OperatingSystem.File.Upload.IsAllowedSize(TxtPhotoPath.Text, varMaxUploadSizePhoto, True)) Then
+                        Return
+                    End If
                 End With
 
-                If TxtPhotoPath.Text.Trim = String.Empty Then
-                    varDataProperties.IngridDecisionMessage = "Plase pick your photo first."
-                    varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
-                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                    Return
-                ElseIf Not CMCv.OperatingSystem.File.Info.IsExists(TxtPhotoPath.Text) Then
-                    varDataProperties.IngridDecisionMessage = "Your photo cannot be found."
-                    varDataProperties.IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.FileNotFound
-                    Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
-                    Return
-                ElseIf Not (CMCv.OperatingSystem.File.Upload.IsAllowedSize(TxtPhotoPath.Text, varMaxUploadSizePhoto, True)) Then
-                    Return
-                End If
 
                 Dim varRow As Object() = Nothing
                 Dim varDate As Date = Now
@@ -346,13 +394,33 @@
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub BtnBrowsePhoto_Click(sender As Object, e As EventArgs) Handles BtnBrowsePhoto.Click
-            OfdPhoto.Title = "Ingrid Photo Picker"
-            OfdPhoto.FileName = ""
-            OfdPhoto.Filter = "Photo File|*.Jpg;*.Jpeg"
+            With varDataProperties
+                OfdPhoto.Title = My.Application.Info.AssemblyName.ToUpper & " - Select Photo"
+                OfdPhoto.FileName = ""
+                OfdPhoto.Filter = "Image File|*.Jpg;*.Jpeg"
 
-            If OfdPhoto.ShowDialog = DialogResult.OK Then
-                TxtPhotoPath.Text = OfdPhoto.FileName
-            End If
+                ' If the user selects a file and clicks "OK," validate the file format and size. If the file is valid, process it and update the employee's photo properties. If the user cancels the dialog or selects an invalid file, handle accordingly.
+                If OfdPhoto.ShowDialog = DialogResult.OK Then
+                    Dim result = LibAPI.Api.Magika.Validate(OfdPhoto.FileName, {"jpg", "jpeg"})
+
+                    ' If the selected file is not a valid JPG or JPEG format, display an alert message and exit the subroutine.
+                    If Not result.IsValid Then
+                        .IngridDecisionMessage = result.Reason & Environment.NewLine &
+                                                     "Please select a JPG or JPEG file."
+                        .IngridDecisionSubtitle = "Invalid Photo Format"
+                        .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                        .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+                        Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
+                        Return
+                    End If
+
+                    ' Update the employee's photo properties with the selected file's name and extension.
+                    'SetValue(varDataProperties.AllParameters, tAttachment.P_AttachmentFileNameOriginal, IO.Path.GetFileName(OfdPhoto.FileName))
+                    'Dim ext As String = IO.Path.GetExtension(OfdPhoto.FileName).ToLower()
+
+                    TxtPhotoPath.Text = OfdPhoto.FileName
+                End If
+            End With
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -360,9 +428,11 @@
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                 If TxtPhotoPath.Text.Trim = String.Empty Then
-                    .IngridDecisionMessage = "Plase pick your photo first."
+                    .IngridDecisionMessage = "Please select your photo"
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
@@ -391,19 +461,21 @@
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridDecisionMessage = "Do you want to remove selected photo?"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Delete
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
+
+                If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
+                    If DgnPictureList.CurrentRow.Cells("photo_status").Value IsNot "Add" Then
+                        varExtendedQuery += String.Format("delete from db_universe_erp_file.dbo.sto_file where [file_id] = '{0}';", DgnPictureList.CurrentRow.Cells("photo_id").Value)
+                    End If
+
+                    DgnPictureList.Rows.Remove(DgnPictureList.SelectedRows(0))
+
+                    If DgnPictureList.RowCount = 0 Then
+                        PctbxPhoto.Image = Nothing
+                    End If
+                End If
             End With
-
-            If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
-                If DgnPictureList.CurrentRow.Cells("photo_status").Value IsNot "Add" Then
-                    varExtendedQuery += String.Format("delete from db_universe_erp_file.dbo.sto_file where [file_id] = '{0}';", DgnPictureList.CurrentRow.Cells("photo_id").Value)
-                End If
-
-                DgnPictureList.Rows.Remove(DgnPictureList.SelectedRows(0))
-
-                If DgnPictureList.RowCount = 0 Then
-                    PctbxPhoto.Image = Nothing
-                End If
-            End If
         End Sub
 
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
@@ -440,9 +512,11 @@
             With varDataProperties
                 .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                 If TxtFilePath.Text.Trim = String.Empty Then
-                    .IngridDecisionMessage = "Plase pick your file first."
+                    .IngridDecisionMessage = "Please select your file first."
                     .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.NoFileSelected
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
@@ -467,7 +541,8 @@
             Try
                 With varDataProperties
                     .IngridWindowName = My.Application.Info.AssemblyName.ToUpper
-
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                     If TxtFilePath.Text.Trim = String.Empty Then
                         .IngridDecisionMessage = "Plase pick your PDF file first."
@@ -510,6 +585,8 @@
                 .IngridDecisionMessage = "Do you want to remove selected file?"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
             End With
 
             If TypeOf varSendergrid.Columns(e.ColumnIndex) Is DataGridViewButtonColumn AndAlso e.RowIndex >= 0 AndAlso Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then
@@ -517,7 +594,6 @@
                     varExtendedQuery += String.Format("delete from db_universe_erp_file.dbo.sto_file where [file_id] = '{0}';", DgnFileList.CurrentRow.Cells("file_id").Value)
                 End If
                 DgnFileList.Rows.Remove(DgnFileList.SelectedRows(0))
-
             End If
         End Sub
 
@@ -538,6 +614,8 @@
                 .IngridDecisionMessage = "Do you want to undo all changes?"
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Question
                 .IngridDecisionSubtitle = String.Empty
+                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
             End With
 
             If Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Question, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.YesNo) = DialogResult.Yes Then

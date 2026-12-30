@@ -136,14 +136,16 @@
                 If varDatasetIngrid.Tables(dtSettings).Rows(0).Item(tSettings.C_SettingsStorageProvider).ToString = "Disabled" Then
                     .IngridDecisionMessage = "Photo upload is disabled. Please contact your system administrator."
                     .IngridDecisionSubtitle = "Cloud storage is disabled"
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If
 
                 ' Open a file dialog for the user to select a photo file.
-                OfdPhoto.Title = "INGRID - Select Photo"
+                OfdPhoto.Title = My.Application.Info.AssemblyName.ToUpper & " - Select Photo"
                 OfdPhoto.FileName = ""
-                OfdPhoto.Filter = "Photo File|*.Jpg;*.Jpeg"
+                OfdPhoto.Filter = "Image File|*.Jpg;*.Jpeg"
 
                 ' If the user selects a file and clicks "OK," validate the file format and size. If the file is valid, process it and update the employee's photo properties. If the user cancels the dialog or selects an invalid file, handle accordingly.
                 If OfdPhoto.ShowDialog = DialogResult.OK Then
@@ -154,6 +156,8 @@
                         .IngridDecisionMessage = result.Reason & Environment.NewLine &
                                                  "Please select a JPG or JPEG file."
                         .IngridDecisionSubtitle = "Invalid Photo Format"
+                        .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                        .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                         Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Alert, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                         Return
                     End If
@@ -614,11 +618,11 @@
                                          varCannotSaveMessage
                 .IngridDecisionTitle = LibApp.Ingrid.Global.PopupType.Error
                 .IngridDecisionSubtitle = String.Empty
-                .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
-                .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
 
                 ' If any invalid inputs are found (i.e., the invalid score is greater than 0), display an error message indicating that certain fields have not been entered correctly and prompt the user to ensure that all required items are checked. The message includes a title and a list of the specific issues found. After displaying the message, the method returns without proceeding to save the data.
                 If varInvalidScore > 0 Then
+                    .IngridFormWidth = CMCv.DpiHelper.PixelScale(Me, 750)
+                    .IngridFormHeight = CMCv.DpiHelper.PixelScale(Me, 450)
                     Decision(varDataProperties, CMCv.UI.Canvas.FRMdialogBox.MessageIcon.Error, CMCv.UI.Canvas.FRMdialogBox.MessageTypes.OkOnly)
                     Return
                 End If

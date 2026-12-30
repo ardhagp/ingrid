@@ -8,9 +8,6 @@
     <Setting Name="URL_Paypal" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://www.paypal.me/ardhagp</Value>
     </Setting>
-    <Setting Name="PRODUCTIONMODE" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">True</Value>
-    </Setting>
     <Setting Name="URL_Wiki" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://github.com/ardhagp/ingrid/wiki/01.-Home</Value>
     </Setting>
@@ -61,6 +58,18 @@
     </Setting>
     <Setting Name="URL_Logo_DAR" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/module-logo-all-platforms/svg-DAR.svg</Value>
+    </Setting>
+    <Setting Name="Menu_DAR_Attachment" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="URL_Image_BROWSEFILE" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-image-all-platforms/svg-FOLDER.svg</Value>
+    </Setting>
+    <Setting Name="URL_Image_PREVIEW" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-image-all-platforms/svg-PREVIEW.svg</Value>
+    </Setting>
+    <Setting Name="URL_Image_ADD" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-image-all-platforms/svg-ADD.svg</Value>
     </Setting>
   </Settings>
 </SettingsFile>

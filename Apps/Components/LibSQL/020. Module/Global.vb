@@ -20,6 +20,8 @@
 
     Public dstTableName As New LibApp.Table.Dataset.Name
 
+    Public tMenu As New LibApp.Components.Menu.Tools
+
     Public tIngrid As New LibApp.Table.Application.Ingrid
 
     Public tCompany As New LibApp.Table.Man.Company
@@ -39,6 +41,7 @@
     Public tSettings As New LibApp.Table.Sys.Settings
     Public tClient As New LibApp.Table.Sys.Client
     Public tAttachment As New LibApp.Table.File.Attachment
+    Public tAttachmentExtension As New LibApp.Table.File.Extension
 
     ''' <summary>
     ''' Display a custom message box with specified parameters. This function creates an instance of the CMCv.UI.Canvas.FRMdialogbox class, sets its properties based on the provided arguments, and shows the dialog box to the user. The function returns the result of the dialog box interaction, indicating which button was pressed by the user.
