@@ -473,6 +473,7 @@
                         End If
                         varContextMenu?.Dispose()
                     Catch
+
                     End Try
                 End If
 

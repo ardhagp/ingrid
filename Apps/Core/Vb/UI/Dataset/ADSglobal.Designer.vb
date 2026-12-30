@@ -48,6 +48,8 @@ Namespace Ingrid.UI.Dataset
         
         Private tableDatabaseProperties As DatabasePropertiesDataTable
         
+        Private tablecus_employeeactivity As cus_employeeactivityDataTable
+        
         Private _schemaSerializationMode As Global.System.Data.SchemaSerializationMode = Global.System.Data.SchemaSerializationMode.IncludeSchema
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -111,6 +113,9 @@ Namespace Ingrid.UI.Dataset
                 End If
                 If (Not (ds.Tables("DatabaseProperties")) Is Nothing) Then
                     MyBase.Tables.Add(New DatabasePropertiesDataTable(ds.Tables("DatabaseProperties")))
+                End If
+                If (Not (ds.Tables("cus_employeeactivity")) Is Nothing) Then
+                    MyBase.Tables.Add(New cus_employeeactivityDataTable(ds.Tables("cus_employeeactivity")))
                 End If
                 Me.DataSetName = ds.DataSetName
                 Me.Prefix = ds.Prefix
@@ -241,6 +246,16 @@ Namespace Ingrid.UI.Dataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+         Global.System.ComponentModel.Browsable(false),  _
+         Global.System.ComponentModel.DesignerSerializationVisibility(Global.System.ComponentModel.DesignerSerializationVisibility.Content)>  _
+        Public ReadOnly Property cus_employeeactivity() As cus_employeeactivityDataTable
+            Get
+                Return Me.tablecus_employeeactivity
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.BrowsableAttribute(true),  _
          Global.System.ComponentModel.DesignerSerializationVisibilityAttribute(Global.System.ComponentModel.DesignerSerializationVisibility.Visible)>  _
         Public Overrides Property SchemaSerializationMode() As Global.System.Data.SchemaSerializationMode
@@ -338,6 +353,9 @@ Namespace Ingrid.UI.Dataset
                 End If
                 If (Not (ds.Tables("DatabaseProperties")) Is Nothing) Then
                     MyBase.Tables.Add(New DatabasePropertiesDataTable(ds.Tables("DatabaseProperties")))
+                End If
+                If (Not (ds.Tables("cus_employeeactivity")) Is Nothing) Then
+                    MyBase.Tables.Add(New cus_employeeactivityDataTable(ds.Tables("cus_employeeactivity")))
                 End If
                 Me.DataSetName = ds.DataSetName
                 Me.Prefix = ds.Prefix
@@ -437,6 +455,12 @@ Namespace Ingrid.UI.Dataset
                     Me.tableDatabaseProperties.InitVars
                 End If
             End If
+            Me.tablecus_employeeactivity = CType(MyBase.Tables("cus_employeeactivity"),cus_employeeactivityDataTable)
+            If (initTable = true) Then
+                If (Not (Me.tablecus_employeeactivity) Is Nothing) Then
+                    Me.tablecus_employeeactivity.InitVars
+                End If
+            End If
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -469,6 +493,8 @@ Namespace Ingrid.UI.Dataset
             MyBase.Tables.Add(Me.tablefile_attachment)
             Me.tableDatabaseProperties = New DatabasePropertiesDataTable()
             MyBase.Tables.Add(Me.tableDatabaseProperties)
+            Me.tablecus_employeeactivity = New cus_employeeactivityDataTable()
+            MyBase.Tables.Add(Me.tablecus_employeeactivity)
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -534,6 +560,12 @@ Namespace Ingrid.UI.Dataset
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Private Function ShouldSerializeDatabaseProperties() As Boolean
+            Return false
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Private Function ShouldSerializecus_employeeactivity() As Boolean
             Return false
         End Function
         
@@ -627,6 +659,9 @@ Namespace Ingrid.UI.Dataset
         
         <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Delegate Sub DatabasePropertiesRowChangeEventHandler(ByVal sender As Object, ByVal e As DatabasePropertiesRowChangeEvent)
+        
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Delegate Sub cus_employeeactivityRowChangeEventHandler(ByVal sender As Object, ByVal e As cus_employeeactivityRowChangeEvent)
         
         '''<summary>
         '''Represents the strongly named DataTable class.
@@ -770,7 +805,7 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Overloads Function Addman_companyRow(ByVal company_id As Decimal, ByVal company_code As String, ByVal company_name As String, ByVal company_searchterm1 As String, ByVal company_searchterm2 As String, ByVal company_description As String) As man_companyRow
+            Public Overloads Function Addman_companyRow(ByVal company_id As ULong, ByVal company_code As String, ByVal company_name As String, ByVal company_searchterm1 As String, ByVal company_searchterm2 As String, ByVal company_description As String) As man_companyRow
                 Dim rowman_companyRow As man_companyRow = CType(Me.NewRow,man_companyRow)
                 Dim columnValuesArray() As Object = New Object() {company_id, company_code, company_name, company_searchterm1, company_searchterm2, company_description}
                 rowman_companyRow.ItemArray = columnValuesArray
@@ -806,7 +841,7 @@ Namespace Ingrid.UI.Dataset
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Private Sub InitClass()
-                Me.columncompany_id = New Global.System.Data.DataColumn("company_id", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+                Me.columncompany_id = New Global.System.Data.DataColumn("company_id", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columncompany_id)
                 Me.columncompany_code = New Global.System.Data.DataColumn("company_code", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columncompany_code)
@@ -1450,7 +1485,7 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Overloads Function Addman_departmentRow(ByVal department_id As String, ByVal department_company As String, ByVal department_code As String, ByVal department_name As String, ByVal department_description As String) As man_departmentRow
+            Public Overloads Function Addman_departmentRow(ByVal department_id As ULong, ByVal department_company As ULong, ByVal department_code As String, ByVal department_name As String, ByVal department_description As String) As man_departmentRow
                 Dim rowman_departmentRow As man_departmentRow = CType(Me.NewRow,man_departmentRow)
                 Dim columnValuesArray() As Object = New Object() {department_id, department_company, department_code, department_name, department_description}
                 rowman_departmentRow.ItemArray = columnValuesArray
@@ -1485,9 +1520,9 @@ Namespace Ingrid.UI.Dataset
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Private Sub InitClass()
-                Me.columndepartment_id = New Global.System.Data.DataColumn("department_id", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                Me.columndepartment_id = New Global.System.Data.DataColumn("department_id", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columndepartment_id)
-                Me.columndepartment_company = New Global.System.Data.DataColumn("department_company", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                Me.columndepartment_company = New Global.System.Data.DataColumn("department_company", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columndepartment_company)
                 Me.columndepartment_code = New Global.System.Data.DataColumn("department_code", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columndepartment_code)
@@ -1495,7 +1530,6 @@ Namespace Ingrid.UI.Dataset
                 MyBase.Columns.Add(Me.columndepartment_name)
                 Me.columndepartment_description = New Global.System.Data.DataColumn("department_description", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columndepartment_description)
-                Me.columndepartment_company.MaxLength = 32
             End Sub
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -1777,7 +1811,7 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Overloads Function Addman_positionRow(ByVal position_id As Decimal, ByVal department_company As String, ByVal position_department As String, ByVal position_code As String, ByVal position_name As String, ByVal position_description As String, ByVal position_parent As String) As man_positionRow
+            Public Overloads Function Addman_positionRow(ByVal position_id As ULong, ByVal department_company As ULong, ByVal position_department As ULong, ByVal position_code As String, ByVal position_name As String, ByVal position_description As String, ByVal position_parent As String) As man_positionRow
                 Dim rowman_positionRow As man_positionRow = CType(Me.NewRow,man_positionRow)
                 Dim columnValuesArray() As Object = New Object() {position_id, department_company, position_department, position_code, position_name, position_description, position_parent}
                 rowman_positionRow.ItemArray = columnValuesArray
@@ -1814,11 +1848,11 @@ Namespace Ingrid.UI.Dataset
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Private Sub InitClass()
-                Me.columnposition_id = New Global.System.Data.DataColumn("position_id", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+                Me.columnposition_id = New Global.System.Data.DataColumn("position_id", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnposition_id)
-                Me.columndepartment_company = New Global.System.Data.DataColumn("department_company", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                Me.columndepartment_company = New Global.System.Data.DataColumn("department_company", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columndepartment_company)
-                Me.columnposition_department = New Global.System.Data.DataColumn("position_department", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                Me.columnposition_department = New Global.System.Data.DataColumn("position_department", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnposition_department)
                 Me.columnposition_code = New Global.System.Data.DataColumn("position_code", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnposition_code)
@@ -2139,7 +2173,7 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Overloads Function Addmat_plantRow(ByVal plant_id As Decimal, ByVal plant_company As String, ByVal company_code As String, ByVal plant_code As String, ByVal plant_name As String, ByVal plant_searchterm1 As String, ByVal plant_searchterm2 As String, ByVal plant_description As String, ByVal plant_address As String, ByVal plant_postalcode As String) As mat_plantRow
+            Public Overloads Function Addmat_plantRow(ByVal plant_id As ULong, ByVal plant_company As ULong, ByVal company_code As String, ByVal plant_code As String, ByVal plant_name As String, ByVal plant_searchterm1 As String, ByVal plant_searchterm2 As String, ByVal plant_description As String, ByVal plant_address As String, ByVal plant_postalcode As String) As mat_plantRow
                 Dim rowmat_plantRow As mat_plantRow = CType(Me.NewRow,mat_plantRow)
                 Dim columnValuesArray() As Object = New Object() {plant_id, plant_company, company_code, plant_code, plant_name, plant_searchterm1, plant_searchterm2, plant_description, plant_address, plant_postalcode}
                 rowmat_plantRow.ItemArray = columnValuesArray
@@ -2179,9 +2213,9 @@ Namespace Ingrid.UI.Dataset
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Private Sub InitClass()
-                Me.columnplant_id = New Global.System.Data.DataColumn("plant_id", GetType(Decimal), Nothing, Global.System.Data.MappingType.Element)
+                Me.columnplant_id = New Global.System.Data.DataColumn("plant_id", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnplant_id)
-                Me.columnplant_company = New Global.System.Data.DataColumn("plant_company", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                Me.columnplant_company = New Global.System.Data.DataColumn("plant_company", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columnplant_company)
                 Me.columncompany_code = New Global.System.Data.DataColumn("company_code", GetType(String), Nothing, Global.System.Data.MappingType.Element)
                 MyBase.Columns.Add(Me.columncompany_code)
@@ -4894,6 +4928,429 @@ Namespace Ingrid.UI.Dataset
         End Class
         
         '''<summary>
+        '''Represents the strongly named DataTable class.
+        '''</summary>
+        <Global.System.Serializable(),  _
+         Global.System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")>  _
+        Partial Public Class cus_employeeactivityDataTable
+            Inherits Global.System.Data.TypedTableBase(Of cus_employeeactivityRow)
+            
+            Private columnemployeeactivity_id As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_employee As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_areaaffected As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_template As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_date_start As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_time_start As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_date_end As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_time_end As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_description As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_feedback As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_token As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_datecreated As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_lastmodified As Global.System.Data.DataColumn
+            
+            Private columnemployeeactivity_modifiedby As Global.System.Data.DataColumn
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub New()
+                MyBase.New
+                Me.TableName = "cus_employeeactivity"
+                Me.BeginInit
+                Me.InitClass
+                Me.EndInit
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Friend Sub New(ByVal table As Global.System.Data.DataTable)
+                MyBase.New
+                Me.TableName = table.TableName
+                If (table.CaseSensitive <> table.DataSet.CaseSensitive) Then
+                    Me.CaseSensitive = table.CaseSensitive
+                End If
+                If (table.Locale.ToString <> table.DataSet.Locale.ToString) Then
+                    Me.Locale = table.Locale
+                End If
+                If (table.Namespace <> table.DataSet.Namespace) Then
+                    Me.Namespace = table.Namespace
+                End If
+                Me.Prefix = table.Prefix
+                Me.MinimumCapacity = table.MinimumCapacity
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+             System.ObsoleteAttribute("This API supports obsolete formatter-based serialization. It should not be called"& _ 
+                " or extended by application code.", DiagnosticId:="SYSLIB0051")>  _
+            Protected Sub New(ByVal info As Global.System.Runtime.Serialization.SerializationInfo, ByVal context As Global.System.Runtime.Serialization.StreamingContext)
+                MyBase.New(info, context)
+                Me.InitVars
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_idColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_id
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_employeeColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_employee
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_areaaffectedColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_areaaffected
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_templateColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_template
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_date_startColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_date_start
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_time_startColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_time_start
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_date_endColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_date_end
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_time_endColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_time_end
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_descriptionColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_description
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_feedbackColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_feedback
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_tokenColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_token
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_datecreatedColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_datecreated
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_lastmodifiedColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_lastmodified
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property employeeactivity_modifiedbyColumn() As Global.System.Data.DataColumn
+                Get
+                    Return Me.columnemployeeactivity_modifiedby
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+             Global.System.ComponentModel.Browsable(false)>  _
+            Public ReadOnly Property Count() As Integer
+                Get
+                    Return Me.Rows.Count
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Default ReadOnly Property Item(ByVal index As Integer) As cus_employeeactivityRow
+                Get
+                    Return CType(Me.Rows(index),cus_employeeactivityRow)
+                End Get
+            End Property
+            
+            <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Event cus_employeeactivityRowChanging As cus_employeeactivityRowChangeEventHandler
+            
+            <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Event cus_employeeactivityRowChanged As cus_employeeactivityRowChangeEventHandler
+            
+            <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Event cus_employeeactivityRowDeleting As cus_employeeactivityRowChangeEventHandler
+            
+            <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Event cus_employeeactivityRowDeleted As cus_employeeactivityRowChangeEventHandler
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Overloads Sub Addcus_employeeactivityRow(ByVal row As cus_employeeactivityRow)
+                Me.Rows.Add(row)
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Overloads Function Addcus_employeeactivityRow(ByVal employeeactivity_id As String, ByVal employeeactivity_employee As ULong, ByVal employeeactivity_areaaffected As ULong, ByVal employeeactivity_template As ULong, ByVal employeeactivity_date_start As Date, ByVal employeeactivity_time_start As String, ByVal employeeactivity_date_end As Date, ByVal employeeactivity_time_end As String, ByVal employeeactivity_description As String, ByVal employeeactivity_feedback As String, ByVal employeeactivity_token As String, ByVal employeeactivity_datecreated As Date, ByVal employeeactivity_lastmodified As Date, ByVal employeeactivity_modifiedby As ULong) As cus_employeeactivityRow
+                Dim rowcus_employeeactivityRow As cus_employeeactivityRow = CType(Me.NewRow,cus_employeeactivityRow)
+                Dim columnValuesArray() As Object = New Object() {employeeactivity_id, employeeactivity_employee, employeeactivity_areaaffected, employeeactivity_template, employeeactivity_date_start, employeeactivity_time_start, employeeactivity_date_end, employeeactivity_time_end, employeeactivity_description, employeeactivity_feedback, employeeactivity_token, employeeactivity_datecreated, employeeactivity_lastmodified, employeeactivity_modifiedby}
+                rowcus_employeeactivityRow.ItemArray = columnValuesArray
+                Me.Rows.Add(rowcus_employeeactivityRow)
+                Return rowcus_employeeactivityRow
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Overrides Function Clone() As Global.System.Data.DataTable
+                Dim cln As cus_employeeactivityDataTable = CType(MyBase.Clone,cus_employeeactivityDataTable)
+                cln.InitVars
+                Return cln
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Function CreateInstance() As Global.System.Data.DataTable
+                Return New cus_employeeactivityDataTable()
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Friend Sub InitVars()
+                Me.columnemployeeactivity_id = MyBase.Columns("employeeactivity_id")
+                Me.columnemployeeactivity_employee = MyBase.Columns("employeeactivity_employee")
+                Me.columnemployeeactivity_areaaffected = MyBase.Columns("employeeactivity_areaaffected")
+                Me.columnemployeeactivity_template = MyBase.Columns("employeeactivity_template")
+                Me.columnemployeeactivity_date_start = MyBase.Columns("employeeactivity_date_start")
+                Me.columnemployeeactivity_time_start = MyBase.Columns("employeeactivity_time_start")
+                Me.columnemployeeactivity_date_end = MyBase.Columns("employeeactivity_date_end")
+                Me.columnemployeeactivity_time_end = MyBase.Columns("employeeactivity_time_end")
+                Me.columnemployeeactivity_description = MyBase.Columns("employeeactivity_description")
+                Me.columnemployeeactivity_feedback = MyBase.Columns("employeeactivity_feedback")
+                Me.columnemployeeactivity_token = MyBase.Columns("employeeactivity_token")
+                Me.columnemployeeactivity_datecreated = MyBase.Columns("employeeactivity_datecreated")
+                Me.columnemployeeactivity_lastmodified = MyBase.Columns("employeeactivity_lastmodified")
+                Me.columnemployeeactivity_modifiedby = MyBase.Columns("employeeactivity_modifiedby")
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Private Sub InitClass()
+                Me.columnemployeeactivity_id = New Global.System.Data.DataColumn("employeeactivity_id", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_id)
+                Me.columnemployeeactivity_employee = New Global.System.Data.DataColumn("employeeactivity_employee", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_employee)
+                Me.columnemployeeactivity_areaaffected = New Global.System.Data.DataColumn("employeeactivity_areaaffected", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_areaaffected)
+                Me.columnemployeeactivity_template = New Global.System.Data.DataColumn("employeeactivity_template", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_template)
+                Me.columnemployeeactivity_date_start = New Global.System.Data.DataColumn("employeeactivity_date_start", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_date_start)
+                Me.columnemployeeactivity_time_start = New Global.System.Data.DataColumn("employeeactivity_time_start", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_time_start)
+                Me.columnemployeeactivity_date_end = New Global.System.Data.DataColumn("employeeactivity_date_end", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_date_end)
+                Me.columnemployeeactivity_time_end = New Global.System.Data.DataColumn("employeeactivity_time_end", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_time_end)
+                Me.columnemployeeactivity_description = New Global.System.Data.DataColumn("employeeactivity_description", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_description)
+                Me.columnemployeeactivity_feedback = New Global.System.Data.DataColumn("employeeactivity_feedback", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_feedback)
+                Me.columnemployeeactivity_token = New Global.System.Data.DataColumn("employeeactivity_token", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_token)
+                Me.columnemployeeactivity_datecreated = New Global.System.Data.DataColumn("employeeactivity_datecreated", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_datecreated)
+                Me.columnemployeeactivity_lastmodified = New Global.System.Data.DataColumn("employeeactivity_lastmodified", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_lastmodified)
+                Me.columnemployeeactivity_modifiedby = New Global.System.Data.DataColumn("employeeactivity_modifiedby", GetType(ULong), Nothing, Global.System.Data.MappingType.Element)
+                MyBase.Columns.Add(Me.columnemployeeactivity_modifiedby)
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Newcus_employeeactivityRow() As cus_employeeactivityRow
+                Return CType(Me.NewRow,cus_employeeactivityRow)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Function NewRowFromBuilder(ByVal builder As Global.System.Data.DataRowBuilder) As Global.System.Data.DataRow
+                Return New cus_employeeactivityRow(builder)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Function GetRowType() As Global.System.Type
+                Return GetType(cus_employeeactivityRow)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Sub OnRowChanged(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+                MyBase.OnRowChanged(e)
+                If (Not (Me.cus_employeeactivityRowChangedEvent) Is Nothing) Then
+                    RaiseEvent cus_employeeactivityRowChanged(Me, New cus_employeeactivityRowChangeEvent(CType(e.Row,cus_employeeactivityRow), e.Action))
+                End If
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Sub OnRowChanging(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+                MyBase.OnRowChanging(e)
+                If (Not (Me.cus_employeeactivityRowChangingEvent) Is Nothing) Then
+                    RaiseEvent cus_employeeactivityRowChanging(Me, New cus_employeeactivityRowChangeEvent(CType(e.Row,cus_employeeactivityRow), e.Action))
+                End If
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Sub OnRowDeleted(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+                MyBase.OnRowDeleted(e)
+                If (Not (Me.cus_employeeactivityRowDeletedEvent) Is Nothing) Then
+                    RaiseEvent cus_employeeactivityRowDeleted(Me, New cus_employeeactivityRowChangeEvent(CType(e.Row,cus_employeeactivityRow), e.Action))
+                End If
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Protected Overrides Sub OnRowDeleting(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+                MyBase.OnRowDeleting(e)
+                If (Not (Me.cus_employeeactivityRowDeletingEvent) Is Nothing) Then
+                    RaiseEvent cus_employeeactivityRowDeleting(Me, New cus_employeeactivityRowChangeEvent(CType(e.Row,cus_employeeactivityRow), e.Action))
+                End If
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Removecus_employeeactivityRow(ByVal row As cus_employeeactivityRow)
+                Me.Rows.Remove(row)
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Shared Function GetTypedTableSchema(ByVal xs As Global.System.Xml.Schema.XmlSchemaSet) As Global.System.Xml.Schema.XmlSchemaComplexType
+                Dim type As Global.System.Xml.Schema.XmlSchemaComplexType = New Global.System.Xml.Schema.XmlSchemaComplexType()
+                Dim sequence As Global.System.Xml.Schema.XmlSchemaSequence = New Global.System.Xml.Schema.XmlSchemaSequence()
+                Dim ds As ADSglobal = New ADSglobal()
+                Dim any1 As Global.System.Xml.Schema.XmlSchemaAny = New Global.System.Xml.Schema.XmlSchemaAny()
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema"
+                any1.MinOccurs = New Decimal(0)
+                any1.MaxOccurs = Decimal.MaxValue
+                any1.ProcessContents = Global.System.Xml.Schema.XmlSchemaContentProcessing.Lax
+                sequence.Items.Add(any1)
+                Dim any2 As Global.System.Xml.Schema.XmlSchemaAny = New Global.System.Xml.Schema.XmlSchemaAny()
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1"
+                any2.MinOccurs = New Decimal(1)
+                any2.ProcessContents = Global.System.Xml.Schema.XmlSchemaContentProcessing.Lax
+                sequence.Items.Add(any2)
+                Dim attribute1 As Global.System.Xml.Schema.XmlSchemaAttribute = New Global.System.Xml.Schema.XmlSchemaAttribute()
+                attribute1.Name = "namespace"
+                attribute1.FixedValue = ds.Namespace
+                type.Attributes.Add(attribute1)
+                Dim attribute2 As Global.System.Xml.Schema.XmlSchemaAttribute = New Global.System.Xml.Schema.XmlSchemaAttribute()
+                attribute2.Name = "tableTypeName"
+                attribute2.FixedValue = "cus_employeeactivityDataTable"
+                type.Attributes.Add(attribute2)
+                type.Particle = sequence
+                Dim dsSchema As Global.System.Xml.Schema.XmlSchema = ds.GetSchemaSerializable
+                If xs.Contains(dsSchema.TargetNamespace) Then
+                    Dim s1 As Global.System.IO.MemoryStream = New Global.System.IO.MemoryStream()
+                    Dim s2 As Global.System.IO.MemoryStream = New Global.System.IO.MemoryStream()
+                    Try 
+                        Dim schema As Global.System.Xml.Schema.XmlSchema = Nothing
+                        dsSchema.Write(s1)
+                        Dim schemas As Global.System.Collections.IEnumerator = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator
+                        Do While schemas.MoveNext
+                            schema = CType(schemas.Current,Global.System.Xml.Schema.XmlSchema)
+                            s2.SetLength(0)
+                            schema.Write(s2)
+                            If (s1.Length = s2.Length) Then
+                                s1.Position = 0
+                                s2.Position = 0
+                                
+                                Do While ((s1.Position <> s1.Length)  _
+                                            AndAlso (s1.ReadByte = s2.ReadByte))
+                                    
+                                    
+                                Loop
+                                If (s1.Position = s1.Length) Then
+                                    Return type
+                                End If
+                            End If
+                            
+                        Loop
+                    Finally
+                        If (Not (s1) Is Nothing) Then
+                            s1.Close
+                        End If
+                        If (Not (s2) Is Nothing) Then
+                            s2.Close
+                        End If
+                    End Try
+                End If
+                xs.Add(dsSchema)
+                Return type
+            End Function
+        End Class
+        
+        '''<summary>
         '''Represents strongly named DataRow class.
         '''</summary>
         Partial Public Class man_companyRow
@@ -4910,10 +5367,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property company_id() As Decimal
+            Public Property company_id() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_company.company_idColumn),Decimal)
+                        Return CType(Me(Me.tableman_company.company_idColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'company_id' in table 'man_company' is DBNull.", e)
                     End Try
@@ -5374,10 +5831,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property department_id() As String
+            Public Property department_id() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_department.department_idColumn),String)
+                        Return CType(Me(Me.tableman_department.department_idColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'department_id' in table 'man_department' is DBNull.", e)
                     End Try
@@ -5389,10 +5846,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property department_company() As String
+            Public Property department_company() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_department.department_companyColumn),String)
+                        Return CType(Me(Me.tableman_department.department_companyColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'department_company' in table 'man_department' is DBNull.", e)
                     End Try
@@ -5526,10 +5983,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property position_id() As Decimal
+            Public Property position_id() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_position.position_idColumn),Decimal)
+                        Return CType(Me(Me.tableman_position.position_idColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'position_id' in table 'man_position' is DBNull.", e)
                     End Try
@@ -5541,10 +5998,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property department_company() As String
+            Public Property department_company() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_position.department_companyColumn),String)
+                        Return CType(Me(Me.tableman_position.department_companyColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'department_company' in table 'man_position' is DBNull.", e)
                     End Try
@@ -5556,10 +6013,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property position_department() As String
+            Public Property position_department() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tableman_position.position_departmentColumn),String)
+                        Return CType(Me(Me.tableman_position.position_departmentColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'position_department' in table 'man_position' is DBNull.", e)
                     End Try
@@ -5731,10 +6188,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property plant_id() As Decimal
+            Public Property plant_id() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tablemat_plant.plant_idColumn),Decimal)
+                        Return CType(Me(Me.tablemat_plant.plant_idColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'plant_id' in table 'mat_plant' is DBNull.", e)
                     End Try
@@ -5746,10 +6203,10 @@ Namespace Ingrid.UI.Dataset
             
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-            Public Property plant_company() As String
+            Public Property plant_company() As ULong
                 Get
                     Try 
-                        Return CType(Me(Me.tablemat_plant.plant_companyColumn),String)
+                        Return CType(Me(Me.tablemat_plant.plant_companyColumn),ULong)
                     Catch e As Global.System.InvalidCastException
                         Throw New Global.System.Data.StrongTypingException("The value for column 'plant_company' in table 'mat_plant' is DBNull.", e)
                     End Try
@@ -8290,6 +8747,414 @@ Namespace Ingrid.UI.Dataset
         End Class
         
         '''<summary>
+        '''Represents strongly named DataRow class.
+        '''</summary>
+        Partial Public Class cus_employeeactivityRow
+            Inherits Global.System.Data.DataRow
+            
+            Private tablecus_employeeactivity As cus_employeeactivityDataTable
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Friend Sub New(ByVal rb As Global.System.Data.DataRowBuilder)
+                MyBase.New(rb)
+                Me.tablecus_employeeactivity = CType(Me.Table,cus_employeeactivityDataTable)
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_id() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_idColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_id' in table 'cus_employeeactivity' is DBN"& _ 
+                                "ull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_idColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_employee() As ULong
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_employeeColumn),ULong)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_employee' in table 'cus_employeeactivity' "& _ 
+                                "is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_employeeColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_areaaffected() As ULong
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_areaaffectedColumn),ULong)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_areaaffected' in table 'cus_employeeactivi"& _ 
+                                "ty' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_areaaffectedColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_template() As ULong
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_templateColumn),ULong)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_template' in table 'cus_employeeactivity' "& _ 
+                                "is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_templateColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_date_start() As Date
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_date_startColumn),Date)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_date_start' in table 'cus_employeeactivity"& _ 
+                                "' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_date_startColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_time_start() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_time_startColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_time_start' in table 'cus_employeeactivity"& _ 
+                                "' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_time_startColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_date_end() As Date
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_date_endColumn),Date)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_date_end' in table 'cus_employeeactivity' "& _ 
+                                "is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_date_endColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_time_end() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_time_endColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_time_end' in table 'cus_employeeactivity' "& _ 
+                                "is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_time_endColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_description() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_descriptionColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_description' in table 'cus_employeeactivit"& _ 
+                                "y' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_descriptionColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_feedback() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_feedbackColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_feedback' in table 'cus_employeeactivity' "& _ 
+                                "is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_feedbackColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_token() As String
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_tokenColumn),String)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_token' in table 'cus_employeeactivity' is "& _ 
+                                "DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_tokenColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_datecreated() As Date
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_datecreatedColumn),Date)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_datecreated' in table 'cus_employeeactivit"& _ 
+                                "y' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_datecreatedColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_lastmodified() As Date
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_lastmodifiedColumn),Date)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_lastmodified' in table 'cus_employeeactivi"& _ 
+                                "ty' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_lastmodifiedColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Property employeeactivity_modifiedby() As ULong
+                Get
+                    Try 
+                        Return CType(Me(Me.tablecus_employeeactivity.employeeactivity_modifiedbyColumn),ULong)
+                    Catch e As Global.System.InvalidCastException
+                        Throw New Global.System.Data.StrongTypingException("The value for column 'employeeactivity_modifiedby' in table 'cus_employeeactivity"& _ 
+                                "' is DBNull.", e)
+                    End Try
+                End Get
+                Set
+                    Me(Me.tablecus_employeeactivity.employeeactivity_modifiedbyColumn) = value
+                End Set
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_idNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_idColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_idNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_idColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_employeeNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_employeeColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_employeeNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_employeeColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_areaaffectedNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_areaaffectedColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_areaaffectedNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_areaaffectedColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_templateNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_templateColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_templateNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_templateColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_date_startNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_date_startColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_date_startNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_date_startColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_time_startNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_time_startColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_time_startNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_time_startColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_date_endNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_date_endColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_date_endNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_date_endColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_time_endNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_time_endColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_time_endNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_time_endColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_descriptionNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_descriptionColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_descriptionNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_descriptionColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_feedbackNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_feedbackColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_feedbackNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_feedbackColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_tokenNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_tokenColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_tokenNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_tokenColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_datecreatedNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_datecreatedColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_datecreatedNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_datecreatedColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_lastmodifiedNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_lastmodifiedColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_lastmodifiedNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_lastmodifiedColumn) = Global.System.Convert.DBNull
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Function Isemployeeactivity_modifiedbyNull() As Boolean
+                Return Me.IsNull(Me.tablecus_employeeactivity.employeeactivity_modifiedbyColumn)
+            End Function
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub Setemployeeactivity_modifiedbyNull()
+                Me(Me.tablecus_employeeactivity.employeeactivity_modifiedbyColumn) = Global.System.Convert.DBNull
+            End Sub
+        End Class
+        
+        '''<summary>
         '''Row event argument class
         '''</summary>
         <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
@@ -8671,6 +9536,42 @@ Namespace Ingrid.UI.Dataset
             <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
              Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
             Public ReadOnly Property Row() As DatabasePropertiesRow
+                Get
+                    Return Me.eventRow
+                End Get
+            End Property
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property Action() As Global.System.Data.DataRowAction
+                Get
+                    Return Me.eventAction
+                End Get
+            End Property
+        End Class
+        
+        '''<summary>
+        '''Row event argument class
+        '''</summary>
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Class cus_employeeactivityRowChangeEvent
+            Inherits Global.System.EventArgs
+            
+            Private eventRow As cus_employeeactivityRow
+            
+            Private eventAction As Global.System.Data.DataRowAction
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public Sub New(ByVal row As cus_employeeactivityRow, ByVal action As Global.System.Data.DataRowAction)
+                MyBase.New
+                Me.eventRow = row
+                Me.eventAction = action
+            End Sub
+            
+            <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+             Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+            Public ReadOnly Property Row() As cus_employeeactivityRow
                 Get
                     Return Me.eventRow
                 End Get

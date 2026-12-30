@@ -189,7 +189,7 @@
         Public Shared Sub GetDepartmentProperties(dataproperties As LibApp.Ingrid.Global.Properties, datasetname As System.Data.DataSet)
             If dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MSSQL Then
                 varQuery = $"select d.department_id, d.department_company, d.department_code, d.department_name, d.department_description from dbo.man_department d where d.department_id = @DepartmentId"
-                datasetname = varDatabaseEngineMssql2008.FillDataset(dataproperties.ConnectionDatabaseName, varQuery, datasetname, tDepartment.TableName)
+                varDatabaseEngineMssql2008.FillDataset(dataproperties.ConnectionDatabaseName, varQuery, datasetname, tDepartment.TableName)
             ElseIf dataproperties.ConnectionDatabaseEngineE = LibApp.Ingrid.Global.DatabaseEngine.MYSQL Then
                 varQuery = $"select {tDepartment.S}.{tDepartment.C_DepartmentId}, " &
                            $"{tDepartment.S}.{tDepartment.C_DepartmentCompany}, " &
@@ -198,7 +198,7 @@
                            $"{tDepartment.S}.{tDepartment.C_DepartmentDescription} " &
                            $"from {tDepartment.TableName} {tDepartment.S} " &
                            $"where {tDepartment.S}.{tDepartment.C_DepartmentId} = {tDepartment.P_DepartmentId}"
-                datasetname = varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varQuery, datasetname, tDepartment.TableName, dataproperties.AllParameters)
+                varDatabaseEngineMysql.FillDataSet(dataproperties, dataproperties.ConnectionDatabaseName, varQuery, datasetname, tDepartment.TableName, dataproperties.AllParameters)
             End If
         End Sub
 

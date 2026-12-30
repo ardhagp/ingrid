@@ -103,7 +103,7 @@
     ''' </summary>
     Public Class Events
 
-        Public WithEvents FRMerc As New UI.Canvas.FRMerrorreporting
+        Public WithEvents FRMerc As UI.Canvas.FRMerrorreporting
         Private ReadOnly clsDBsqlite As Database.Engine.SqliteV3
 
         ''' <summary>

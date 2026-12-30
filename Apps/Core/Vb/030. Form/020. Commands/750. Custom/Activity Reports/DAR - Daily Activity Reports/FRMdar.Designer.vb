@@ -180,6 +180,7 @@
             ' XOPanel
             ' 
             XOPanel.Controls.Add(Pnl1)
+            XOPanel.Location = New Point(0, 110)
             XOPanel.Margin = New Padding(7, 5, 7, 5)
             XOPanel.Size = New Size(1650, 1038)
             XOPanel.Controls.SetChildIndex(PnlFind, 0)
@@ -229,7 +230,7 @@
             ' 
             DgnDARDate.AllowUserToAddRows = False
             DgnDARDate.AllowUserToDeleteRows = False
-            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(190), CByte(249), CByte(168))
+            DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(205), CByte(210), CByte(161))
             DgnDARDate.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
             DgnDARDate.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
             DgnDARDate.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
@@ -238,7 +239,7 @@
             DgnDARDate.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle2.BackColor = Color.YellowGreen
-            DataGridViewCellStyle2.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle2.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle2.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle2.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle2.SelectionForeColor = Color.Black
@@ -249,7 +250,7 @@
             DgnDARDate.Columns.AddRange(New DataGridViewColumn() {employeeactivity_datetime, employeeactivity_longdate})
             DgnDARDate.Dock = DockStyle.Fill
             DgnDARDate.EnableHeadersVisualStyles = False
-            DgnDARDate.Font = New Font("Verdana", 8.0F)
+            DgnDARDate.Font = New Font("Verdana", 8F)
             DgnDARDate.Location = New Point(0, 0)
             DgnDARDate.Margin = New Padding(6, 5, 6, 5)
             DgnDARDate.Name = "DgnDARDate"
@@ -257,7 +258,7 @@
             DgnDARDate.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle5.BackColor = Color.YellowGreen
-            DataGridViewCellStyle5.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle5.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle5.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle5.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle5.SelectionForeColor = Color.Black
@@ -274,7 +275,7 @@
             ' employeeactivity_datetime
             ' 
             employeeactivity_datetime.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-            employeeactivity_datetime.DataPropertyName = "employeeactivity_datetime"
+            employeeactivity_datetime.DataPropertyName = "employeeactivity_date_start"
             DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle3.Font = New Font("Microsoft Sans Serif", 12.75F)
             DataGridViewCellStyle3.Format = "dd MMM yy"
@@ -292,14 +293,14 @@
             employeeactivity_longdate.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             employeeactivity_longdate.DataPropertyName = "employeeactivity_longdate"
             DataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft
-            DataGridViewCellStyle4.Font = New Font("Microsoft Sans Serif", 12.0F)
+            DataGridViewCellStyle4.Font = New Font("Microsoft Sans Serif", 12F)
             DataGridViewCellStyle4.WrapMode = DataGridViewTriState.True
             employeeactivity_longdate.DefaultCellStyle = DataGridViewCellStyle4
             employeeactivity_longdate.HeaderText = "DATE"
             employeeactivity_longdate.MinimumWidth = 8
             employeeactivity_longdate.Name = "employeeactivity_longdate"
             employeeactivity_longdate.ReadOnly = True
-            employeeactivity_longdate.SortMode = DataGridViewColumnSortMode.Programmatic
+            employeeactivity_longdate.SortMode = DataGridViewColumnSortMode.NotSortable
             ' 
             ' Pnl4
             ' 
@@ -315,7 +316,7 @@
             ' 
             TbctlStatistic.Controls.Add(dailyreports)
             TbctlStatistic.Dock = DockStyle.Fill
-            TbctlStatistic.Font = New Font("Segoe UI", 12.0F)
+            TbctlStatistic.Font = New Font("Segoe UI", 12F)
             TbctlStatistic.Location = New Point(0, 0)
             TbctlStatistic.Margin = New Padding(6, 5, 6, 5)
             TbctlStatistic.Name = "TbctlStatistic"
@@ -332,7 +333,7 @@
             dailyreports.Padding = New Padding(6, 5, 6, 5)
             dailyreports.Size = New Size(1168, 905)
             dailyreports.TabIndex = 0
-            dailyreports.Text = "Daily Reports"
+            dailyreports.Text = "DAILY REPORTS"
             dailyreports.UseVisualStyleBackColor = True
             ' 
             ' SpcContent
@@ -362,7 +363,7 @@
             ' 
             DgnDARActivity.AllowUserToAddRows = False
             DgnDARActivity.AllowUserToDeleteRows = False
-            DataGridViewCellStyle6.BackColor = Color.FromArgb(CByte(198), CByte(252), CByte(127))
+            DataGridViewCellStyle6.BackColor = Color.FromArgb(CByte(227), CByte(218), CByte(104))
             DgnDARActivity.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle6
             DgnDARActivity.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells
             DgnDARActivity.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
@@ -371,7 +372,7 @@
             DgnDARActivity.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle7.BackColor = Color.YellowGreen
-            DataGridViewCellStyle7.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle7.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle7.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle7.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle7.SelectionForeColor = Color.Black
@@ -382,7 +383,7 @@
             DgnDARActivity.Columns.AddRange(New DataGridViewColumn() {areaaffected_name, employeeactivity_time, employeeactivity_description, employee_nickname, employee_id, employeeactivity_id})
             DataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle12.BackColor = SystemColors.Window
-            DataGridViewCellStyle12.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle12.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle12.ForeColor = SystemColors.ControlText
             DataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight
             DataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText
@@ -390,7 +391,7 @@
             DgnDARActivity.DefaultCellStyle = DataGridViewCellStyle12
             DgnDARActivity.Dock = DockStyle.Fill
             DgnDARActivity.EnableHeadersVisualStyles = False
-            DgnDARActivity.Font = New Font("Verdana", 8.0F)
+            DgnDARActivity.Font = New Font("Verdana", 8F)
             DgnDARActivity.Location = New Point(0, 0)
             DgnDARActivity.Margin = New Padding(6, 5, 6, 5)
             DgnDARActivity.MultiSelect = False
@@ -399,7 +400,7 @@
             DgnDARActivity.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle13.BackColor = Color.YellowGreen
-            DataGridViewCellStyle13.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle13.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle13.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle13.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle13.SelectionForeColor = Color.Black
@@ -419,7 +420,7 @@
             DataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.TopLeft
             DataGridViewCellStyle8.WrapMode = DataGridViewTriState.True
             areaaffected_name.DefaultCellStyle = DataGridViewCellStyle8
-            areaaffected_name.HeaderText = "Area"
+            areaaffected_name.HeaderText = "AREA"
             areaaffected_name.MinimumWidth = 8
             areaaffected_name.Name = "areaaffected_name"
             areaaffected_name.ReadOnly = True
@@ -428,10 +429,10 @@
             ' 
             ' employeeactivity_time
             ' 
-            employeeactivity_time.DataPropertyName = "employeeactivity_time"
+            employeeactivity_time.DataPropertyName = "employeeactivity_time_start"
             DataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.TopLeft
             employeeactivity_time.DefaultCellStyle = DataGridViewCellStyle9
-            employeeactivity_time.HeaderText = "Time"
+            employeeactivity_time.HeaderText = "TIME"
             employeeactivity_time.MinimumWidth = 8
             employeeactivity_time.Name = "employeeactivity_time"
             employeeactivity_time.ReadOnly = True
@@ -444,7 +445,7 @@
             employeeactivity_description.DataPropertyName = "employeeactivity_description"
             DataGridViewCellStyle10.Alignment = DataGridViewContentAlignment.TopLeft
             employeeactivity_description.DefaultCellStyle = DataGridViewCellStyle10
-            employeeactivity_description.HeaderText = "Activity"
+            employeeactivity_description.HeaderText = "ACTIVITY"
             employeeactivity_description.MinimumWidth = 8
             employeeactivity_description.Name = "employeeactivity_description"
             employeeactivity_description.ReadOnly = True
@@ -456,17 +457,17 @@
             employee_nickname.DataPropertyName = "employee_nickname"
             DataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.TopCenter
             employee_nickname.DefaultCellStyle = DataGridViewCellStyle11
-            employee_nickname.HeaderText = "Contrib."
+            employee_nickname.HeaderText = "CONTRIB."
             employee_nickname.MinimumWidth = 8
             employee_nickname.Name = "employee_nickname"
             employee_nickname.ReadOnly = True
             employee_nickname.SortMode = DataGridViewColumnSortMode.Programmatic
-            employee_nickname.Width = 107
+            employee_nickname.Width = 123
             ' 
             ' employee_id
             ' 
             employee_id.DataPropertyName = "employee_id"
-            employee_id.HeaderText = "Employee ID"
+            employee_id.HeaderText = "EMP. ID"
             employee_id.MinimumWidth = 8
             employee_id.Name = "employee_id"
             employee_id.ReadOnly = True
@@ -477,7 +478,7 @@
             ' employeeactivity_id
             ' 
             employeeactivity_id.DataPropertyName = "employeeactivity_id"
-            employeeactivity_id.HeaderText = "ID"
+            employeeactivity_id.HeaderText = "ROW. ID"
             employeeactivity_id.MinimumWidth = 8
             employeeactivity_id.Name = "employeeactivity_id"
             employeeactivity_id.ReadOnly = True
@@ -506,7 +507,7 @@
             TbctlAttachment.Controls.Add(TPPhotos)
             TbctlAttachment.Controls.Add(TPFiles)
             TbctlAttachment.Dock = DockStyle.Fill
-            TbctlAttachment.Font = New Font("Segoe UI", 12.0F)
+            TbctlAttachment.Font = New Font("Segoe UI", 12F)
             TbctlAttachment.Location = New Point(0, 0)
             TbctlAttachment.Margin = New Padding(6, 5, 6, 5)
             TbctlAttachment.Name = "TbctlAttachment"
@@ -523,7 +524,7 @@
             TPPhotos.Padding = New Padding(6, 5, 6, 5)
             TPPhotos.Size = New Size(1148, 439)
             TPPhotos.TabIndex = 0
-            TPPhotos.Text = "Photos"
+            TPPhotos.Text = "PHOTO"
             TPPhotos.UseVisualStyleBackColor = True
             ' 
             ' SpcPhoto
@@ -550,7 +551,7 @@
             ' 
             DgnPhoto.AllowUserToAddRows = False
             DgnPhoto.AllowUserToDeleteRows = False
-            DataGridViewCellStyle14.BackColor = Color.FromArgb(CByte(195), CByte(249), CByte(187))
+            DataGridViewCellStyle14.BackColor = Color.FromArgb(CByte(248), CByte(202), CByte(138))
             DgnPhoto.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle14
             DgnPhoto.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnPhoto.BorderStyle = BorderStyle.None
@@ -558,7 +559,7 @@
             DgnPhoto.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle15.BackColor = Color.YellowGreen
-            DataGridViewCellStyle15.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle15.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle15.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle15.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle15.SelectionForeColor = Color.Black
@@ -569,7 +570,7 @@
             DgnPhoto.Columns.AddRange(New DataGridViewColumn() {photo_id, photo_filename, photo_content, photo_uploader_nickname, photo_content_size, photo_score, photo_datetime, photo_uploader, photo_employee_fullname, photo_view})
             DgnPhoto.Dock = DockStyle.Fill
             DgnPhoto.EnableHeadersVisualStyles = False
-            DgnPhoto.Font = New Font("Verdana", 8.0F)
+            DgnPhoto.Font = New Font("Verdana", 8F)
             DgnPhoto.Location = New Point(0, 0)
             DgnPhoto.Margin = New Padding(6, 5, 6, 5)
             DgnPhoto.MultiSelect = False
@@ -578,7 +579,7 @@
             DgnPhoto.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle17.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle17.BackColor = Color.YellowGreen
-            DataGridViewCellStyle17.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle17.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle17.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle17.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle17.SelectionForeColor = Color.Black
@@ -596,7 +597,7 @@
             ' 
             photo_id.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             photo_id.DataPropertyName = "file_id"
-            photo_id.HeaderText = "File ID"
+            photo_id.HeaderText = "FILE ID"
             photo_id.MinimumWidth = 8
             photo_id.Name = "photo_id"
             photo_id.ReadOnly = True
@@ -607,7 +608,7 @@
             ' 
             photo_filename.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             photo_filename.DataPropertyName = "file_filename"
-            photo_filename.HeaderText = "File Name"
+            photo_filename.HeaderText = "FILE NAME"
             photo_filename.MinimumWidth = 8
             photo_filename.Name = "photo_filename"
             photo_filename.ReadOnly = True
@@ -615,7 +616,7 @@
             ' photo_content
             ' 
             photo_content.DataPropertyName = "file_content"
-            photo_content.HeaderText = "Photo"
+            photo_content.HeaderText = "PHOTO"
             photo_content.ImageLayout = DataGridViewImageCellLayout.Zoom
             photo_content.MinimumWidth = 8
             photo_content.Name = "photo_content"
@@ -629,12 +630,12 @@
             ' 
             photo_uploader_nickname.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             photo_uploader_nickname.DataPropertyName = "employee_nickname"
-            photo_uploader_nickname.HeaderText = "Uploader"
+            photo_uploader_nickname.HeaderText = "UPLOADER"
             photo_uploader_nickname.MinimumWidth = 8
             photo_uploader_nickname.Name = "photo_uploader_nickname"
             photo_uploader_nickname.ReadOnly = True
             photo_uploader_nickname.SortMode = DataGridViewColumnSortMode.Programmatic
-            photo_uploader_nickname.Width = 115
+            photo_uploader_nickname.Width = 130
             ' 
             ' photo_content_size
             ' 
@@ -642,12 +643,12 @@
             photo_content_size.DataPropertyName = "file_content_size"
             DataGridViewCellStyle16.Alignment = DataGridViewContentAlignment.MiddleRight
             photo_content_size.DefaultCellStyle = DataGridViewCellStyle16
-            photo_content_size.HeaderText = "Size"
+            photo_content_size.HeaderText = "SIZE"
             photo_content_size.MinimumWidth = 8
             photo_content_size.Name = "photo_content_size"
             photo_content_size.ReadOnly = True
             photo_content_size.SortMode = DataGridViewColumnSortMode.Programmatic
-            photo_content_size.Width = 76
+            photo_content_size.Width = 80
             ' 
             ' photo_score
             ' 
@@ -664,17 +665,17 @@
             ' 
             photo_datetime.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             photo_datetime.DataPropertyName = "file_datetime"
-            photo_datetime.HeaderText = "Date Time"
+            photo_datetime.HeaderText = "DATE TIME"
             photo_datetime.MinimumWidth = 8
             photo_datetime.Name = "photo_datetime"
             photo_datetime.ReadOnly = True
             photo_datetime.SortMode = DataGridViewColumnSortMode.Programmatic
-            photo_datetime.Width = 117
+            photo_datetime.Width = 84
             ' 
             ' photo_uploader
             ' 
             photo_uploader.DataPropertyName = "file_uploader"
-            photo_uploader.HeaderText = "Uploader ID"
+            photo_uploader.HeaderText = "UPLOADER ID"
             photo_uploader.MinimumWidth = 8
             photo_uploader.Name = "photo_uploader"
             photo_uploader.ReadOnly = True
@@ -685,7 +686,7 @@
             ' photo_employee_fullname
             ' 
             photo_employee_fullname.DataPropertyName = "employee_fullname"
-            photo_employee_fullname.HeaderText = "Emp. Full Name"
+            photo_employee_fullname.HeaderText = "EMP. FULL NAME"
             photo_employee_fullname.MinimumWidth = 8
             photo_employee_fullname.Name = "photo_employee_fullname"
             photo_employee_fullname.ReadOnly = True
@@ -709,7 +710,7 @@
             ' TlpPhotoButton
             ' 
             TlpPhotoButton.ColumnCount = 1
-            TlpPhotoButton.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100.0F))
+            TlpPhotoButton.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 100F))
             TlpPhotoButton.Controls.Add(PctbxActivityPhoto, 0, 0)
             TlpPhotoButton.Controls.Add(TlpCopySave, 0, 1)
             TlpPhotoButton.Dock = DockStyle.Fill
@@ -717,8 +718,8 @@
             TlpPhotoButton.Margin = New Padding(6, 5, 6, 5)
             TlpPhotoButton.Name = "TlpPhotoButton"
             TlpPhotoButton.RowCount = 2
-            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
-            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Absolute, 70.0F))
+            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
+            TlpPhotoButton.RowStyles.Add(New RowStyle(SizeType.Absolute, 70F))
             TlpPhotoButton.Size = New Size(658, 429)
             TlpPhotoButton.TabIndex = 0
             ' 
@@ -743,11 +744,11 @@
             ' TlpCopySave
             ' 
             TlpCopySave.ColumnCount = 3
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 57.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33.0F))
-            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33.0F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 57F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Percent, 50F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33F))
+            TlpCopySave.ColumnStyles.Add(New ColumnStyle(SizeType.Absolute, 33F))
             TlpCopySave.Controls.Add(BtnCopyPhoto, 0, 0)
             TlpCopySave.Controls.Add(BtnSave, 2, 0)
             TlpCopySave.Controls.Add(BtnLike, 1, 0)
@@ -756,7 +757,7 @@
             TlpCopySave.Margin = New Padding(6, 5, 6, 5)
             TlpCopySave.Name = "TlpCopySave"
             TlpCopySave.RowCount = 1
-            TlpCopySave.RowStyles.Add(New RowStyle(SizeType.Percent, 100.0F))
+            TlpCopySave.RowStyles.Add(New RowStyle(SizeType.Percent, 100F))
             TlpCopySave.Size = New Size(646, 60)
             TlpCopySave.TabIndex = 106
             ' 
@@ -769,7 +770,7 @@
             BtnCopyPhoto.FlatAppearance.BorderSize = 2
             BtnCopyPhoto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnCopyPhoto.FlatStyle = FlatStyle.Flat
-            BtnCopyPhoto.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnCopyPhoto.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnCopyPhoto.ForeColor = Color.White
             BtnCopyPhoto.ImageAlign = ContentAlignment.MiddleRight
             BtnCopyPhoto.Location = New Point(6, 5)
@@ -792,7 +793,7 @@
             BtnSave.FlatAppearance.BorderSize = 2
             BtnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnSave.FlatStyle = FlatStyle.Flat
-            BtnSave.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnSave.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnSave.ForeColor = Color.White
             BtnSave.ImageAlign = ContentAlignment.MiddleLeft
             BtnSave.Location = New Point(357, 5)
@@ -815,7 +816,7 @@
             BtnLike.FlatAppearance.BorderSize = 2
             BtnLike.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(20), CByte(20), CByte(20))
             BtnLike.FlatStyle = FlatStyle.Flat
-            BtnLike.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
+            BtnLike.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
             BtnLike.ForeColor = Color.White
             BtnLike.Location = New Point(300, 5)
             BtnLike.Margin = New Padding(6, 5, 6, 5)
@@ -844,15 +845,15 @@
             ' 
             DgnFile.AllowUserToAddRows = False
             DgnFile.AllowUserToDeleteRows = False
-            DataGridViewCellStyle18.BackColor = Color.FromArgb(CByte(197), CByte(196), CByte(130))
+            DataGridViewCellStyle18.BackColor = Color.FromArgb(CByte(240), CByte(202), CByte(98))
             DgnFile.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle18
-            DgnFile.BackgroundColor = Color.FromArgb(CByte(255), CByte(255), CByte(192))
+            DgnFile.BackgroundColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             DgnFile.BorderStyle = BorderStyle.None
             DgnFile.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
             DgnFile.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle19.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle19.BackColor = Color.YellowGreen
-            DataGridViewCellStyle19.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle19.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle19.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle19.SelectionBackColor = Color.YellowGreen
             DataGridViewCellStyle19.SelectionForeColor = Color.Black
@@ -863,7 +864,7 @@
             DgnFile.Columns.AddRange(New DataGridViewColumn() {file_id, file_tag, file_content, file_employee_nickname, file_content_size, file_score, file_datetime, file_uploader, file_employee_fullname, file_view})
             DgnFile.Dock = DockStyle.Fill
             DgnFile.EnableHeadersVisualStyles = False
-            DgnFile.Font = New Font("Verdana", 8.0F)
+            DgnFile.Font = New Font("Verdana", 8F)
             DgnFile.Location = New Point(6, 5)
             DgnFile.Margin = New Padding(6, 5, 6, 5)
             DgnFile.MultiSelect = False
@@ -872,7 +873,7 @@
             DgnFile.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
             DataGridViewCellStyle21.Alignment = DataGridViewContentAlignment.MiddleLeft
             DataGridViewCellStyle21.BackColor = Color.YellowGreen
-            DataGridViewCellStyle21.Font = New Font("Verdana", 8.0F)
+            DataGridViewCellStyle21.Font = New Font("Verdana", 8F)
             DataGridViewCellStyle21.ForeColor = SystemColors.WindowText
             DataGridViewCellStyle21.SelectionBackColor = Color.Yellow
             DataGridViewCellStyle21.SelectionForeColor = Color.Black
@@ -890,7 +891,7 @@
             ' 
             file_id.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
             file_id.DataPropertyName = "file_id"
-            file_id.HeaderText = "File ID"
+            file_id.HeaderText = "FILE ID"
             file_id.MinimumWidth = 8
             file_id.Name = "file_id"
             file_id.ReadOnly = True
@@ -900,17 +901,17 @@
             ' 
             file_tag.AutoSizeMode = DataGridViewAutoSizeColumnMode.DisplayedCells
             file_tag.DataPropertyName = "file_tag"
-            file_tag.HeaderText = "Tag"
+            file_tag.HeaderText = "TAG"
             file_tag.MinimumWidth = 8
             file_tag.Name = "file_tag"
             file_tag.ReadOnly = True
             file_tag.SortMode = DataGridViewColumnSortMode.Programmatic
-            file_tag.Width = 70
+            file_tag.Width = 74
             ' 
             ' file_content
             ' 
             file_content.DataPropertyName = "file_content"
-            file_content.HeaderText = "Photo"
+            file_content.HeaderText = "PHOTO"
             file_content.MinimumWidth = 8
             file_content.Name = "file_content"
             file_content.ReadOnly = True
@@ -923,12 +924,12 @@
             ' 
             file_employee_nickname.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             file_employee_nickname.DataPropertyName = "employee_nickname"
-            file_employee_nickname.HeaderText = "Uploader"
+            file_employee_nickname.HeaderText = "UPLOADER"
             file_employee_nickname.MinimumWidth = 8
             file_employee_nickname.Name = "file_employee_nickname"
             file_employee_nickname.ReadOnly = True
             file_employee_nickname.SortMode = DataGridViewColumnSortMode.Programmatic
-            file_employee_nickname.Width = 115
+            file_employee_nickname.Width = 130
             ' 
             ' file_content_size
             ' 
@@ -936,12 +937,12 @@
             file_content_size.DataPropertyName = "file_content_size"
             DataGridViewCellStyle20.Alignment = DataGridViewContentAlignment.MiddleRight
             file_content_size.DefaultCellStyle = DataGridViewCellStyle20
-            file_content_size.HeaderText = "Size"
+            file_content_size.HeaderText = "SIZE"
             file_content_size.MinimumWidth = 8
             file_content_size.Name = "file_content_size"
             file_content_size.ReadOnly = True
             file_content_size.SortMode = DataGridViewColumnSortMode.Programmatic
-            file_content_size.Width = 76
+            file_content_size.Width = 80
             ' 
             ' file_score
             ' 
@@ -958,17 +959,17 @@
             ' 
             file_datetime.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells
             file_datetime.DataPropertyName = "file_datetime"
-            file_datetime.HeaderText = "Date Time"
+            file_datetime.HeaderText = "DATE TIME"
             file_datetime.MinimumWidth = 8
             file_datetime.Name = "file_datetime"
             file_datetime.ReadOnly = True
             file_datetime.SortMode = DataGridViewColumnSortMode.Programmatic
-            file_datetime.Width = 117
+            file_datetime.Width = 84
             ' 
             ' file_uploader
             ' 
             file_uploader.DataPropertyName = "file_uploader"
-            file_uploader.HeaderText = "Uploader ID"
+            file_uploader.HeaderText = "UPLOADER ID"
             file_uploader.MinimumWidth = 8
             file_uploader.Name = "file_uploader"
             file_uploader.ReadOnly = True
@@ -979,7 +980,7 @@
             ' file_employee_fullname
             ' 
             file_employee_fullname.DataPropertyName = "employee_fullname"
-            file_employee_fullname.HeaderText = "Emp. Full Name"
+            file_employee_fullname.HeaderText = "EMP. FULL NAME"
             file_employee_fullname.MinimumWidth = 8
             file_employee_fullname.Name = "file_employee_fullname"
             file_employee_fullname.ReadOnly = True
@@ -1003,20 +1004,21 @@
             ' 
             CboBy.DropDownStyle = ComboBoxStyle.DropDownList
             CboBy.FlatStyle = FlatStyle.Flat
-            CboBy.Font = New Font("Segoe UI", 12.0F)
+            CboBy.Font = New Font("Segoe UI", 12F)
             CboBy.FormattingEnabled = True
             CboBy.Location = New Point(1140, 22)
             CboBy.Margin = New Padding(6, 5, 6, 5)
             CboBy.Name = "CboBy"
             CboBy.Size = New Size(294, 40)
             CboBy.TabIndex = 806
+            CboBy.XOLinkedLabel = Nothing
             ' 
             ' ChkEnableDateFilter
             ' 
             ChkEnableDateFilter.AutoSize = True
             ChkEnableDateFilter.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             ChkEnableDateFilter.FlatStyle = FlatStyle.Flat
-            ChkEnableDateFilter.Font = New Font("Segoe UI", 12.0F)
+            ChkEnableDateFilter.Font = New Font("Segoe UI", 12F)
             ChkEnableDateFilter.ForeColor = Color.White
             ChkEnableDateFilter.Location = New Point(644, 25)
             ChkEnableDateFilter.Margin = New Padding(6, 5, 6, 5)
@@ -1032,7 +1034,7 @@
             ChkEnableByFilter.AutoSize = True
             ChkEnableByFilter.BackColor = Color.FromArgb(CByte(11), CByte(28), CByte(45))
             ChkEnableByFilter.FlatStyle = FlatStyle.Flat
-            ChkEnableByFilter.Font = New Font("Segoe UI", 12.0F)
+            ChkEnableByFilter.Font = New Font("Segoe UI", 12F)
             ChkEnableByFilter.ForeColor = Color.White
             ChkEnableByFilter.Location = New Point(1063, 25)
             ChkEnableByFilter.Margin = New Padding(6, 5, 6, 5)
@@ -1046,7 +1048,7 @@
             ' DtpMonth
             ' 
             DtpMonth.CustomFormat = "MMMM yyyy"
-            DtpMonth.Font = New Font("Segoe UI", 12.0F)
+            DtpMonth.Font = New Font("Segoe UI", 12F)
             DtpMonth.Format = DateTimePickerFormat.Custom
             DtpMonth.Location = New Point(787, 22)
             DtpMonth.Margin = New Padding(6, 5, 6, 5)
@@ -1057,6 +1059,7 @@
             DtpMonth.Size = New Size(244, 39)
             DtpMonth.TabIndex = 804
             DtpMonth.Value = New Date(2026, 6, 10, 0, 0, 0, 0)
+            DtpMonth.XOLinkedLabel = Nothing
             DtpMonth.XOResetOnDisabled = False
             ' 
             ' miniToolStrip
@@ -1071,7 +1074,7 @@
             ' 
             ' FRMdar
             ' 
-            AutoScaleDimensions = New SizeF(10.0F, 25.0F)
+            AutoScaleDimensions = New SizeF(10F, 25F)
             ClientSize = New Size(1650, 1170)
             Margin = New Padding(10, 5, 10, 5)
             Name = "FRMdar"
@@ -1146,22 +1149,14 @@
         Friend WithEvents TPFiles As TabPage
         Friend WithEvents DgnFile As CMCv.UI.Control.Dgn
         Friend WithEvents ToolTip1 As ToolTip
+        Friend WithEvents employeeactivity_datetime As DataGridViewTextBoxColumn
+        Friend WithEvents employeeactivity_longdate As DataGridViewTextBoxColumn
         Friend WithEvents areaaffected_name As DataGridViewTextBoxColumn
         Friend WithEvents employeeactivity_time As DataGridViewTextBoxColumn
         Friend WithEvents employeeactivity_description As DataGridViewTextBoxColumn
         Friend WithEvents employee_nickname As DataGridViewTextBoxColumn
         Friend WithEvents employee_id As DataGridViewTextBoxColumn
         Friend WithEvents employeeactivity_id As DataGridViewTextBoxColumn
-        Friend WithEvents file_id As DataGridViewTextBoxColumn
-        Friend WithEvents file_tag As DataGridViewTextBoxColumn
-        Friend WithEvents file_content As DataGridViewTextBoxColumn
-        Friend WithEvents file_employee_nickname As DataGridViewTextBoxColumn
-        Friend WithEvents file_content_size As DataGridViewTextBoxColumn
-        Friend WithEvents file_score As DataGridViewTextBoxColumn
-        Friend WithEvents file_datetime As DataGridViewTextBoxColumn
-        Friend WithEvents file_uploader As DataGridViewTextBoxColumn
-        Friend WithEvents file_employee_fullname As DataGridViewTextBoxColumn
-        Friend WithEvents file_view As DataGridViewButtonColumn
         Friend WithEvents photo_id As DataGridViewTextBoxColumn
         Friend WithEvents photo_filename As DataGridViewTextBoxColumn
         Friend WithEvents photo_content As DataGridViewImageColumn
@@ -1172,7 +1167,15 @@
         Friend WithEvents photo_uploader As DataGridViewTextBoxColumn
         Friend WithEvents photo_employee_fullname As DataGridViewTextBoxColumn
         Friend WithEvents photo_view As DataGridViewButtonColumn
-        Friend WithEvents employeeactivity_datetime As DataGridViewTextBoxColumn
-        Friend WithEvents employeeactivity_longdate As DataGridViewTextBoxColumn
+        Friend WithEvents file_id As DataGridViewTextBoxColumn
+        Friend WithEvents file_tag As DataGridViewTextBoxColumn
+        Friend WithEvents file_content As DataGridViewTextBoxColumn
+        Friend WithEvents file_employee_nickname As DataGridViewTextBoxColumn
+        Friend WithEvents file_content_size As DataGridViewTextBoxColumn
+        Friend WithEvents file_score As DataGridViewTextBoxColumn
+        Friend WithEvents file_datetime As DataGridViewTextBoxColumn
+        Friend WithEvents file_uploader As DataGridViewTextBoxColumn
+        Friend WithEvents file_employee_fullname As DataGridViewTextBoxColumn
+        Friend WithEvents file_view As DataGridViewButtonColumn
     End Class
 End Namespace

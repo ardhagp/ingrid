@@ -1,5 +1,5 @@
 ﻿<?xml version='1.0' encoding='utf-8'?>
-<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
   <Profiles />
   <Settings>
     <Setting Name="MRUFiles" Type="System.Collections.Specialized.StringCollection" Scope="User">
@@ -15,8 +15,8 @@
     <Setting Name="URL_Logo_HELP" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/component-image-all-platforms/svg-HELP.svg</Value>
     </Setting>
-    <Setting Name="Test123" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">Hello</Value>
+    <Setting Name="URL_Logo_ERROR" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/module-logo-all-platforms/svg-ERROR.svg</Value>
     </Setting>
   </Settings>
 </SettingsFile>

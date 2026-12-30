@@ -104,10 +104,12 @@ Namespace My
         
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Hello")>  _
-        Public ReadOnly Property Test123() As String
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://ingrid-blob.s3.us-west-004.backblazeb2.com/app-assets/media/module-logo-a"& _ 
+            "ll-platforms/svg-ERROR.svg")>  _
+        Public ReadOnly Property URL_Logo_ERROR() As String
             Get
-                Return CType(Me("Test123"),String)
+                Return CType(Me("URL_Logo_ERROR"),String)
             End Get
         End Property
     End Class

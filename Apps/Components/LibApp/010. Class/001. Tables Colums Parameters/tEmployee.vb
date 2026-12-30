@@ -18,7 +18,7 @@
         ReadOnly Property C_EmployeeCompanyEmail As String = "employee_email"
         ReadOnly Property C_EmployeeToken As String = "employee_token"
         ReadOnly Property C_EmployeeDateCreated As String = "employee_datecreated"
-        ReadOnly Property C_EmployeeDateLastUpdate As String = "employee_datelastupdate"
+        ReadOnly Property C_EmployeeDateLastModified As String = "employee_datelastmodified"
         ReadOnly Property P_EmployeeId As String = "@EmployeeId"
         ReadOnly Property P_EmployeePosition As String = "@EmployeePosition"
         ReadOnly Property P_EmployeeNumber As String = "@EmployeeNumber"
@@ -35,6 +35,6 @@
         ReadOnly Property P_EmployeeCompanyEmail As String = "@EmployeeCompanyEmail"
         ReadOnly Property P_EmployeeToken As String = "@EmployeeToken"
         ReadOnly Property P_EmployeeDateCreated As String = "@EmployeeDateCreated"
-        ReadOnly Property P_EmployeeLastModified As String = "@EmployeeLastModified"
+        ReadOnly Property P_EmployeeDateLastModified As String = "@EmployeeDateLastModified"
     End Class
 End Namespace

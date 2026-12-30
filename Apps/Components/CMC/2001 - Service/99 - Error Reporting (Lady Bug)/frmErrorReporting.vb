@@ -5,15 +5,6 @@
         ' Private Catcher As New Ladybug.Log.Fields
         Private ResumeNext As Boolean
 
-        Public Sub New()
-
-            ' This call is required by the designer.
-            InitializeComponent()
-
-            ' Add any initialization after the InitializeComponent() call.
-
-        End Sub
-
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Public Sub New(proLog As Ladybug.Log.Fields, Optional dbengine As Database.Engine.SqliteV3 = Nothing)
             InitializeComponent()
@@ -48,6 +39,11 @@
             If Not (ResumeNext) Then
                 Process.GetCurrentProcess.Kill()
             End If
+        End Sub
+
+        <System.Runtime.Versioning.SupportedOSPlatform("windows")>
+        Private Sub FRMerrorreporting_Load(sender As Object, e As EventArgs) Handles Me.Load
+            ImageEditor.File.GetImage.GetSvgImageFromUrlAsync(My.Settings.URL_Logo_ERROR, XOLogo,, 512, 512, True, "Module")
         End Sub
     End Class
 End Namespace

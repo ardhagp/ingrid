@@ -625,7 +625,7 @@ Namespace UI.Canvas
         ''' <param name="e"></param>
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Msstartconnectionapp_Click(sender As Object, e As EventArgs) Handles Ms_start_connection_app.Click
-            Frm_conn = New Connect.UI.Canvas.FRMconn(varProductionMode, True)
+            Frm_conn = New Connect.UI.Canvas.FRMconn(True, True)
             varDataProperties.IngridFormImage = ImageDb.Main.ImageLibrary.CONN_ICON
             varDataProperties.IngridFormTitle = "Connection Settings"
             varDataProperties.IngridFormSubtitle = "Configure Ingrid database connection"

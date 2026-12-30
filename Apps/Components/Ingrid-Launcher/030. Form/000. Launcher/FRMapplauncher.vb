@@ -41,6 +41,8 @@
                 Await DownloadCatalogAsync()
             End If
 
+            BtnLaunch.Height = CMCv.DpiHelper.PixelScale(Me, 52)
+
             With proLog
                 .AppVersion = $"{My.Application.Info.Version.Major}.{My.Application.Info.Version.Minor}.{My.Application.Info.Version.Build}.{My.Application.Info.Version.Revision}"
                 .FromSender = "$\IngridLauncher\030. FOrm\000. Launcher\App Launcher.vb"

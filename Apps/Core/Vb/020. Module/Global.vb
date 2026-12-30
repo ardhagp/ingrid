@@ -53,16 +53,25 @@ Namespace UI
 
         ' Database Tables
         Public tIngrid As New LibApp.Table.Application.Ingrid
+
+        Public tMenuTools As New LibApp.Components.Menu.Tools
+
+        Public tAreaAffected As New LibApp.Table.Cus.AreaAffected
+        Public tTemplate As New LibApp.Table.Cus.Template
+        Public tEmployeeActivity As New LibApp.Table.Cus.EmployeeActivity
+
         Public tCompany As New LibApp.Table.Man.Company
         Public tDepartment As New LibApp.Table.Man.Department
         Public tPosition As New LibApp.Table.Man.Position
         Public tEmployee As New LibApp.Table.Man.Employee
         Public tEmploymentType As New LibApp.Table.Man.EmploymentType
+
         Public tModule As New LibApp.Table.Sys.Module
         Public tSettings As New LibApp.Table.Sys.Settings
         Public tClient As New LibApp.Table.Sys.Client
         Public tLog As New LibApp.Table.Sys.Log
         Public tUser As New LibApp.Table.Sys.User
+
         Public tAttachment As New LibApp.Table.File.Attachment
 
         ''' <summary>

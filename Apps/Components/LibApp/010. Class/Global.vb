@@ -1,4 +1,6 @@
-﻿Namespace Ingrid.Global
+﻿
+
+Namespace Ingrid.Global
     ''' <summary>
     ''' Type of access to the application. This enum is used to determine the type of access a user has to the application, such as view, add, edit, delete, or report.
     ''' </summary>
@@ -160,15 +162,15 @@
         Property SystemStorageType As StorageType
         Property IngridFormImage As System.Drawing.Image
         Property IngridWindowName As String
+        Property IngridFormIsDialog As Boolean = False
         Property IngridFormTitle As String
         Property IngridFormWidth As Integer
         Property IngridFormHeight As Integer
         Property IngridButtonWidth As Integer
         Property IngridButtonHeight As Integer
         Property IngridFormSubtitle As String
-        Property IngridDecisionTitle As LibApp.Ingrid.Global.PopupType
-        Property IngridDecisionSubtitle As String
         Property IngridDecisionMessage As String
-        Property IngridFormIsDialog As Boolean = False
+        Property IngridDecisionSubtitle As String
+        Property IngridDecisionTitle As LibApp.Ingrid.Global.PopupType
     End Class
 End Namespace

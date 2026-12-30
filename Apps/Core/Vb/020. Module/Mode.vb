@@ -1,10 +1,5 @@
 ﻿Module Mode
     ''' <summary>
-    ''' This variable indicates whether the application is running in production mode or not. It is set based on the application's settings and can be used to control behavior that should differ between development and production environments.
-    ''' </summary>
-    Public varProductionMode As Boolean = My.Settings.PRODUCTIONMODE
-
-    ''' <summary>
     ''' This constant represents the status code for "Time Wait" in the application. It is used to indicate that a certain operation or process is in a waiting state, typically after a connection has been closed and is waiting for a timeout period before it can be reused.
     ''' </summary>
     Public Const varStatusTimeWait As Integer = 2

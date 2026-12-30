@@ -40,6 +40,7 @@
             pnl_.SuspendLayout()
             XOPanel.SuspendLayout()
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).BeginInit()
+            CType(XOLogo, ComponentModel.ISupportInitialize).BeginInit()
             Tbctl1.SuspendLayout()
             tp_ApplicationFault.SuspendLayout()
             SuspendLayout()
@@ -60,22 +61,23 @@
             SLFLogo.Image = CType(resources.GetObject("SLFLogo.Image"), Drawing.Image)
             SLFLogo.Margin = New System.Windows.Forms.Padding(7, 5, 7, 5)
             ' 
-            ' SLFSubNamaForm
+            ' XOSubtitle
             ' 
+            XOSubtitle.Location = New System.Drawing.Point(117, 62)
             XOSubtitle.Margin = New System.Windows.Forms.Padding(11, 0, 11, 0)
+            XOSubtitle.Size = New System.Drawing.Size(955, 25)
             ' 
             ' XOFormTitle
             ' 
-            XOFormTitle.AutoSize = False
             XOFormTitle.Margin = New System.Windows.Forms.Padding(11, 0, 11, 0)
-            XOFormTitle.Size = New System.Drawing.Size(513, 48)
+            XOFormTitle.Size = New System.Drawing.Size(984, 48)
             ' 
             ' pnl_
             ' 
             pnl_.Margin = New System.Windows.Forms.Padding(7, 5, 7, 5)
             pnl_.Size = New System.Drawing.Size(1086, 118)
             ' 
-            ' SLFPanel
+            ' XOPanel
             ' 
             XOPanel.Controls.Add(Tbctl1)
             XOPanel.Location = New System.Drawing.Point(0, 118)
@@ -84,7 +86,7 @@
             XOPanel.Controls.SetChildIndex(PnlBottomButton, 0)
             XOPanel.Controls.SetChildIndex(Tbctl1, 0)
             ' 
-            ' SLFBackground
+            ' XOLogoBackground
             ' 
             XOLogoBackground.Margin = New System.Windows.Forms.Padding(11, 20, 11, 20)
             ' 
@@ -106,7 +108,7 @@
             BtnClose.TabIndex = 0
             BtnClose.Text = "Close"
             BtnClose.UseVisualStyleBackColor = False
-            BtnClose.XOButtonType = Control.ControlCodeBase.ButtonType.No
+            BtnClose.XOButtonType = UI.Control.ControlCodeBase.ButtonType.No
             BtnClose.XOShowBorderOnFocus = False
             BtnClose.XOValidateAllInput = False
             BtnClose.XOValidateAllInputTag = Nothing
@@ -126,6 +128,7 @@
             ' 
             ' tp_ApplicationFault
             ' 
+            tp_ApplicationFault.BackColor = Drawing.Color.FromArgb(CByte(11), CByte(28), CByte(45))
             tp_ApplicationFault.Controls.Add(Lbl4)
             tp_ApplicationFault.Controls.Add(TxtAppBuild)
             tp_ApplicationFault.Controls.Add(TxtErrorNumber)
@@ -140,14 +143,14 @@
             tp_ApplicationFault.Padding = New System.Windows.Forms.Padding(6, 5, 6, 5)
             tp_ApplicationFault.Size = New System.Drawing.Size(1038, 704)
             tp_ApplicationFault.TabIndex = 0
-            tp_ApplicationFault.Text = "Application Fault"
-            tp_ApplicationFault.UseVisualStyleBackColor = True
+            tp_ApplicationFault.Text = "APP FAULT"
             ' 
             ' Lbl4
             ' 
             Lbl4.Anchor = System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left
             Lbl4.AutoSize = True
             Lbl4.Font = New System.Drawing.Font("Segoe UI", 12.0F)
+            Lbl4.ForeColor = Drawing.Color.White
             Lbl4.Location = New System.Drawing.Point(423, 552)
             Lbl4.Margin = New System.Windows.Forms.Padding(6, 0, 6, 0)
             Lbl4.Name = "Lbl4"
@@ -171,12 +174,15 @@
             TxtAppBuild.Tag = "txt"
             TxtAppBuild.XOAutoTrim = False
             TxtAppBuild.XOHighlightColor = Drawing.Color.LightYellow
-            TxtAppBuild.XOHighlightOnFocus = False
+            TxtAppBuild.XOHighlightOnFocus = True
             TxtAppBuild.XOIsBlank = True
             TxtAppBuild.XOIsMandatory = False
             TxtAppBuild.XOIsPlaceholder = False
             TxtAppBuild.XOIsReplaceEmptyString = False
-            TxtAppBuild.XOLetterCase = Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtAppBuild.XOIsSearch = False
+            TxtAppBuild.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtAppBuild.XOLinkedButton = Nothing
+            TxtAppBuild.XOLinkedLabel = Nothing
             TxtAppBuild.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtAppBuild.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtAppBuild.XOMandatoryMessage = Nothing
@@ -185,7 +191,7 @@
             TxtAppBuild.XOPasswordStrengthScore = 0
             TxtAppBuild.XOPasswordStrengthText = Nothing
             TxtAppBuild.XOPlaceholderText = "Type then press Enter"
-            TxtAppBuild.XORestriction = Control.ControlCodeBase.EnumRestriction.None
+            TxtAppBuild.XORestriction = UI.Control.ControlCodeBase.EnumRestriction.None
             TxtAppBuild.XOSelectOnFocus = False
             TxtAppBuild.XOSqlText = Nothing
             ' 
@@ -204,12 +210,15 @@
             TxtErrorNumber.Tag = "txt"
             TxtErrorNumber.XOAutoTrim = False
             TxtErrorNumber.XOHighlightColor = Drawing.Color.LightYellow
-            TxtErrorNumber.XOHighlightOnFocus = False
+            TxtErrorNumber.XOHighlightOnFocus = True
             TxtErrorNumber.XOIsBlank = True
             TxtErrorNumber.XOIsMandatory = False
             TxtErrorNumber.XOIsPlaceholder = False
             TxtErrorNumber.XOIsReplaceEmptyString = False
-            TxtErrorNumber.XOLetterCase = Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorNumber.XOIsSearch = False
+            TxtErrorNumber.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorNumber.XOLinkedButton = Nothing
+            TxtErrorNumber.XOLinkedLabel = Nothing
             TxtErrorNumber.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtErrorNumber.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtErrorNumber.XOMandatoryMessage = Nothing
@@ -218,7 +227,7 @@
             TxtErrorNumber.XOPasswordStrengthScore = 0
             TxtErrorNumber.XOPasswordStrengthText = Nothing
             TxtErrorNumber.XOPlaceholderText = "Type then press Enter"
-            TxtErrorNumber.XORestriction = Control.ControlCodeBase.EnumRestriction.None
+            TxtErrorNumber.XORestriction = UI.Control.ControlCodeBase.EnumRestriction.None
             TxtErrorNumber.XOSelectOnFocus = False
             TxtErrorNumber.XOSqlText = Nothing
             ' 
@@ -227,6 +236,7 @@
             Lbl3.Anchor = System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left
             Lbl3.AutoSize = True
             Lbl3.Font = New System.Drawing.Font("Segoe UI", 12.0F)
+            Lbl3.ForeColor = Drawing.Color.White
             Lbl3.Location = New System.Drawing.Point(10, 552)
             Lbl3.Margin = New System.Windows.Forms.Padding(6, 0, 6, 0)
             Lbl3.Name = "Lbl3"
@@ -250,12 +260,15 @@
             TxtErrorMessage.Tag = "txt"
             TxtErrorMessage.XOAutoTrim = False
             TxtErrorMessage.XOHighlightColor = Drawing.Color.LightYellow
-            TxtErrorMessage.XOHighlightOnFocus = False
+            TxtErrorMessage.XOHighlightOnFocus = True
             TxtErrorMessage.XOIsBlank = True
             TxtErrorMessage.XOIsMandatory = False
             TxtErrorMessage.XOIsPlaceholder = False
             TxtErrorMessage.XOIsReplaceEmptyString = False
-            TxtErrorMessage.XOLetterCase = Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorMessage.XOIsSearch = False
+            TxtErrorMessage.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorMessage.XOLinkedButton = Nothing
+            TxtErrorMessage.XOLinkedLabel = Nothing
             TxtErrorMessage.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtErrorMessage.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtErrorMessage.XOMandatoryMessage = Nothing
@@ -264,7 +277,7 @@
             TxtErrorMessage.XOPasswordStrengthScore = 0
             TxtErrorMessage.XOPasswordStrengthText = Nothing
             TxtErrorMessage.XOPlaceholderText = "Type then press Enter"
-            TxtErrorMessage.XORestriction = Control.ControlCodeBase.EnumRestriction.None
+            TxtErrorMessage.XORestriction = UI.Control.ControlCodeBase.EnumRestriction.None
             TxtErrorMessage.XOSelectOnFocus = False
             TxtErrorMessage.XOSqlText = Nothing
             ' 
@@ -272,6 +285,7 @@
             ' 
             Lbl2.AutoSize = True
             Lbl2.Font = New System.Drawing.Font("Segoe UI", 12.0F)
+            Lbl2.ForeColor = Drawing.Color.White
             Lbl2.Location = New System.Drawing.Point(10, 113)
             Lbl2.Margin = New System.Windows.Forms.Padding(6, 0, 6, 0)
             Lbl2.Name = "Lbl2"
@@ -294,12 +308,15 @@
             TxtErrorType.Tag = "txt"
             TxtErrorType.XOAutoTrim = False
             TxtErrorType.XOHighlightColor = Drawing.Color.LightYellow
-            TxtErrorType.XOHighlightOnFocus = False
+            TxtErrorType.XOHighlightOnFocus = True
             TxtErrorType.XOIsBlank = True
             TxtErrorType.XOIsMandatory = False
             TxtErrorType.XOIsPlaceholder = False
             TxtErrorType.XOIsReplaceEmptyString = False
-            TxtErrorType.XOLetterCase = Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorType.XOIsSearch = False
+            TxtErrorType.XOLetterCase = UI.Control.ControlCodeBase.EnumLetterCase.Normal
+            TxtErrorType.XOLinkedButton = Nothing
+            TxtErrorType.XOLinkedLabel = Nothing
             TxtErrorType.XOMandatoryBgColor = Drawing.Color.LightPink
             TxtErrorType.XOMandatoryBgColorDefault = Drawing.Color.White
             TxtErrorType.XOMandatoryMessage = Nothing
@@ -308,14 +325,15 @@
             TxtErrorType.XOPasswordStrengthScore = 0
             TxtErrorType.XOPasswordStrengthText = Nothing
             TxtErrorType.XOPlaceholderText = "Type then press Enter"
-            TxtErrorType.XORestriction = Control.ControlCodeBase.EnumRestriction.None
+            TxtErrorType.XORestriction = UI.Control.ControlCodeBase.EnumRestriction.None
             TxtErrorType.XOSelectOnFocus = False
             TxtErrorType.XOSqlText = Nothing
             ' 
             ' Lbl1
             ' 
             Lbl1.AutoSize = True
-            Lbl1.Font = New System.Drawing.Font("Segoe UI", 12.0F)
+            Lbl1.Font = New System.Drawing.Font("Segoe UI", 12F)
+            Lbl1.ForeColor = Drawing.Color.White
             Lbl1.Location = New System.Drawing.Point(10, 5)
             Lbl1.Margin = New System.Windows.Forms.Padding(6, 0, 6, 0)
             Lbl1.Name = "Lbl1"
@@ -326,21 +344,22 @@
             ' 
             ' tp_SystemInformation
             ' 
+            tp_SystemInformation.BackColor = Drawing.Color.FromArgb(CByte(11), CByte(28), CByte(45))
             tp_SystemInformation.Location = New System.Drawing.Point(4, 41)
             tp_SystemInformation.Margin = New System.Windows.Forms.Padding(6, 5, 6, 5)
             tp_SystemInformation.Name = "tp_SystemInformation"
             tp_SystemInformation.Padding = New System.Windows.Forms.Padding(6, 5, 6, 5)
             tp_SystemInformation.Size = New System.Drawing.Size(1038, 704)
             tp_SystemInformation.TabIndex = 1
-            tp_SystemInformation.Text = "Your System Information"
-            tp_SystemInformation.UseVisualStyleBackColor = True
+            tp_SystemInformation.Text = "SYSTEM INFO"
             ' 
             ' ChkErrorReporting
             ' 
             ChkErrorReporting.AutoSize = True
-            ChkErrorReporting.BackColor = Drawing.Color.Transparent
+            ChkErrorReporting.BackColor = Drawing.Color.FromArgb(CByte(12), CByte(18), CByte(40))
             ChkErrorReporting.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-            ChkErrorReporting.Font = New System.Drawing.Font("Segoe UI", 12.0F)
+            ChkErrorReporting.Font = New System.Drawing.Font("Segoe UI", 12F)
+            ChkErrorReporting.ForeColor = Drawing.Color.White
             ChkErrorReporting.Location = New System.Drawing.Point(497, 28)
             ChkErrorReporting.Margin = New System.Windows.Forms.Padding(6, 5, 6, 5)
             ChkErrorReporting.Name = "ChkErrorReporting"
@@ -348,12 +367,13 @@
             ChkErrorReporting.TabIndex = 1
             ChkErrorReporting.Text = "Report this error to Developer?"
             ChkErrorReporting.TextAlign = Drawing.ContentAlignment.MiddleRight
-            ChkErrorReporting.UseVisualStyleBackColor = True
+            ChkErrorReporting.UseVisualStyleBackColor = False
             ChkErrorReporting.Visible = False
+            ChkErrorReporting.XOCheckColor = Drawing.Color.Empty
             ' 
             ' FRMerrorreporting
             ' 
-            AutoScaleDimensions = New System.Drawing.SizeF(10.0F, 25.0F)
+            AutoScaleDimensions = New System.Drawing.SizeF(10F, 25F)
             ClientSize = New System.Drawing.Size(1086, 1000)
             FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
             Margin = New System.Windows.Forms.Padding(10, 5, 10, 5)
@@ -367,9 +387,9 @@
             PnlBottomButton.PerformLayout()
             CType(SLFLogo, ComponentModel.ISupportInitialize).EndInit()
             pnl_.ResumeLayout(False)
-            pnl_.PerformLayout()
             XOPanel.ResumeLayout(False)
             CType(XOLogoBackground, ComponentModel.ISupportInitialize).EndInit()
+            CType(XOLogo, ComponentModel.ISupportInitialize).EndInit()
             Tbctl1.ResumeLayout(False)
             tp_ApplicationFault.ResumeLayout(False)
             tp_ApplicationFault.PerformLayout()

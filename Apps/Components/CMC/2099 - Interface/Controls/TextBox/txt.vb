@@ -638,7 +638,7 @@ Namespace UI.Control
         <System.Runtime.Versioning.SupportedOSPlatform("windows")>
         Private Sub Txt_MouseLeave(sender As Object, e As EventArgs) Handles Me.MouseLeave
             If Me.XOHighlightOnFocus AndAlso Not Me.Focused AndAlso Not (Me.ReadOnly) Then
-                If Me.XOIsMandatory AndAlso Me.XOSqlText.Trim = String.Empty Then
+                If Me.XOIsMandatory AndAlso Me.XOSqlText IsNot Nothing AndAlso Me.XOSqlText.Trim = String.Empty Then
                     MyBase.BackColor = Me.XOMandatoryBgColor
                 Else
                     MyBase.BackColor = Me.XOMandatoryBgColorDefault
